@@ -101,3 +101,275 @@ body {
     animation: none;
   }
 }
+
+
+/* ===== Orbit Cross-Repo More Apps Section ===== */
+.orbit-more-apps {
+  position: relative;
+  padding: 84px 24px 96px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background:
+    radial-gradient(ellipse 65% 40% at 50% 0%, rgba(139, 92, 246, 0.11), transparent 70%),
+    #07080f;
+}
+.orbit-more-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.orbit-more-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+.orbit-more-eyebrow {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  margin-bottom: 14px;
+}
+.orbit-more-head h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+}
+.orbit-more-head p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ===== More Apps by Danny (Cross-Repo Showcase) ===== */
+.dma-group + .dma-group {
+  margin-top: 40px;
+}
+.dma-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+}
+.dma-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+.dma-related-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa;
+}
+.dma-group-sub {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+.dma-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.dma-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(15, 17, 29, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+.dma-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.38);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+.dma-card.is-related {
+  border-color: rgba(167, 139, 250, 0.3);
+  background: radial-gradient(ellipse 85% 60% at 100% 0%, rgba(139, 92, 246, 0.12), transparent 68%), rgba(15, 17, 29, 0.78);
+}
+.dma-card.is-related:hover {
+  border-color: rgba(56, 189, 248, 0.52);
+}
+.dma-card-all {
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.38);
+}
+.dma-card-all:hover {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.52);
+}
+.dma-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dma-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  flex-shrink: 0;
+}
+.dma-icon.tone-sky {
+  background: rgba(56, 189, 248, 0.13);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.28);
+}
+.dma-icon.tone-indigo {
+  background: rgba(129, 140, 248, 0.14);
+  color: #818cf8;
+  border-color: rgba(129, 140, 248, 0.28);
+}
+.dma-icon.tone-violet {
+  background: rgba(167, 139, 250, 0.14);
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.28);
+}
+.dma-icon.tone-amber {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.28);
+}
+.dma-icon.tone-emerald {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+.dma-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  white-space: nowrap;
+}
+.dma-badge.is-related {
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.15);
+  border-color: rgba(167, 139, 250, 0.32);
+}
+.dma-card-body {
+  flex: 1;
+}
+.dma-card-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #f8fafc;
+}
+.dma-primary-link {
+  color: inherit;
+  text-decoration: none;
+}
+.dma-primary-link:hover {
+  text-decoration: none;
+}
+.dma-primary-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.dma-card:hover .dma-primary-link {
+  color: #a78bfa;
+}
+.dma-card-body p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: #94a3b8;
+}
+.dma-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.dma-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dma-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+.dma-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.dma-repo-link {
+  position: relative;
+  z-index: 2;
+  color: #64748b;
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: color 0.18s ease;
+}
+.dma-repo-link:hover {
+  color: #f8fafc;
+  text-decoration: none;
+}
+.dma-visit {
+  color: #a78bfa;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dma-card:hover .dma-visit {
+  transform: translate(2px, -1px);
+}
+@media (max-width: 960px) {
+  .dma-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .dma-grid {
+    grid-template-columns: 1fr;
+  }
+}
