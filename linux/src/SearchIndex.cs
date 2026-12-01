@@ -192,7 +192,7 @@ public sealed class SearchIndex
     // Cache on disk
     // ---------------------------------------------------------------------
     const int Magic = 0x4F524258; // "ORBX"
-    const int FormatVersion = 1;
+    const int FormatVersion = 2; // 2: cloud drives and noisy cache churn are skipped
 
     public void Save(string file)
     {
@@ -262,7 +262,8 @@ public static class SearchService
             }
             catch (Exception ex) { AppSettings.LogError(ex); }
             StartWatchers();
-            bool stale = Current == null || DateTime.UtcNow - Current.BuiltUtc > TimeSpan.FromHours(6);
+            // live changes are followed by the watchers, so a full walk once a day is plenty
+            bool stale = Current == null || DateTime.UtcNow - Current.BuiltUtc > TimeSpan.FromHours(24);
             if (stale) Rebuild();
         });
     }
@@ -342,9 +343,24 @@ public static class SearchService
         }
     }
 
+    /// <summary>Busy folders that churn files all day (temp files, caches, logs) — not worth tracking for search.</summary>
+    static readonly string[] NoisyParts =
+    {
+        "/.cache/", "/Cache/", "/Caches/", "/cache2/", "/Code Cache/", "/GPUCache/", "/ShaderCache/",
+        "/CrashDumps/", "/Logs/", "/.Trash", "/.git/", "/node_modules/", "/obj/", "/bin/Debug/", "/bin/Release/"
+    };
+
+    static bool IsNoisy(string path)
+    {
+        foreach (var p in NoisyParts)
+            if (path.IndexOf(p, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return path.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".temp", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith(".crdownload", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".part", StringComparison.OrdinalIgnoreCase);
+    }
+
     static void OnAdded(string path)
     {
-        if (SearchIndex.IsSkippedPath(path)) return;
+        if (IsNoisy(path) || SearchIndex.IsSkippedPath(path)) return;
         Removed.TryRemove(path, out _);
         bool dir;
         try { dir = Directory.Exists(path); } catch { dir = false; }
@@ -354,7 +370,7 @@ public static class SearchService
 
     static void OnRemoved(string path)
     {
-        if (SearchIndex.IsSkippedPath(path)) return;
+        if (IsNoisy(path) || SearchIndex.IsSkippedPath(path)) return;
         Added.TryRemove(path, out _);
         Removed[path] = 0;
     }

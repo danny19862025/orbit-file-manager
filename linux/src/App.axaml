@@ -149,6 +149,11 @@
             <DockPanel>
               <TextBlock Name="Chev" DockPanel.Dock="Right" Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="11"
                          VerticalAlignment="Center" RenderTransformOrigin="50%,50%"/>
+              <Border Name="CountBadge" DockPanel.Dock="Right" IsVisible="False" CornerRadius="8" Padding="7,0" Margin="0,0,8,0" MinWidth="20"
+                      Background="{DynamicResource HoverBg}" VerticalAlignment="Center">
+                <TextBlock Text="{TemplateBinding Tag}" FontSize="11" FontWeight="Normal"
+                           Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center"/>
+              </Border>
               <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center"/>
             </DockPanel>
           </Border>
@@ -158,6 +163,9 @@
     <Style Selector="ToggleButton.section:pointerover"><Setter Property="Background" Value="{DynamicResource HoverBg}"/></Style>
     <Style Selector="ToggleButton.section:unchecked /template/ TextBlock#Chev">
       <Setter Property="RenderTransform" Value="rotate(-90deg)"/>
+    </Style>
+    <Style Selector="ToggleButton.section:unchecked /template/ Border#CountBadge">
+      <Setter Property="IsVisible" Value="True"/>
     </Style>
 
     <!-- sidebar entries -->

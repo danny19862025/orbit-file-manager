@@ -322,6 +322,11 @@ public sealed class ConnectDialog : OrbitWindow
         UserName = string.IsNullOrWhiteSpace(userBox.Text) ? null : userBox.Text.Trim();
         if (passwordOnly)
         {
+            if (userPanel.IsVisible && string.IsNullOrWhiteSpace(UserName))
+            {
+                ShowError("Enter your user name on the server.");
+                return;
+            }
             Password ??= "";
             Close(true);
             return;
@@ -341,9 +346,24 @@ public sealed class ConnectDialog : OrbitWindow
         }
 
         var host = (hostBox.Text ?? "").Trim();
-        // Be forgiving about pasted addresses like \\nas\share, smb://nas/share or user@host
-        foreach (var prefix in new[] { "smb://", "sftp://", "ssh://", "https://", "http://", "davs://", "dav://" })
-            if (host.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) host = host[prefix.Length..];
+        var proto = Proto;
+        bool https = httpsCheck.IsChecked == true;
+        // Be forgiving about pasted addresses like \\nas\share, smb://nas/share, ssh://user@host or user@host —
+        // and let an address that says what it is pick the type, so an SSH server is never saved as SMB.
+        foreach (var (prefix, kind, secure) in new[]
+                 {
+                     ("smb://", "smb", false), ("sftp://", "sftp", false), ("ssh://", "sftp", false),
+                     ("https://", "webdav", true), ("http://", "webdav", false),
+                     ("davs://", "webdav", true), ("dav://", "webdav", false)
+                 })
+            if (host.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            {
+                host = host[prefix.Length..];
+                proto = kind;
+                if (kind == "webdav") https = secure;
+                break;
+            }
+        if (host.StartsWith(@"\\")) proto = "smb";
         host = host.TrimStart('\\', '/');
         string extraPath = null;
         int slash = host.IndexOfAny(new[] { '/', '\\' });
@@ -362,9 +382,15 @@ public sealed class ConnectDialog : OrbitWindow
             ShowError("The port must be a number between 1 and 65535.");
             return;
         }
+        // Port 22 is SSH — SMB file sharing doesn't use it, so that's an SFTP server.
+        if (proto == "smb" && port == 22)
+        {
+            proto = "sftp";
+            port = 0;
+        }
         var path = (pathBox.Text ?? "").Trim();
         if (path.Length == 0 && extraPath != null) path = extraPath.Replace('\\', '/');
-        if (Proto == "smb" && path.Trim('/', '\\').Length == 0)
+        if (proto == "smb" && path.Trim('/', '\\').Length == 0)
         {
             ShowError("Enter the share name, e.g. \"public\" or \"media/movies\".");
             return;
@@ -372,12 +398,12 @@ public sealed class ConnectDialog : OrbitWindow
 
         Result = new ServerEntry
         {
-            Protocol = Proto,
+            Protocol = proto,
             Host = host,
             Port = port,
             User = user,
             Path = path,
-            Https = httpsCheck.IsChecked == true,
+            Https = https,
             KeyFile = string.IsNullOrWhiteSpace(keyBox.Text) ? null : keyBox.Text.Trim(),
             Name = string.IsNullOrWhiteSpace(nameBox.Text) ? null : nameBox.Text.Trim()
         };

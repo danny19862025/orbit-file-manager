@@ -76,7 +76,7 @@
 
           <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Margin="8,0,8,8">
-              <ToggleButton x:Name="TglPlaces" Classes="section" Content="Places" Margin="0,2,0,2"/>
+              <ToggleButton x:Name="TglPlaces" Classes="section" Tag="{Binding Places.Count}" ToolTip.Tip="Click to show or hide" Content="Places" Margin="0,2,0,2"/>
               <ItemsControl ItemsSource="{Binding Places}" ItemTemplate="{StaticResource SideTemplate}" IsVisible="{Binding #TglPlaces.IsChecked}"/>
               <Border x:Name="PlacesDropHint" IsVisible="False" DragDrop.AllowDrop="True" Margin="0,4,0,2" Padding="10,8" CornerRadius="8"
                       BorderThickness="1.5" BorderBrush="{DynamicResource AccentBrush}" Background="{DynamicResource SelectedBg}">
@@ -87,7 +87,7 @@
               </Border>
 
               <StackPanel x:Name="SecBookmarks">
-                <ToggleButton x:Name="TglBookmarks" Classes="section" Content="Bookmarks"/>
+                <ToggleButton x:Name="TglBookmarks" Classes="section" Tag="{Binding Bookmarks.Count}" ToolTip.Tip="Click to show or hide" Content="Bookmarks"/>
                 <StackPanel IsVisible="{Binding #TglBookmarks.IsChecked}">
                   <TextBlock x:Name="NoBookmarks" Text="No bookmarks — press ☆ or Ctrl+D" Foreground="{DynamicResource MutedBrush}" FontSize="12.5" Margin="10,4,0,4"/>
                   <ItemsControl ItemsSource="{Binding Bookmarks}" ItemTemplate="{StaticResource SideTemplate}"/>
@@ -95,7 +95,7 @@
               </StackPanel>
 
               <StackPanel x:Name="SecTags">
-                <ToggleButton x:Name="TglTags" Classes="section" Content="Tags"/>
+                <ToggleButton x:Name="TglTags" Classes="section" Tag="{Binding TagItems.Count}" ToolTip.Tip="Click to show or hide" Content="Tags"/>
                 <StackPanel IsVisible="{Binding #TglTags.IsChecked}">
                   <TextBlock x:Name="NoTags" Text="No tags — right-click a file › Tags" Foreground="{DynamicResource MutedBrush}" FontSize="12.5" Margin="10,4,0,4"/>
                   <ItemsControl ItemsSource="{Binding TagItems}" ItemTemplate="{StaticResource SideTemplate}"/>
@@ -103,20 +103,20 @@
               </StackPanel>
 
               <StackPanel x:Name="SecDrives">
-                <ToggleButton x:Name="TglDrives" Classes="section" Content="Drives"/>
+                <ToggleButton x:Name="TglDrives" Classes="section" Tag="{Binding Drives.Count}" ToolTip.Tip="Click to show or hide" Content="Drives"/>
                 <ItemsControl ItemsSource="{Binding Drives}" ItemTemplate="{StaticResource SideTemplate}" IsVisible="{Binding #TglDrives.IsChecked}"/>
               </StackPanel>
 
               <StackPanel x:Name="SecNetwork">
                 <StackPanel x:Name="NetworkBlock">
-                  <ToggleButton x:Name="TglNetwork" Classes="section" Content="Network"/>
+                  <ToggleButton x:Name="TglNetwork" Classes="section" Tag="{Binding Network.Count}" ToolTip.Tip="Click to show or hide" Content="Network"/>
                   <ItemsControl ItemsSource="{Binding Network}" ItemTemplate="{StaticResource SideTemplate}" IsVisible="{Binding #TglNetwork.IsChecked}"/>
                 </StackPanel>
               </StackPanel>
 
               <StackPanel x:Name="SecRecent">
                 <StackPanel x:Name="RecentBlock">
-                  <ToggleButton x:Name="TglRecent" Classes="section" Content="Recent"/>
+                  <ToggleButton x:Name="TglRecent" Classes="section" Tag="{Binding Recent.Count}" ToolTip.Tip="Click to show or hide" Content="Recent"/>
                   <ItemsControl ItemsSource="{Binding Recent}" ItemTemplate="{StaticResource SideTemplate}" IsVisible="{Binding #TglRecent.IsChecked}"/>
                 </StackPanel>
               </StackPanel>

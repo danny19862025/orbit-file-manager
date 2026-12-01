@@ -5,7 +5,7 @@
 **A fast, modern file manager for Windows 10 and 11 — and Linux.**
 Tabs, four views, instant search, previews, archives, split panes, network drives, themes and icon packs — in one calm, keyboard-friendly window.
 
-[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.3.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.0-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
+[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.3.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
 
 ![Orbit](docs/screenshots/main-grid.png)
 
@@ -39,7 +39,7 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 |---|---|---|
 | Windows 10 / 11 | **[`OrbitSetup-1.0.3.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.3.exe)** | The installer — **recommended**. |
 | Windows 10 / 11 | [`Orbit-1.0.3-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-win-x64.zip) | Portable copy: unzip anywhere and run `Orbit.exe`. Nothing is installed. |
-| Linux (64-bit) | **[`Orbit-1.0.0-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.0-linux-x64.tar.gz)** | Linux package with an install script. |
+| Linux (64-bit) | **[`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz)** | Linux package with an install script. |
 | Any | [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) | Checksums, if you want to check your download wasn't damaged or changed. |
 
 ### Windows — step by step
@@ -93,10 +93,10 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    uname -m
    ```
    It should print `x86_64`. (ARM computers such as a Raspberry Pi print `aarch64`; there's no ARM download yet — see [Build from source](#build-from-source).)
-2. **Download the package** — either click [`Orbit-1.0.0-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.0-linux-x64.tar.gz) (it's saved to `~/Downloads`), or in the terminal:
+2. **Download the package** — either click [`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) (it's saved to `~/Downloads`), or in the terminal:
    ```sh
    cd ~/Downloads
-   wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.0-linux-x64.tar.gz
+   wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz
    ```
    (No `wget`? Use `curl -LO <same address>` instead.)
 3. *(Optional)* **Check the download:**
@@ -105,12 +105,12 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt
    sha256sum -c --ignore-missing SHA256SUMS.txt
    ```
-   It should print `Orbit-1.0.0-linux-x64.tar.gz: OK`.
+   It should print `Orbit-1.0.3-linux-x64.tar.gz: OK`.
 4. **Unpack it:**
    ```sh
    cd ~/Downloads
-   tar xf Orbit-1.0.0-linux-x64.tar.gz
-   cd Orbit-1.0.0-linux-x64
+   tar xf Orbit-1.0.3-linux-x64.tar.gz
+   cd Orbit-1.0.3-linux-x64
    ```
    (Or right-click the file in your file manager › *Extract here*, then open a terminal in the new folder.)
 5. **Install it:**

@@ -7,9 +7,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using IOPath = System.IO.Path;
 
 namespace Orbit;
 
@@ -54,14 +56,28 @@ public sealed class PropertiesWindow : OrbitWindow
         return v;
     }
 
+    /// <summary>The mounted drive a path is the root of, or null.</summary>
+    static Drives.Drive DriveOf(FileItem f)
+    {
+        if (f.IsRemote || f.InArchive || !f.IsDir) return null;
+        try
+        {
+            var p = f.FullPath.Length > 1 ? f.FullPath.TrimEnd('/') : f.FullPath;
+            return Drives.List().FirstOrDefault(d => string.Equals(d.Mount.Length > 1 ? d.Mount.TrimEnd('/') : d.Mount, p, StringComparison.Ordinal) && d.Total > 0);
+        }
+        catch { return null; }
+    }
+
     void Build()
     {
         bool single = items.Count == 1;
         var first = items[0];
         bool remote = items.Any(i => i.IsRemote);
+        var drive = single ? DriveOf(first) : null;
 
         var stack = new StackPanel();
-        stack.Children.Add(Ui.TitleBar(this, null, single ? $"{first.Name} — Properties" : $"{items.Count} items — Properties", out var titleText, out _, Close, 40, 18));
+        var titleStr = drive != null ? $"{drive.Name} — Properties" : single ? $"{first.Name} — Properties" : $"{items.Count} items — Properties";
+        stack.Children.Add(Ui.TitleBar(this, null, titleStr, out var titleText, out _, Close, 40, 18));
         Title = titleText.Text;
 
         // header
@@ -80,6 +96,12 @@ public sealed class PropertiesWindow : OrbitWindow
         stack.Children.Add(Ui.Line(new Thickness(22, 0)));
         stack.Children.Add(details);
 
+        if (drive != null)
+        {
+            BuildDrive(drive, nameBox, kind, stack);
+            return;
+        }
+
         if (single)
         {
             nameBox.Text = first.Name;
@@ -96,7 +118,7 @@ public sealed class PropertiesWindow : OrbitWindow
         string parent = null;
         try
         {
-            var parents = items.Select(i => i.InArchive ? Archives.ParentOf(i.FullPath) : i.IsRemote ? Sftp.ParentOf(i.FullPath) : Path.GetDirectoryName(i.FullPath)).Distinct(StringComparer.Ordinal).ToList();
+            var parents = items.Select(i => i.InArchive ? Archives.ParentOf(i.FullPath) : i.IsRemote ? Sftp.ParentOf(i.FullPath) : IOPath.GetDirectoryName(i.FullPath)).Distinct(StringComparer.Ordinal).ToList();
             parent = parents.Count == 1 ? parents[0] : "Several folders";
         }
         catch { }
@@ -177,6 +199,96 @@ public sealed class PropertiesWindow : OrbitWindow
         SetBody(stack);
 
         if (needsScan) _ = ScanAsync(fileBytes);
+    }
+
+    // ---------- drives ----------
+    /// <summary>A mounted drive: label, type, file system and a used / free ring — no file counting.</summary>
+    void BuildDrive(Drives.Drive d, TextBox nameBox, TextBlock kind, StackPanel stack)
+    {
+        string driveKind = d.Optical ? "Optical Drive" : d.Removable ? "Removable Disk" : d.Network ? "Network Drive" : "Local Disk";
+        nameBox.Text = d.Name;
+        kind.Text = driveKind;
+
+        long total = d.Total, free = d.Free, used = Math.Max(0, total - free);
+        AddRow("Type", driveKind);
+        AddRow("File system", d.Fs);
+        if (!string.IsNullOrEmpty(d.Device)) AddRow("Device", d.Device);
+        AddRow("Mount", d.Mount);
+
+        var drivePanel = new StackPanel { Margin = new Thickness(22, 2, 22, 4) };
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+
+        var legend = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        legend.Children.Add(LegendRow("AccentBrush", "Used space", used));
+        legend.Children.Add(LegendRow("TrackBrush", "Free space", free));
+        legend.Children.Add(Ui.Line(new Thickness(0, 6, 0, 10)));
+        legend.Children.Add(LegendRow(null, "Capacity", total));
+        grid.Children.Add(legend);
+
+        double frac = total > 0 ? (double)used / total : 0;
+        var ring = new Grid { Width = 128, Height = 128, Margin = new Thickness(20, 0, 0, 0) };
+        ring.Children.Add(RingArc(1.0, "TrackBrush"));
+        if (frac > 0) ring.Children.Add(RingArc(Math.Max(frac, 0.005), "AccentBrush"));
+        var pct = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        pct.Children.Add(new TextBlock { Text = $"{frac * 100:0}%", FontSize = 22, FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
+        pct.Children.Add(new TextBlock { Text = "used", HorizontalAlignment = HorizontalAlignment.Center }.Brush(TextBlock.ForegroundProperty, "MutedBrush"));
+        ring.Children.Add(pct);
+        Grid.SetColumn(ring, 1);
+        grid.Children.Add(ring);
+        drivePanel.Children.Add(grid);
+
+        var analyze = Ui.Dlg("Analyze disk space");
+        analyze.HorizontalAlignment = HorizontalAlignment.Left;
+        analyze.Margin = new Thickness(0, 14, 0, 0);
+        analyze.Click += (_, _) => { main.OpenSpace(d.Mount); Close(); };
+        drivePanel.Children.Add(analyze);
+        stack.Children.Add(drivePanel);
+
+        var buttons = new DockPanel { Margin = new Thickness(22, 20, 22, 20) };
+        var close = Ui.Dlg("Close");
+        close.HorizontalAlignment = HorizontalAlignment.Right;
+        close.Click += (_, _) => Close();
+        DockPanel.SetDock(close, Dock.Right);
+        buttons.Children.Add(close);
+        var sys = Ui.Dlg("System properties…");
+        ToolTip.SetTip(sys, "Your desktop file manager's Properties dialog");
+        sys.HorizontalAlignment = HorizontalAlignment.Left;
+        sys.Click += (_, _) => main.ShowSystemProperties(d.Mount);
+        buttons.Children.Add(sys);
+        stack.Children.Add(buttons);
+        SetBody(stack);
+    }
+
+    static Control LegendRow(string swatchKey, string label, long bytes)
+    {
+        var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
+        var size = new TextBlock { Text = Fmt.Size(bytes), FontWeight = FontWeight.SemiBold, Margin = new Thickness(12, 0, 0, 0) };
+        DockPanel.SetDock(size, Dock.Right);
+        row.Children.Add(size);
+        if (swatchKey != null)
+        {
+            var sw = new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center }
+                .Brush(Border.BackgroundProperty, swatchKey);
+            row.Children.Add(sw);
+        }
+        var text = new StackPanel();
+        text.Children.Add(new TextBlock { Text = label });
+        text.Children.Add(new TextBlock { Text = $"{bytes:N0} bytes", FontSize = 11.5 }.Brush(TextBlock.ForegroundProperty, "MutedBrush"));
+        row.Children.Add(text);
+        return row;
+    }
+
+    static Control RingArc(double fraction, string brushKey)
+    {
+        const double size = 128, thick = 18;
+        if (fraction >= 0.9999)
+            return new Ellipse { Width = size - thick, Height = size - thick, StrokeThickness = thick }.Brush(Shape.StrokeProperty, brushKey);
+        return new Arc
+        {
+            Width = size - thick, Height = size - thick,
+            StartAngle = -90, SweepAngle = fraction * 360,
+            StrokeThickness = thick, StrokeLineCap = PenLineCap.Round
+        }.Brush(Shape.StrokeProperty, brushKey);
     }
 
     static string Permissions(FileSystemInfo info)
@@ -260,7 +372,7 @@ public sealed class PropertiesWindow : OrbitWindow
         try
         {
             readOnlyCheck.IsChecked = Tri(items.Select(i => { try { return (File.GetUnixFileMode(i.FullPath) & UnixFileMode.UserWrite) == 0; } catch { return false; } }));
-            hiddenCheck.IsChecked = Tri(items.Select(i => Path.GetFileName(i.FullPath).StartsWith('.')));
+            hiddenCheck.IsChecked = Tri(items.Select(i => IOPath.GetFileName(i.FullPath).StartsWith('.')));
         }
         finally { updatingChecks = false; }
     }
@@ -290,11 +402,11 @@ public sealed class PropertiesWindow : OrbitWindow
                 }
                 else
                 {
-                    var dir = Path.GetDirectoryName(it.FullPath)!;
-                    var name = Path.GetFileName(it.FullPath);
+                    var dir = IOPath.GetDirectoryName(it.FullPath)!;
+                    var name = IOPath.GetFileName(it.FullPath);
                     var newName = on ? (name.StartsWith('.') ? name : "." + name) : name.TrimStart('.');
                     if (newName.Length == 0 || newName == name) continue;
-                    var dest = Path.Combine(dir, newName);
+                    var dest = IOPath.Combine(dir, newName);
                     if (File.Exists(dest) || Directory.Exists(dest)) { errors.Add($"{name}: “{newName}” already exists"); continue; }
                     if (Directory.Exists(it.FullPath) && !it.IsLink) Directory.Move(it.FullPath, dest); else File.Move(it.FullPath, dest);
                     it.Rebase(newName, dest);

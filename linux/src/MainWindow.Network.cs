@@ -120,11 +120,30 @@ public partial class MainWindow
         }
         else
         {
-            var path = await MountNet(s.Location, s.User, password, s.Host);
+            var path = await MountNet(s.Location, s.User, password, s.Host, s);
             if (path == null) return;
+            if (path == "__switch_sftp__")
+            {
+                s.Protocol = "sftp";
+                s.Port = 0;
+                if (S.Servers.Contains(s)) { SaveSoon(); RebuildNetwork(); }
+                await ConnectServer(s, newTab, password);
+                return;
+            }
             RebuildNetwork();
             Go(path, newTab);
         }
+    }
+
+    static async Task<bool> PortOpen(string host, int port)
+    {
+        try
+        {
+            using var c = new System.Net.Sockets.TcpClient();
+            var connect = c.ConnectAsync(host, port);
+            return await Task.WhenAny(connect, Task.Delay(1500)) == connect && c.Connected;
+        }
+        catch { return false; }
     }
 
     void Go(string path, bool newTab)
@@ -134,13 +153,27 @@ public partial class MainWindow
     }
 
     /// <summary>Mounts an smb:// or dav(s):// location (asking for the password if the server wants one). Returns the local folder or null.</summary>
-    async Task<string> MountNet(string uri, string user, string password, string host)
+    async Task<string> MountNet(string uri, string user, string password, string host, ServerEntry entry = null)
     {
         for (int attempt = 0; attempt < 4; attempt++)
         {
             var (path, err) = await NetMount.Connect(uri, user, password);
             if (path != null) return path;
-            if (err != "") { Toast("Couldn't connect: " + err); return null; }
+            if (err != "")
+            {
+                // A common mix-up: the machine has no SMB sharing at all, but it does run SSH. Offer to switch.
+                if (entry?.Protocol == "smb" && !await PortOpen(entry.Host, 445) && !await PortOpen(entry.Host, 139) && await PortOpen(entry.Host, 22))
+                {
+                    bool yes = await Dialog.Ask(this, "Connect to " + entry.Host,
+                        $"{entry.Host} doesn't share files with SMB — but it does accept SSH.\n\n" +
+                        "Connect with SFTP (SSH) instead? You'll sign in with your user name and password on that machine.",
+                        "Use SFTP", "Cancel");
+                    if (yes) return "__switch_sftp__";
+                    return null;
+                }
+                Toast("Couldn't connect: " + err);
+                return null;
+            }
             var dlg = new ConnectDialog(this, "Sign in to " + host,
                 password == null ? $"{host} needs a username and password." : $"{host} didn't accept that. Try again.", askUser: true, user: user);
             if (await dlg.ShowDialog<bool>(this) != true) return null;
@@ -181,13 +214,18 @@ public partial class MainWindow
             }
             catch (SshAuthenticationException)
             {
-                var who = $"{(string.IsNullOrWhiteSpace(s.User) ? Environment.UserName : s.User)}@{s.Host}";
+                var user = string.IsNullOrWhiteSpace(s.User) ? Environment.UserName : s.User;
                 var msg = password == null
-                    ? $"Enter the password for {who}."
-                    : $"The server didn't accept that for {who}. Try again.";
-                var dlg = new ConnectDialog(this, "Sign in to " + s.Host, msg);
+                    ? $"Sign in to {s.Host}."
+                    : $"The server didn't accept that for {user}@{s.Host}. Check the user name and password.";
+                var dlg = new ConnectDialog(this, "Sign in to " + s.Host, msg, askUser: true, user: user);
                 if (await dlg.ShowDialog<bool>(this) != true) return "";
                 password = dlg.Password;
+                if (!string.IsNullOrWhiteSpace(dlg.UserName) && dlg.UserName != user)
+                {
+                    s.User = dlg.UserName; // remembered for saved servers
+                    if (S.Servers.Contains(s)) { SaveSoon(); RebuildNetwork(); }
+                }
             }
             catch (Exception ex)
             {
