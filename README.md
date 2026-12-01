@@ -198,7 +198,7 @@ It removes the program, the app-menu launcher, the `orbit` command and the icon.
 
 ### Sidebar
 
-Drag the divider to resize it. Each section can be collapsed with its arrow, and Bookmarks, Tags, Drives, Network, Recent and Dropzone can be hidden in **Settings › General**.
+Drag the divider to resize it. Each section can be collapsed with its arrow — collapsed sections show how many items they hold so nothing looks missing — and Bookmarks, Tags, Drives, Network, Recent and Dropzone can be hidden in **Settings › General**.
 
 | Section | What it does |
 |---|---|
@@ -273,7 +273,7 @@ Copying, moving and deleting go through Windows itself, so you get the normal pr
 
 ### Properties
 
-`Alt+Enter`, the ⓘ button or right-click › **Properties**. Shows type, location, size (folders are counted in the background), what a folder contains, created / modified / accessed dates, and **Read-only** and **Hidden** switches. **Windows properties…** opens the classic Windows dialog. For a whole drive, Orbit opens the Windows dialog with its used/free chart.
+`Alt+Enter`, the ⓘ button or right-click › **Properties**. Shows type, location, size (folders are counted in the background), what a folder contains, created / modified / accessed dates, and **Read-only** and **Hidden** switches. For a whole drive, Orbit opens its own themed Properties view showing the drive label, type, file system, and a used / free ring. **Windows properties…** is still available whenever you want the classic Windows dialog.
 
 ---
 
@@ -281,7 +281,7 @@ Copying, moving and deleting go through Windows itself, so you get the normal pr
 
 A search box for **every local drive**. Type part of a name — the search is fuzzy, so `invc 2026` finds `Invoices 2026` — and results are ranked by how well they match. `↑` `↓` to move, `Enter` to open, `Ctrl+Enter` to open in a new tab.
 
-Orbit builds an index of your drives in the background the first time (system folders such as `Windows` and `$Recycle.Bin` are skipped), keeps it up to date as files change, and caches it so later starts are instant.
+Orbit builds an index of your local drives in the background the first time (skipping system folders such as `Windows` and `$Recycle.Bin`, cloud drives like Google Drive `G:`, and temp/cache churn), rebuilds quietly in Windows background mode once a day, keeps it up to date as files change, and caches it so later starts are instant.
 
 ## Quick preview (`Space`)
 
@@ -376,7 +376,7 @@ Orbit reads Windows' own Recycle Bin records, so it always agrees with File Expl
 | Type | How it works |
 |---|---|
 | **SMB / Samba** | Windows file shares (`\\server\share`), NAS boxes, Samba on Linux. The connection is made by Windows; Orbit doesn't save the password. |
-| **SFTP (SSH)** | Built in. Browse, open, upload (drag in, or *Upload files…*), download (*Download to Downloads / to…*), rename and delete on any SSH server. Password or private key — your `~/.ssh` keys are tried automatically. **Open SSH terminal** from the server's menu. |
+| **SFTP (SSH)** | Built in. Browse, open, upload (drag in, or *Upload files…*), download (*Download to Downloads / to…*), rename and delete on any SSH server. Entering `ssh://`, `sftp://`, or port `22` automatically selects SFTP (and offers SFTP when a server only speaks SSH). Password or private key — your `~/.ssh` keys are tried automatically, and you can change the username directly in the sign-in prompt. **Open SSH terminal** from the server's menu. |
 | **WebDAV** | Nextcloud, ownCloud and other WebDAV servers, with HTTPS if you like. |
 | **Google Drive / Dropbox** | Uses the official desktop app's synced folder when it's installed; otherwise Orbit can mount it as a drive letter with **rclone** and WinFsp (links to both are in the dialog). |
 
