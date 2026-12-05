@@ -10,3 +10,11 @@ dist/
 installer/bin/
 installer/obj/
 installer/payload/
+
+# Store packaging: build output, local and signing files
+packaging/**/bin/
+packaging/**/obj/
+packaging/**/AppPackages/
+packaging/**/BundleArtifacts/
+packaging/**/Package.StoreAssociation.xml
+*.pfx
