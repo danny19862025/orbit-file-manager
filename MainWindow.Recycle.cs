@@ -20,6 +20,11 @@ public partial class MainWindow
         if (sel.Count == 0)
         {
             var (count, bytes) = RecycleBin.Totals();
+            if (count == 0 && list.Items.Count > 0) // Windows' count unavailable: use what Orbit lists
+            {
+                count = list.Items.Count;
+                bytes = list.Items.Cast<FileItem>().Sum(f => Math.Max(0, f.Size));
+            }
             menu.Items.Add(MI(count == 0 ? "The Recycle Bin is empty" : $"{count:N0} item{(count == 1 ? "" : "s")} · {Fmt.Size(bytes)}", "", null, null, false));
             menu.Items.Add(new Separator());
             menu.Items.Add(MI("Restore all items", "", () => RestoreRecycled(list.Items.Cast<FileItem>().ToList()), null, list.Items.Count > 0));
@@ -52,7 +57,7 @@ public partial class MainWindow
         menu.Items.Add(MI("Open", "", () => OpenSide(s, false)));
         menu.Items.Add(MI("Open in new tab", "", () => OpenSide(s, true)));
         menu.Items.Add(new Separator());
-        menu.Items.Add(MI("Empty Recycle Bin…", "", EmptyRecycleBin, null, RecycleBin.Totals().Count > 0));
+        menu.Items.Add(MI("Empty Recycle Bin…", "", EmptyRecycleBin, null, RecycleBin.Totals().Count > 0 || RecycleBin.HasItems()));
         menu.Items.Add(MI("Open in File Explorer", "", () => Try(() => Shell.OpenInExplorer("shell:RecycleBinFolder"))));
     }
 
@@ -84,7 +89,9 @@ public partial class MainWindow
     void EmptyRecycleBin()
     {
         // Windows shows its own confirmation and progress, and refreshes Explorer
-        RecycleBin.Empty(Hwnd);
+        var err = RecycleBin.Empty(Hwnd);
+        if (err != null) Toast("Couldn't empty the Recycle Bin: " + err);
+        else if (RecycleBin.Totals().Count == 0) Toast("The Recycle Bin is empty");
         if (RecycleBin.Is(current?.Path)) LoadCurrent(keepSelection: false);
     }
 

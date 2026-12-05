@@ -43,6 +43,12 @@ public static class RecycleBin
         return list;
     }
 
+    /// <summary>Quick check straight from the bin folders (doesn't depend on Windows' count).</summary>
+    public static bool HasItems() => BinFolders().Any(d =>
+    {
+        try { return Directory.EnumerateFiles(d, "$I*").Any(); } catch { return false; }
+    });
+
     /// <summary>Number of items and total size, for the sidebar.</summary>
     public static (long Count, long Bytes) Totals()
     {
@@ -97,8 +103,15 @@ public static class RecycleBin
         return errors;
     }
 
-    /// <summary>Empties the whole Recycle Bin. Windows asks for confirmation and shows progress.</summary>
-    public static void Empty(IntPtr owner) => SHEmptyRecycleBin(owner, null, 0);
+    /// <summary>Empties the whole Recycle Bin. Windows asks for confirmation and shows progress.
+    /// Returns null when done or cancelled, otherwise an error message.</summary>
+    public static string Empty(IntPtr owner)
+    {
+        int hr = SHEmptyRecycleBin(owner, null, 0);
+        const int Cancelled = unchecked((int)0x800704C7);
+        if (hr == 0 || hr == Cancelled) return null;
+        return new System.ComponentModel.Win32Exception(hr & 0xFFFF).Message;
+    }
 
     /// <summary>The bin folders that belong to the current user, one per drive.</summary>
     public static IEnumerable<string> BinFolders()
@@ -156,7 +169,9 @@ public static class RecycleBin
 
     static void TryDelete(string file) { try { File.Delete(file); } catch { } }
 
-    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    // Natural alignment (24 bytes on 64-bit). A packed 20-byte layout is rejected by Windows with E_INVALIDARG,
+    // which made the bin always look empty and kept "Empty Recycle Bin" greyed out.
+    [StructLayout(LayoutKind.Sequential)]
     struct SHQUERYRBINFO { public int cbSize; public long i64Size; public long i64NumItems; }
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
