@@ -276,8 +276,8 @@
                 </DockPanel>
               </Border>
 
-              <TextBlock Style="{StaticResource H2}" Text="Updates"/>
-              <Border Style="{StaticResource Row}">
+              <TextBlock x:Name="UpdatesHeader" Style="{StaticResource H2}" Text="Updates"/>
+              <Border x:Name="UpdatesRow" Style="{StaticResource Row}">
                 <DockPanel>
                   <Button x:Name="UpdateBtn" DockPanel.Dock="Right" Style="{StaticResource DlgButton}" Content="Check for updates"
                           VerticalAlignment="Center" Click="CheckUpdate_Click"/>
