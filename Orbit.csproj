@@ -12,6 +12,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.0.5</Version>
     <Product>Orbit File Manager</Product>
+    <!-- the Store package (packaging\Orbit.Package) builds Orbit for win-x64, so restore must include it -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <!-- the installer, the Linux app (linux\, Avalonia) and release output are separate projects / folders -->
