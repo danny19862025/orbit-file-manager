@@ -5,7 +5,7 @@
 **A fast, modern file manager for Windows 10 and 11 — and Linux.**
 Tabs, four views, instant search, previews, archives, split panes, network drives, themes and icon packs — in one calm, keyboard-friendly window.
 
-[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
+[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Microsoft Store**](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare) · [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
 
 ![Orbit](docs/screenshots/main-grid.png)
 
@@ -37,7 +37,8 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 
 | Your computer | Download | What it is |
 |---|---|---|
-| Windows 10 / 11 | **[`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe)** | The installer — **recommended**. |
+| Windows 10 / 11 | **[Microsoft Store](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare)** | One-click install & automatic updates from the Microsoft Store — **recommended**. |
+| Windows 10 / 11 | **[`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe)** | Standalone per-user Windows installer. |
 | Windows 10 / 11 | [`Orbit-1.0.4-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-win-x64.zip) | Portable copy: unzip anywhere and run `Orbit.exe`. Nothing is installed. |
 | Linux (64-bit) | **[`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz)** | Linux package with an install script. |
 | Any | [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) | Checksums, if you want to check your download wasn't damaged or changed. |
@@ -45,6 +46,8 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 ### Windows — step by step
 
 **Requirements:** Windows 10 (version 1903 or later) or Windows 11, 64-bit. No administrator rights needed.
+
+> **Easiest option (recommended):** Get Orbit directly from the **[Microsoft Store](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare)** for one-click install and automatic updates — or install manually with the steps below.
 
 1. **Check your Windows.** Press <kbd>Win</kbd>+<kbd>R</kbd>, type `winver` and press <kbd>Enter</kbd> — you need Windows 10 version 1903 or newer, or Windows 11. (Almost every PC sold since 2010 is 64-bit.)
 2. **Download the installer:** [`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe). It's saved to your **Downloads** folder.
