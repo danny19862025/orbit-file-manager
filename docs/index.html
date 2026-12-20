@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Orbit — File Manager for Windows and Linux</title>
-<meta name="description" content="Orbit is a native desktop file manager for Windows 10/11 and Linux with tabs, four views, fuzzy search, quick preview, archives, disk space map, media conversion, and AES-256 locked folders." />
+<title>Orbit — File Manager for Windows, macOS, and Linux</title>
+<meta name="description" content="Orbit is a native desktop file manager for Windows 10/11, macOS (Apple Silicon &amp; Intel), and Linux with tabs, four views, fuzzy search, quick preview, archives, disk space map, media conversion, and AES-256 locked folders." />
 <meta name="theme-color" content="#07080d" />
 <link rel="icon" type="image/png" href="./orbit-256.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,7 +45,7 @@
         </div>
       </div>
 
-      <div class="intro"><p>File manager for Windows &amp; Linux</p></div>
+      <div class="intro"><p>File manager for Windows, macOS &amp; Linux</p></div>
       <div class="hero" id="hero">
         <h1 id="wordmark">Orbit</h1>
         <div class="sweep" aria-hidden="true">Orbit</div>
@@ -70,18 +70,19 @@
       <div class="wrap">
         <div class="pitch-grid">
           <div class="rv">
-            <p class="meta">Windows 10/11 (v1.0.4) &amp; Linux x64 (v1.0.3) · MIT License</p>
-            <h2 id="pitch-title">A quiet file manager for Windows and Linux</h2>
+            <p class="meta">Windows 10/11 (v1.0.4) · macOS (v1.0.4) · Linux x64 (v1.0.3) · MIT License</p>
+            <h2 id="pitch-title">A quiet file manager for Windows, macOS, and Linux</h2>
             <p class="lede">Tabs, four views, fuzzy search across drives, Spacebar quick preview, native archive browsing, a disk space map, media conversion, and AES-256 locked folders in one keyboard-first window.</p>
             <div class="dl-row">
               <a class="btn primary" href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener"><span class="ms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft Store</a>
               <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Windows .exe</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</a>
               <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz"><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</a>
             </div>
             <div class="keys">
-              <span><kbd>Ctrl+K</kbd>Find anything</span>
+              <span><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd>Find anything</span>
               <span><kbd>Space</kbd>Quick preview</span>
-              <span><kbd>Ctrl+\</kbd>Split pane</span>
+              <span><kbd>Ctrl+\</kbd> / <kbd>⌘\</kbd>Split pane</span>
             </div>
           </div>
 
@@ -90,6 +91,7 @@
             <p>Self-contained .NET 10 builds. No runtime or admin rights required.</p>
             <div class="seg" role="tablist" aria-label="Operating system">
               <button type="button" role="tab" aria-selected="true" data-qi="win"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</button>
+              <button type="button" role="tab" aria-selected="false" data-qi="mac"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</button>
               <button type="button" role="tab" aria-selected="false" data-qi="linux"><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</button>
             </div>
             <div data-qi-panel="win">
@@ -99,6 +101,14 @@
                 <li><span class="n">03</span><span>Installs to <code>%LocalAppData%\Programs\Orbit</code> with no UAC prompt.</span></li>
               </ol>
               <div class="cmd"><div><small>Optional PowerShell checksum check</small><code>Get-FileHash .\OrbitSetup-1.0.4.exe</code></div><button class="copy" type="button" data-copy="Get-FileHash .\OrbitSetup-1.0.4.exe">Copy</button></div>
+            </div>
+            <div data-qi-panel="mac" hidden>
+              <ol class="steps">
+                <li><span class="n">01</span><span>Download <code>Orbit-1.0.4-osx-arm64.zip</code> (Apple Silicon) or <code>Orbit-1.0.4-osx-x64.zip</code> (Intel).</span></li>
+                <li><span class="n">02</span><span>Unpack and drag <code>Orbit.app</code> into <code>/Applications</code>.</span></li>
+                <li><span class="n">03</span><span>On first launch, clear Gatekeeper quarantine once (or Control-click → Open).</span></li>
+              </ol>
+              <div class="cmd"><div><small>Allow unsigned app on first launch</small><code>xattr -cr /Applications/Orbit.app</code></div><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">Copy</button></div>
             </div>
             <div data-qi-panel="linux" hidden>
               <ol class="steps">
@@ -179,7 +189,7 @@
           <article class="card feat rv" data-cat="browsing">
             <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>Quick preview</h3><kbd>Space</kbd></div>
             <p>Inspect images (including HEIC, AVIF, WebP, DDS), source code, PDFs, ZIP contents, and inline audio or video without leaving the window.</p>
-            <ul><li>Arrow keys step through the current folder</li><li>Windows PDF engine on Windows, pdftoppm and mpv on Linux</li></ul>
+            <ul><li>Arrow keys step through the current folder</li><li>Windows PDF engine on Windows, sips / Quick Look on macOS, pdftoppm and mpv on Linux</li></ul>
           </article>
           <article class="card feat rv" data-cat="tools">
             <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>Browse archives like folders</h3></div>
@@ -199,7 +209,7 @@
           <article class="card feat rv" data-cat="security">
             <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Password-locked folders</h3></div>
             <p>Turn any folder into a single encrypted <code>.orbitlock</code> file using AES-256-GCM in 1 MB chunks and PBKDF2-SHA256 with 600,000 iterations.</p>
-            <ul><li>Read-back verified before moving the original to Trash / Recycle Bin</li><li>Same format on Windows and Linux; passwords are never stored</li></ul>
+            <ul><li>Read-back verified before moving the original to Trash / Recycle Bin</li><li>Same format on Windows, macOS, and Linux; passwords are never stored</li></ul>
           </article>
           <article class="card feat wide rv" data-cat="security">
             <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Network drives and cloud folders</h3></div>
@@ -217,25 +227,25 @@
           <div>
             <p class="label">Platform parity</p>
             <h2 id="arch-title">Architecture and platform parity</h2>
-            <p>One settings format and one encrypted vault format shared across Windows (.NET 10 WPF) and Linux (.NET 10 Avalonia 12), with native OS integrations on each side.</p>
+            <p>One settings format and one encrypted vault format shared across Windows (.NET 10 WPF), macOS, and Linux (.NET 10 Avalonia 12), with native OS integrations on each side.</p>
           </div>
         </div>
         <div class="stats">
           <div class="card stat rv"><small>PBKDF2 key derivation</small><b>600,000</b><p>SHA-256 iterations per .orbitlock vault</p></div>
-          <div class="card stat rv"><small>Built-in themes</small><b>15 + 1</b><p>Fixed palettes plus live pywal / OS accent</p></div>
+          <div class="card stat rv"><small>Built-in themes</small><b>15 + 1</b><p>Fixed palettes plus live OS accent / pywal</p></div>
           <div class="card stat rv"><small>Icon packs</small><b>8</b><p>1,100+ Material icons plus Freedesktop themes</p></div>
           <div class="card stat rv"><small>Telemetry &amp; accounts</small><b>0</b><p>Offline by default; network only on request</p></div>
         </div>
         <div class="tbl rv">
           <table>
-            <thead><tr><th>Area</th><th>Windows 10 / 11</th><th>Linux (x64)</th></tr></thead>
+            <thead><tr><th>Area</th><th>Windows 10 / 11</th><th>macOS (arm64 / x64)</th><th>Linux (x64)</th></tr></thead>
             <tbody>
-              <tr><td>UI framework</td><td>.NET 10 WPF (self-contained x64)</td><td>.NET 10 Avalonia 12 (Wayland / XWayland &amp; X11)</td></tr>
-              <tr><td>Trash / Recycle Bin</td><td>Windows Recycle Bin (restore, empty, original path)</td><td>freedesktop.org Trash (~/.local/share/Trash &amp; .Trash-uid)</td></tr>
-              <tr><td>Network shares</td><td>Native Windows SMB &amp; WebClient + SSH.NET SFTP</td><td>GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP</td></tr>
-              <tr><td>Media &amp; PDF preview</td><td>Windows codecs, MediaElement &amp; Windows PDF engine</td><td>Embedded mpv, pdftoppm (poppler) &amp; ffmpeg thumbnails</td></tr>
-              <tr><td>Translucent glass</td><td>Windows 11 Mica / acrylic (5%–90% slider)</td><td>Compositor blur (KDE Plasma, Hyprland, picom)</td></tr>
-              <tr><td>Config &amp; vaults</td><td>%AppData%\Orbit\settings.json &amp; .orbitlock</td><td>~/.config/Orbit/settings.json &amp; cross-OS .orbitlock</td></tr>
+              <tr><td>UI framework</td><td>.NET 10 WPF (self-contained x64)</td><td>.NET 10 Avalonia 12 (.app, Apple Silicon &amp; Intel)</td><td>.NET 10 Avalonia 12 (Wayland / XWayland &amp; X11)</td></tr>
+              <tr><td>Trash / Recycle Bin</td><td>Windows Recycle Bin (restore, empty, original path)</td><td>macOS Trash (~/.Trash &amp; .Trashes/uid, restore &amp; empty)</td><td>freedesktop.org Trash (~/.local/share/Trash &amp; .Trash-uid)</td></tr>
+              <tr><td>Network shares</td><td>Native Windows SMB &amp; WebClient + SSH.NET SFTP</td><td>Native macOS SMB / WebDAV (/Volumes) + SSH.NET SFTP</td><td>GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP</td></tr>
+              <tr><td>Media &amp; PDF preview</td><td>Windows codecs, MediaElement &amp; Windows PDF engine</td><td>Built-in sips &amp; Quick Look, optional mpv &amp; poppler</td><td>Embedded mpv, pdftoppm (poppler) &amp; ffmpeg thumbnails</td></tr>
+              <tr><td>Translucent glass</td><td>Windows 11 Mica / acrylic (5%–90% slider)</td><td>Native macOS vibrancy (AcrylicBlur, 5%–90% slider)</td><td>Compositor blur (KDE Plasma, Hyprland, picom)</td></tr>
+              <tr><td>Config &amp; vaults</td><td>%AppData%\Orbit\settings.json &amp; .orbitlock</td><td>~/Library/Application Support/Orbit &amp; .orbitlock</td><td>~/.config/Orbit/settings.json &amp; cross-OS .orbitlock</td></tr>
             </tbody>
           </table>
         </div>
@@ -249,10 +259,11 @@
           <div>
             <p class="label">Download</p>
             <h2 id="install-title">Download and install</h2>
-            <p>Self-contained releases for Linux and Windows. No .NET runtime install, no root or administrator prompt, and MIT licensed.</p>
+            <p>Self-contained releases for Windows, macOS, and Linux. No .NET runtime install, no root or administrator prompt, and MIT licensed.</p>
           </div>
           <div class="seg" role="tablist" aria-label="Operating system" id="instTabs">
             <button type="button" role="tab" aria-selected="true" data-os="win"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</button>
+            <button type="button" role="tab" aria-selected="false" data-os="mac"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</button>
             <button type="button" role="tab" aria-selected="false" data-os="linux"><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</button>
           </div>
         </div>
@@ -274,6 +285,26 @@
               <div class="cmd"><code>.\OrbitSetup-1.0.4.exe /quiet /desktop</code><button class="copy" type="button" data-copy=".\OrbitSetup-1.0.4.exe /quiet /desktop">Copy</button></div></li>
           </ol>
           <div class="inst-foot"><span>The standalone .exe is not code-signed yet. If Windows SmartScreen appears, click More info, then Run anyway.</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">All releases on GitHub <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+
+        <div class="card inst" data-os-panel="mac" hidden>
+          <h3>Orbit for macOS</h3>
+          <p>macOS 12 Monterey or later on Apple Silicon (M1–M4) and Intel Macs. Self-contained Orbit.app — no .NET install required.</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download Apple Silicon (arm64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip">Intel Mac (x64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>Download, unpack, and drag Orbit.app to Applications</b><p>Double-click the downloaded .zip and move Orbit.app into /Applications. Uses native ⌘ shortcuts, macOS Trash, Finder reveal, and iCloud Drive / CloudStorage detection.</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>First launch (unsigned app)</b><p>Because Orbit is not yet notarised with an Apple Developer ID, clear the quarantine attribute once in Terminal (or Control-click Orbit.app › Open).</p></div></div>
+              <div class="cmd"><code>xattr -cr /Applications/Orbit.app</code><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">Copy</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>Optional: add the orbit CLI command</b><p>Launch Orbit on any folder from Terminal (e.g. orbit . or orbit --space ~/Downloads).</p></div></div>
+              <div class="cmd"><code>sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit</code><button class="copy" type="button" data-copy="sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit">Copy</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">04</span><div><b>Optional: install Homebrew helpers</b><p>HEIC/TIFF/BMP/GIF conversion and Quick Look thumbnails work out of the box via macOS sips &amp; qlmanage. Install mpv, ffmpeg, and poppler for inline video playback and media conversion.</p></div></div>
+              <div class="cmd"><code>brew install mpv ffmpeg poppler rclone</code><button class="copy" type="button" data-copy="brew install mpv ffmpeg poppler rclone">Copy</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>Remove anytime by dragging <code>Orbit.app</code> to Trash (settings live in <code>~/Library/Application Support/Orbit</code>).</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">All releases on GitHub <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
         </div>
 
         <div class="card inst" data-os-panel="linux" hidden>

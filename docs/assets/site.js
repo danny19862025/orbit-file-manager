@@ -180,6 +180,10 @@ const TABS = [
 ];
 const VIEWS = [["grid", "Grid"], ["details", "Details"], ["columns", "Columns"], ["tree", "Tree"]];
 const FILES = [
+  { id: "f-macos", name: "macos", kind: "folder", size: "22 items", modified: "Today, 15:02", tag: "sky", tab: "workspace",
+    previewTitle: "macos/ — Avalonia 12 edition", previewMeta: "22 files · .NET 10 · Apple Silicon & Intel",
+    previewSnippet: "macos/\n├── Orbit.macOS.csproj\n├── build-release.sh\n├── packaging/Info.plist\n└── src/Trash.cs",
+    children: [["Orbit.macOS.csproj", "code", "3.4 KB"], ["build-release.sh", "code", "2.1 KB"], ["Info.plist", "code", "1.5 KB"], ["Trash.cs", "code", "9.6 KB"]] },
   { id: "f-linux", name: "linux", kind: "folder", size: "48 items", modified: "Today, 14:20", tag: "sky", tab: "workspace",
     previewTitle: "linux/ — Avalonia 12 edition", previewMeta: "48 files · .NET 10 · Wayland & X11",
     previewSnippet: "linux/\n├── Orbit.Linux.csproj\n├── packaging/install.sh\n├── src/MainWindow.axaml\n└── src/Trash.cs",
@@ -189,7 +193,7 @@ const FILES = [
     previewSnippet: "public static void Apply(string name, int transparency)\n{\n  var t = Find(name);\n  // Writes DynamicResource brushes so the running app restyles live\n}" },
   { id: "f-vault", name: "tax-records-2026.orbitlock", kind: "lock", size: "42.6 MB", modified: "Yesterday", tag: "rose", tab: "workspace",
     previewTitle: "tax-records-2026.orbitlock", previewMeta: "AES-256-GCM · PBKDF2-SHA256 (600,000 iterations)",
-    previewSnippet: "Header: ORBITLK1 (version 1)\nChunk size: 1 MB authenticated AEAD\nCross-OS: Unlocks on both Windows and Linux" },
+    previewSnippet: "Header: ORBITLK1 (version 1)\nChunk size: 1 MB authenticated AEAD\nCross-OS: Unlocks on Windows, macOS, and Linux" },
   { id: "f-arc", name: "Orbit-1.0.3-linux-x64.tar.gz", kind: "archive", size: "38.4 MB", modified: "Dec 11, 09:42", tag: "amber", tab: "workspace",
     previewTitle: "Orbit-1.0.3-linux-x64.tar.gz", previewMeta: "Compressed TAR · Browseable as arc: virtual folder",
     previewSnippet: "arc:Orbit-1.0.3-linux-x64.tar.gz::\n├── orbit\n├── install.sh\n├── uninstall.sh\n└── icons/",
@@ -216,7 +220,7 @@ const byId = (id) => FILES.find((f) => f.id === id);
 const S = {
   theme: "catppuccin-mocha", view: "grid", tab: "workspace", q: "", tag: null, sel: "f-linux",
   split: false, preview: false, open: { "f-linux": true }, drop: ["f-vault"], over: false,
-  splitFiles: ["OrbitSetup-1.0.4.exe", "Orbit-1.0.3-linux-x64.tar.gz", "SHA256SUMS.txt"]
+  splitFiles: ["OrbitSetup-1.0.4.exe", "Orbit-1.0.4-osx-arm64.zip", "Orbit-1.0.3-linux-x64.tar.gz", "SHA256SUMS.txt"]
 };
 const sim = $("#sim"), themeWrap = $("#themes");
 let lastPane = "";
