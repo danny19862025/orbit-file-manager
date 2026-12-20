@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Orbit for macOS (Avalonia 12, Apple Silicon arm64 + Intel x64).
+       Shares platform-neutral Avalonia UI & core files from ../linux/src and platform-neutral core files from ../. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>orbit</AssemblyName>
+    <RootNamespace>Orbit</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Version>1.0.4</Version>
+    <Product>Orbit File Manager</Product>
+    <Description>A fast, modern file manager for macOS</Description>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);MACOS</DefineConstants>
+    <NoWarn>$(NoWarn);CS1998;CS4014;AVLN3001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="Svg.Skia" Version="4.9.1" />
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Platform-neutral files shared unchanged with the Windows and Linux apps -->
+    <Compile Include="../AppInfo.cs" Link="Shared/AppInfo.cs" />
+    <Compile Include="../Freedesktop.cs" Link="Shared/Freedesktop.cs" />
+
+    <!-- Platform-neutral Avalonia UI & core files shared with ../linux/src -->
+    <Compile Include="../linux/src/App.axaml.cs" Link="Shared/App.axaml.cs" />
+    <Compile Include="../linux/src/Archives.cs" Link="Shared/Archives.cs" />
+    <Compile Include="../linux/src/ConvertWindow.cs" Link="Shared/ConvertWindow.cs" />
+    <Compile Include="../linux/src/Dialogs.cs" Link="Shared/Dialogs.cs" />
+    <Compile Include="../linux/src/FileOps.cs" Link="Shared/FileOps.cs" />
+    <Compile Include="../linux/src/FolderLock.cs" Link="Shared/FolderLock.cs" />
+    <Compile Include="../linux/src/FuzzySearch.cs" Link="Shared/FuzzySearch.cs" />
+    <Compile Include="../linux/src/IconPack.cs" Link="Shared/IconPack.cs" />
+    <Compile Include="../linux/src/LockWindow.cs" Link="Shared/LockWindow.cs" />
+    <Compile Include="../linux/src/MainWindow.Archives.cs" Link="Shared/MainWindow.Archives.cs" />
+    <Compile Include="../linux/src/MainWindow.DragDrop.cs" Link="Shared/MainWindow.DragDrop.cs" />
+    <Compile Include="../linux/src/MainWindow.Network.cs" Link="Shared/MainWindow.Network.cs" />
+    <Compile Include="../linux/src/MainWindow.Search.cs" Link="Shared/MainWindow.Search.cs" />
+    <Compile Include="../linux/src/MainWindow.Sidebar.cs" Link="Shared/MainWindow.Sidebar.cs" />
+    <Compile Include="../linux/src/MainWindow.Split.cs" Link="Shared/MainWindow.Split.cs" />
+    <Compile Include="../linux/src/MainWindow.Test.cs" Link="Shared/MainWindow.Test.cs" />
+    <Compile Include="../linux/src/MainWindow.Views.cs" Link="Shared/MainWindow.Views.cs" />
+    <Compile Include="../linux/src/Mime.cs" Link="Shared/Mime.cs" />
+    <Compile Include="../linux/src/Models.cs" Link="Shared/Models.cs" />
+    <Compile Include="../linux/src/Render.cs" Link="Shared/Render.cs" />
+    <Compile Include="../linux/src/SpaceWindow.cs" Link="Shared/SpaceWindow.cs" />
+    <Compile Include="../linux/src/Themes.cs" Link="Shared/Themes.cs" />
+    <Compile Include="../linux/src/Ui.cs" Link="Shared/Ui.cs" />
+    <Compile Include="../linux/src/VirtualizingWrapPanel.cs" Link="Shared/VirtualizingWrapPanel.cs" />
+
+    <!-- macOS-specific implementations -->
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Avalonia XAML (shared App.axaml & MainWindow.axaml) -->
+    <AvaloniaXaml Include="../linux/src/App.axaml" Link="src/App.axaml" />
+    <AvaloniaXaml Include="../linux/src/MainWindow.axaml" Link="src/MainWindow.axaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="../linux/Assets/Fonts/OrbitIcons.ttf" Link="Assets/Fonts/OrbitIcons.ttf" />
+    <AvaloniaResource Include="../linux/Assets/orbit.png" Link="Assets/orbit.png" />
+    <!-- Same icon packs as the Windows and Linux apps -->
+    <EmbeddedResource Include="../Assets/material-icons.json" LogicalName="Orbit.material-icons.json" />
+    <None Include="../Assets/icons/**/*" Link="icons/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../linux/Assets/Fonts/FluentSystemIcons-LICENSE.txt" Link="FluentSystemIcons-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

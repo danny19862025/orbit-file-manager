@@ -2,10 +2,10 @@
 
 # Orbit
 
-**A fast, modern file manager for Windows 10 and 11 — and Linux.**
+**A fast, modern file manager for Windows 10 and 11, macOS, and Linux.**
 Tabs, four views, instant search, previews, archives, split panes, network drives, themes and icon packs — in one calm, keyboard-friendly window.
 
-[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Microsoft Store**](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare) · [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
+[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Microsoft Store**](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare) · [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe) · [**macOS (Apple Silicon)**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip) · [**macOS (Intel)**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
 
 ![Orbit](docs/screenshots/main-grid.png)
 
@@ -13,7 +13,7 @@ Tabs, four views, instant search, previews, archives, split panes, network drive
 
 ## Contents
 
-- [Install](#install) — [Windows](#windows--step-by-step) · [Linux](#linux) · [Update](#update) · [Uninstall](#uninstall) · [Installation problems](#installation-problems)
+- [Install](#install) — [Windows](#windows--step-by-step) · [macOS](#macos) · [Linux](#linux) · [Update](#update) · [Uninstall](#uninstall) · [Installation problems](#installation-problems)
 - [The main window](#the-main-window) — sidebar, tabs, path bar, command bar, status bar
 - [Views](#views) — Grid, Details, Columns, Tree
 - [Working with files](#working-with-files) — open, create, copy, move, rename, delete, drag and drop, tags, Properties
@@ -40,6 +40,8 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 | Windows 10 / 11 | **[Microsoft Store](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare)** | One-click install & automatic updates from the Microsoft Store — **recommended**. |
 | Windows 10 / 11 | **[`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe)** | Standalone per-user Windows installer. |
 | Windows 10 / 11 | [`Orbit-1.0.4-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-win-x64.zip) | Portable copy: unzip anywhere and run `Orbit.exe`. Nothing is installed. |
+| macOS (Apple Silicon) | **[`Orbit-1.0.4-osx-arm64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip)** | Self-contained `Orbit.app` for M1/M2/M3/M4 Macs. |
+| macOS (Intel) | **[`Orbit-1.0.4-osx-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip)** | Self-contained `Orbit.app` for Intel Macs. |
 | Linux (64-bit) | **[`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz)** | Linux package with an install script. |
 | Any | [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) | Checksums, if you want to check your download wasn't damaged or changed. |
 
@@ -79,6 +81,22 @@ That's it. The installer also registered Orbit in **Settings › Apps**, so you 
 4. Open that folder and double-click **`Orbit.exe`**. Nothing is added to the Start menu or Settings › Apps; to remove it, delete the folder.
 
 **Silent install (for scripts and IT):** `OrbitSetup-1.0.4.exe /quiet` installs with the defaults; add `/dir="D:\Apps\Orbit"` to choose the folder and `/desktop` for a desktop shortcut.
+
+### macOS
+
+Orbit runs natively on macOS 12 Monterey or later (Apple Silicon & Intel) with `⌘` Command shortcuts, macOS Trash (`~/.Trash`), `/Volumes` drives with `diskutil` Eject and `hdiutil` DMG/ISO mounting, native macOS SMB/WebDAV + SSH.NET SFTP, iCloud Drive & `~/Library/CloudStorage` detection, native macOS vibrancy, and built-in `sips` / Quick Look thumbnails. See **[Orbit for macOS](macos/README.md)** for full details.
+
+1. Download **[`Orbit-1.0.4-osx-arm64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip)** (Apple Silicon) or **[`Orbit-1.0.4-osx-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip)** (Intel).
+2. Double-click the `.zip` and drag **`Orbit.app`** into **`/Applications`**.
+3. On first launch (unsigned app), clear the Gatekeeper quarantine flag once (or Control-click `Orbit.app` › **Open**):
+   ```sh
+   xattr -cr /Applications/Orbit.app
+   ```
+4. *(Optional)* Add the `orbit` CLI command and Homebrew helpers:
+   ```sh
+   sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit
+   brew install mpv ffmpeg poppler rclone
+   ```
 
 ### Linux
 
