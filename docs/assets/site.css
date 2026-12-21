@@ -396,6 +396,24 @@ kbd {
 }
 .seg button:hover { color: var(--ink-2); }
 .seg button[aria-selected="true"] { background: var(--raise); color: var(--ink); }
+.os-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.os-btn {
+  height: 48px; padding: 0 22px; font-size: 19px; color: var(--ink-2);
+  border-color: rgba(194, 204, 255, 0.22);
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.os-btn > span { display: inline-flex; align-items: center; gap: 10px; }
+.os-btn .i { font-size: 21px; }
+.os-btn:hover { color: var(--ink); border-color: rgba(194, 204, 255, 0.36); }
+.os-btn[aria-selected="true"] {
+  background: #171c2b; color: #fff; border-color: rgba(194, 204, 255, 0.42);
+}
+.os-btn[aria-selected="true"]::before { opacity: 0.32; }
+.os-btn[aria-selected="true"] .glow { --loop: 6s; }
+.os-btn[aria-selected="true"] .glow::before,
+.os-btn[aria-selected="true"] .glow::after { opacity: 0.85; }
+#quick-install .os-btn { height: 44px; padding: 0 18px; font-size: 16.5px; }
+#quick-install .os-btn .i { font-size: 18px; }
 .steps { list-style: none; display: grid; gap: 12px; font-size: 14.5px; color: var(--ink-2); padding-top: 16px; border-top: 1px solid var(--line); }
 .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; }
 .steps .n { font-family: var(--mono); font-size: 12px; color: var(--flare-2); padding-top: 3px; }
