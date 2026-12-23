@@ -54,6 +54,8 @@ public static class AppInfo
     /// <summary>Compares this build with the newest GitHub release of <see cref="RepoUrl"/>.</summary>
     public static async Task<UpdateResult> CheckForUpdateAsync()
     {
+        // Microsoft Store policy 10.2.5: never look for updates outside the Store, whatever the UI shows
+        if (IsPackaged) return new UpdateResult(false, null, null, "Updates come from the Microsoft Store.");
         if (!TryGetRepo(out var owner, out var repo))
             return new UpdateResult(false, null, null, "Add your GitHub repository link in AppInfo.cs to enable update checks.");
         try
