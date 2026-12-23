@@ -5,7 +5,7 @@
 **A fast, modern file manager for Windows 10 and 11 — and Linux.**
 Tabs, four views, instant search, previews, archives, split panes, network drives, themes and icon packs — in one calm, keyboard-friendly window.
 
-[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Microsoft Store**](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare) · [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
+[**🌐 Visit the Orbit Website**](https://danny19862025.github.io/orbit-file-manager/) · **⬇ Download:** [**Microsoft Store**](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare) · [**Windows**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe) · [**Linux**](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz) · [all releases](https://github.com/danny19862025/orbit-file-manager/releases/latest) · [Report a bug](https://github.com/danny19862025/orbit-file-manager/issues) · [Buy me a coffee](https://buymeacoffee.com/danny1986)
 
 ![Orbit](docs/screenshots/main-grid.png)
 
@@ -38,9 +38,9 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 | Your computer | Download | What it is |
 |---|---|---|
 | Windows 10 / 11 | **[Microsoft Store](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare)** | One-click install & automatic updates from the Microsoft Store — **recommended**. |
-| Windows 10 / 11 | **[`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe)** | Standalone per-user Windows installer. |
-| Windows 10 / 11 | [`Orbit-1.0.4-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-win-x64.zip) | Portable copy: unzip anywhere and run `Orbit.exe`. Nothing is installed. |
-| Linux (64-bit) | **[`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz)** | Linux package with an install script. |
+| Windows 10 / 11 | **[`OrbitSetup-1.0.6.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe)** | Standalone per-user Windows installer. |
+| Windows 10 / 11 | [`Orbit-1.0.6-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-win-x64.zip) | Portable copy: unzip anywhere and run `Orbit.exe`. Nothing is installed. |
+| Linux (64-bit) | **[`Orbit-1.0.6-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz)** | Linux package with an install script. |
 | Any | [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) | Checksums, if you want to check your download wasn't damaged or changed. |
 
 ### Windows — step by step
@@ -50,13 +50,13 @@ All files are on the [Releases page](https://github.com/danny19862025/orbit-file
 > **Easiest option (recommended):** Get Orbit directly from the **[Microsoft Store](https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&gl=AU&ocid=pdpshare)** for one-click install and automatic updates — or install manually with the steps below.
 
 1. **Check your Windows.** Press <kbd>Win</kbd>+<kbd>R</kbd>, type `winver` and press <kbd>Enter</kbd> — you need Windows 10 version 1903 or newer, or Windows 11. (Almost every PC sold since 2010 is 64-bit.)
-2. **Download the installer:** [`OrbitSetup-1.0.4.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.4.exe). It's saved to your **Downloads** folder.
+2. **Download the installer:** [`OrbitSetup-1.0.6.exe`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe). It's saved to your **Downloads** folder.
 3. *(Optional)* **Check the download.** Open **PowerShell** in your Downloads folder and run
    ```powershell
-   Get-FileHash .\OrbitSetup-1.0.4.exe
+   Get-FileHash .\OrbitSetup-1.0.6.exe
    ```
-   The `Hash` it prints should be the same as the `OrbitSetup-1.0.4.exe` line in [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) (letter case doesn't matter).
-4. **Run the installer** — double-click `OrbitSetup-1.0.4.exe`.
+   The `Hash` it prints should be the same as the `OrbitSetup-1.0.6.exe` line in [`SHA256SUMS.txt`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt) (letter case doesn't matter).
+4. **Run the installer** — double-click `OrbitSetup-1.0.6.exe`.
    > **If you see “Windows protected your PC”:** Orbit isn't code-signed yet, so Microsoft SmartScreen warns about it the first time.
    > Click **More info**, then **Run anyway**.
 5. **Choose your options** in the *Orbit Setup* window:
@@ -73,12 +73,12 @@ That's it. The installer also registered Orbit in **Settings › Apps**, so you 
 
 **Portable copy instead (no installer):**
 
-1. Download [`Orbit-1.0.4-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-win-x64.zip).
+1. Download [`Orbit-1.0.6-win-x64.zip`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-win-x64.zip).
 2. Right-click the zip › **Properties**, tick **Unblock** if it's there, then **OK** (stops Windows warning about every file inside).
 3. Right-click › **Extract All…** and choose a folder — for example a USB stick or `D:\Apps\Orbit`.
 4. Open that folder and double-click **`Orbit.exe`**. Nothing is added to the Start menu or Settings › Apps; to remove it, delete the folder.
 
-**Silent install (for scripts and IT):** `OrbitSetup-1.0.4.exe /quiet` installs with the defaults; add `/dir="D:\Apps\Orbit"` to choose the folder and `/desktop` for a desktop shortcut.
+**Silent install (for scripts and IT):** `OrbitSetup-1.0.6.exe /quiet` installs with the defaults; add `/dir="D:\Apps\Orbit"` to choose the folder and `/desktop` for a desktop shortcut.
 
 ### Linux
 
@@ -96,10 +96,10 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    uname -m
    ```
    It should print `x86_64`. (ARM computers such as a Raspberry Pi print `aarch64`; there's no ARM download yet — see [Build from source](#build-from-source).)
-2. **Download the package** — either click [`Orbit-1.0.3-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz) (it's saved to `~/Downloads`), or in the terminal:
+2. **Download the package** — either click [`Orbit-1.0.6-linux-x64.tar.gz`](https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz) (it's saved to `~/Downloads`), or in the terminal:
    ```sh
    cd ~/Downloads
-   wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.3-linux-x64.tar.gz
+   wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz
    ```
    (No `wget`? Use `curl -LO <same address>` instead.)
 3. *(Optional)* **Check the download:**
@@ -108,12 +108,12 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt
    sha256sum -c --ignore-missing SHA256SUMS.txt
    ```
-   It should print `Orbit-1.0.3-linux-x64.tar.gz: OK`.
+   It should print `Orbit-1.0.6-linux-x64.tar.gz: OK`.
 4. **Unpack it:**
    ```sh
    cd ~/Downloads
-   tar xf Orbit-1.0.3-linux-x64.tar.gz
-   cd Orbit-1.0.3-linux-x64
+   tar xf Orbit-1.0.6-linux-x64.tar.gz
+   cd Orbit-1.0.6-linux-x64
    ```
    (Or right-click the file in your file manager › *Extract here*, then open a terminal in the new folder.)
 5. **Install it:**
