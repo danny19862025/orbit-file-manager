@@ -194,9 +194,9 @@ const FILES = [
   { id: "f-vault", name: "tax-records-2026.orbitlock", kind: "lock", size: "42.6 MB", modified: "Yesterday", tag: "rose", tab: "workspace",
     previewTitle: "tax-records-2026.orbitlock", previewMeta: "AES-256-GCM · PBKDF2-SHA256 (600,000 iterations)",
     previewSnippet: "Header: ORBITLK1 (version 1)\nChunk size: 1 MB authenticated AEAD\nCross-OS: Unlocks on Windows, macOS, and Linux" },
-  { id: "f-arc", name: "Orbit-1.0.3-linux-x64.tar.gz", kind: "archive", size: "38.4 MB", modified: "Dec 11, 09:42", tag: "amber", tab: "workspace",
-    previewTitle: "Orbit-1.0.3-linux-x64.tar.gz", previewMeta: "Compressed TAR · Browseable as arc: virtual folder",
-    previewSnippet: "arc:Orbit-1.0.3-linux-x64.tar.gz::\n├── orbit\n├── install.sh\n├── uninstall.sh\n└── icons/",
+  { id: "f-arc", name: "Orbit-1.0.6-linux-x64.tar.gz", kind: "archive", size: "38.4 MB", modified: "Dec 11, 09:42", tag: "amber", tab: "workspace",
+    previewTitle: "Orbit-1.0.6-linux-x64.tar.gz", previewMeta: "Compressed TAR · Browseable as arc: virtual folder",
+    previewSnippet: "arc:Orbit-1.0.6-linux-x64.tar.gz::\n├── orbit\n├── install.sh\n├── uninstall.sh\n└── icons/",
     children: [["orbit", "code", "68.1 MB"], ["install.sh", "code", "3.2 KB"], ["uninstall.sh", "code", "1.8 KB"]] },
   { id: "f-readme", name: "README.md", kind: "doc", size: "21.4 KB", modified: "Today, 15:10", tag: "emerald", tab: "workspace",
     previewTitle: "README.md — Documentation", previewMeta: "Markdown",
@@ -220,7 +220,7 @@ const byId = (id) => FILES.find((f) => f.id === id);
 const S = {
   theme: "catppuccin-mocha", view: "grid", tab: "workspace", q: "", tag: null, sel: "f-linux",
   split: false, preview: false, open: { "f-linux": true }, drop: ["f-vault"], over: false,
-  splitFiles: ["OrbitSetup-1.0.4.exe", "Orbit-1.0.4-osx-arm64.zip", "Orbit-1.0.3-linux-x64.tar.gz", "SHA256SUMS.txt"]
+  splitFiles: ["OrbitSetup-1.0.6.exe", "Orbit-1.0.4-osx-arm64.zip", "Orbit-1.0.6-linux-x64.tar.gz", "SHA256SUMS.txt"]
 };
 const sim = $("#sim"), themeWrap = $("#themes");
 let lastPane = "";
@@ -301,7 +301,7 @@ function render() {
     </aside>
     <div class="sim-main">
       <div class="sim-files">${filesHTML(list, cur)}</div>
-      ${pane === "split" ? `<div class="pane${lastPane === "split" ? " stay" : ""}"><div class="pane-h"><span style="color:var(--ac);font-family:var(--mono);font-size:11.5px">~/Releases/v1.0.4</span><button type="button" data-act="split" aria-label="Close split pane">${ic("x")}</button></div>${S.splitFiles.map((n) => `<div class="row">${ic("archive")}<span>${esc(n)}</span></div>`).join("")}</div>` : ""}
+      ${pane === "split" ? `<div class="pane${lastPane === "split" ? " stay" : ""}"><div class="pane-h"><span style="color:var(--ac);font-family:var(--mono);font-size:11.5px">~/Releases/v1.0.6</span><button type="button" data-act="split" aria-label="Close split pane">${ic("x")}</button></div>${S.splitFiles.map((n) => `<div class="row">${ic("archive")}<span>${esc(n)}</span></div>`).join("")}</div>` : ""}
       ${pane === "preview" ? `<div class="pane${lastPane === "preview" ? " stay" : ""}"><div class="pane-h"><span style="color:var(--mu)">Quick preview</span><button type="button" data-act="preview" aria-label="Close quick preview">${ic("x")}</button></div><div class="pv-title">${ic(cur.kind)}<span>${esc(cur.previewTitle)}</span></div><p class="pv-meta">${esc(cur.previewMeta)}</p><pre>${esc(cur.previewSnippet)}</pre></div>` : ""}
     </div>
   </div>
