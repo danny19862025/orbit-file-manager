@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -20,6 +22,19 @@ public static class AppInfo
 
     public static Version Version => Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0);
     public static string VersionText => Version.ToString(3);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    static extern int GetCurrentPackageFullName(ref int length, StringBuilder name);
+
+    /// <summary>True when running from an MSIX/Store package (the Store handles updates there).</summary>
+    public static bool IsPackaged
+    {
+        get
+        {
+            try { int len = 0; return GetCurrentPackageFullName(ref len, null) == 122; /* ERROR_INSUFFICIENT_BUFFER */ }
+            catch { return false; }
+        }
+    }
 
     public static bool HasRepo => TryGetRepo(out _, out _);
 
