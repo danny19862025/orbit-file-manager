@@ -73,7 +73,17 @@ public partial class MainWindow
         menu.Items.Add(MI("Copy path", "\uE8C8", () => SetClipboardText(here), enabled: !IsTag(here)));
         menu.Items.Add(PasteAndGoItem(GoToLocation));
         if (IsRemote(here)) menu.Items.Add(MI("Open SSH terminal", "\uE756", () => OpenSsh(here)));
-        else menu.Items.Add(MI("Open in Terminal", "\uE756", () => Shell.OpenTerminal(here), enabled: !IsTag(here) && !Archives.IsArc(here)));
+        else menu.Items.Add(MI("Open in Terminal", "\uE756", () => Shell.OpenTerminal(here), enabled: CanOpenTerminal(here)));
         menu.IsOpen = true;
+    }
+
+    static bool CanOpenTerminal(string path) => !IsTag(path) && !Archives.IsArc(path);
+
+    void Terminal_Click(object sender, RoutedEventArgs e)
+    {
+        if (current == null) return;
+        var here = current.Path;
+        if (IsRemote(here)) OpenSsh(here);
+        else Try(() => Shell.OpenTerminal(here));
     }
 }

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
 using IOPath = System.IO.Path;
 
 namespace Orbit;
@@ -76,7 +77,17 @@ public partial class MainWindow
         menu.Items.Add(MI("Copy path", "\uE8C8", () => SetClipboardText(here), enabled: !IsTag(here)));
         menu.Items.Add(await PasteAndGoItem(GoToLocation));
         if (IsRemote(here)) menu.Items.Add(MI("Open SSH terminal", "\uE756", () => OpenSsh(here)));
-        else menu.Items.Add(MI("Open in Terminal", "\uE756", () => Shell.OpenTerminal(here), enabled: !IsTag(here) && !Archives.IsArc(here)));
+        else menu.Items.Add(MI("Open in Terminal", "\uE756", () => Shell.OpenTerminal(here), enabled: CanOpenTerminal(here)));
         OpenMenu(menu, AddressArea, false);
+    }
+
+    static bool CanOpenTerminal(string path) => !IsTag(path) && !Archives.IsArc(path);
+
+    void Terminal_Click(object sender, RoutedEventArgs e)
+    {
+        if (current == null) return;
+        var here = current.Path;
+        if (IsRemote(here)) OpenSsh(here);
+        else Try(() => Shell.OpenTerminal(here));
     }
 }
