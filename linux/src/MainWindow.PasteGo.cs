@@ -75,6 +75,8 @@ public partial class MainWindow
         var menu = new ContextMenu();
         menu.Items.Add(MI("Copy path", "\uE8C8", () => SetClipboardText(here), enabled: !IsTag(here)));
         menu.Items.Add(await PasteAndGoItem(GoToLocation));
+        if (IsRemote(here)) menu.Items.Add(MI("Open SSH terminal", "\uE756", () => OpenSsh(here)));
+        else menu.Items.Add(MI("Open in Terminal", "\uE756", () => Shell.OpenTerminal(here), enabled: !IsTag(here) && !Archives.IsArc(here)));
         OpenMenu(menu, AddressArea, false);
     }
 }

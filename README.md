@@ -271,7 +271,7 @@ Switch with **View** or `Ctrl+Shift+1…4`. Each view keeps your sort order and 
 - **Copy path:** `Ctrl+Shift+C`.
 - **Drag and drop:** onto folders, tabs, breadcrumbs, sidebar places, the Dropzone, the split pane, or other apps. Hold **Ctrl** to copy or **Shift** to move. Hovering over a folder while dragging springs it open.
 - **Tags:** right-click › **Tags** to give items colour tags; they show as dots and in the sidebar's Tags section. *Clear tags* removes them.
-- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu.
+- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu. *Open in Terminal* is also in the path bar's right-click menu.
 
 Copying, moving and deleting go through Windows itself, so you get the normal progress dialog, conflict prompts and undo.
 
