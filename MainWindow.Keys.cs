@@ -89,7 +89,7 @@ public partial class MainWindow
         ["rename"] = BeginRenameSelected,
         ["copy"] = () => CopyToClipboard(false),
         ["cut"] = () => CopyToClipboard(true),
-        ["paste"] = () => Paste(current?.Path),
+        ["paste"] = () => PasteOrGo(current?.Path, GoToLocation),
         ["copyPath"] = () => CopyPaths(Selected().Select(f => f.FullPath).DefaultIfEmpty(current?.Path)),
         ["delete"] = () => DeleteSelected(false),
         ["deletePermanent"] = () => DeleteSelected(true),

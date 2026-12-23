@@ -108,6 +108,7 @@ public partial class MainWindow
         foreach (FileItem f in sel) if (f.IsRemote) { anyRemote = true; break; }
 
         CmdNew.IsEnabled = !tag;
+        TerminalBtn.IsEnabled = CanOpenTerminal(current.Path);
         CmdCut.IsEnabled = n > 0 && !anyRemote;
         CmdCopy.IsEnabled = n > 0;
         CmdPaste.IsEnabled = !tag && clipboardHasFiles;

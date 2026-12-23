@@ -123,11 +123,11 @@ public partial class MainWindow
         Navigate(other);
     }
 
-    void SplitNavigate(string path)
+    void SplitNavigate(string path, string select = null)
     {
         if (!Same(path, splitPath)) splitBack.Push(splitPath);
         splitPath = Norm(path);
-        LoadSplit();
+        LoadSplit(select);
     }
 
     // ---------- loading ----------
@@ -217,7 +217,7 @@ public partial class MainWindow
         if (key == Key.Delete) { SplitDelete(sel, shift); return true; }
         if (ctrl && key == Key.C && !shift) { SplitCopy(sel, false); return true; }
         if (ctrl && key == Key.X) { SplitCopy(sel, true); return true; }
-        if (ctrl && key == Key.V) { Paste(splitPath); return true; }
+        if (ctrl && key == Key.V) { PasteOrGo(splitPath, SplitGoToLocation); return true; }
         if (ctrl && shift && key == Key.C) { CopyPaths(sel.Select(f => f.FullPath).DefaultIfEmpty(splitPath)); return true; }
         if (alt && key == Key.Enter) { if (sel.Count > 0) new PropertiesWindow(this, sel).Show(this); return true; }
         if (key == Key.Space && sel.Count == 1 && !sel[0].IsDir) { SplitOpenItem(sel[0]); return true; }
@@ -259,6 +259,7 @@ public partial class MainWindow
             menu.Items.Add(MI("Refresh", "", () => LoadSplit(), "F5"));
             menu.Items.Add(MI("Open in the main pane", "", () => Navigate(splitPath)));
             menu.Items.Add(MI("Copy path", "", () => SetClipboardText(splitPath)));
+            menu.Items.Add(await PasteAndGoItem(SplitGoToLocation));
         }
         else
         {

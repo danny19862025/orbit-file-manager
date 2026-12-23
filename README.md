@@ -224,6 +224,7 @@ Middle-click a sidebar item to open it in a new tab. Right-click for Open, Open 
 - **Back / Forward / Up** (`Alt+←` `Alt+→` `Alt+↑`, or the mouse's back and forward buttons) and **☆ Bookmark**.
 - **Breadcrumbs** — click any part to jump there; click a `›` to pick one of its subfolders; drop files on a crumb to put them there.
 - Click empty space in the bar (or press `Ctrl+L`) to **type or paste a path** — local folders, `\\server\share` network paths and `sftp://` addresses all work.
+- **Paste and go** — copy a path from anywhere, then press `Ctrl+V` in the file list to jump straight there. It's also in the right-click menu of the path bar and of empty space in a folder. A path to a file opens its folder with the file selected.
 - **⟳ Refresh** (`F5`). Folders also refresh on their own when files change.
 
 ### Command bar
@@ -264,13 +265,13 @@ Switch with **View** or `Ctrl+Shift+1…4`. Each view keeps your sort order and 
 - **Open:** double-click or `Enter`. Folders open in place (middle-click: new tab); files open in their default app. Right-click › **Open with…** to choose an app, **Show in folder** for search and tag results.
 - **Select:** click, `Ctrl`-click, `Shift`-click, `Ctrl+A`, or **drag a box** on empty space. Type the first letters of a name to jump to it.
 - **Create:** New › Folder (`Ctrl+Shift+N`) or a new text, Markdown, JSON, HTML or PowerShell file — Orbit starts renaming it straight away.
-- **Copy, cut and paste:** `Ctrl+C`, `Ctrl+X`, `Ctrl+V` — works together with File Explorer. Right-click a folder › *Paste into folder*.
+- **Copy, cut and paste:** `Ctrl+C`, `Ctrl+X`, `Ctrl+V` — works together with File Explorer. Right-click a folder › *Paste into folder*. If you copied a path as text instead of files, `Ctrl+V` opens it.
 - **Rename:** `F2`.
 - **Delete:** `Delete` sends to the Recycle Bin; `Shift+Delete` deletes permanently (Orbit asks first).
 - **Copy path:** `Ctrl+Shift+C`.
 - **Drag and drop:** onto folders, tabs, breadcrumbs, sidebar places, the Dropzone, the split pane, or other apps. Hold **Ctrl** to copy or **Shift** to move. Hovering over a folder while dragging springs it open.
 - **Tags:** right-click › **Tags** to give items colour tags; they show as dots and in the sidebar's Tags section. *Clear tags* removes them.
-- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu.
+- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu. *Open in Terminal* is also a button next to Refresh, and in the path bar's right-click menu.
 
 Copying, moving and deleting go through Windows itself, so you get the normal progress dialog, conflict prompts and undo.
 

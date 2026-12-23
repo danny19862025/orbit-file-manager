@@ -536,6 +536,7 @@ public partial class MainWindow
             menu.Items.Add(MI("Select all", "\uE8B3", () => ActiveList.SelectAll(), "Ctrl+A"));
             menu.Items.Add(new Separator());
             menu.Items.Add(MI("Copy address", "\uE8C8", () => SetClipboardText(here)));
+            menu.Items.Add(PasteAndGoItem(GoToLocation));
             menu.Items.Add(MI("Open SSH terminal", "\uE756", () => OpenSsh(here)));
             menu.Items.Add(MI("Disconnect", "\uE711", () =>
             {
