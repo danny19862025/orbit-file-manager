@@ -77,6 +77,7 @@ public partial class MainWindow
         ColumnsList.AddHandler(KeyDownEvent, ColumnsList_PreviewKeyDown, RoutingStrategies.Tunnel);
 
         AddressArea.PointerPressed += AddressArea_MouseDown;
+        AddressArea.ContextRequested += AddressArea_ContextRequested;
         AddressBox.KeyDown += AddressBox_KeyDown;
         AddressBox.LostFocus += (_, _) => EndEditAddress();
         SearchBox.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty) SearchBox_TextChanged(); };
@@ -376,6 +377,7 @@ public partial class MainWindow
     // =====================================================================
     void AddressArea_MouseDown(object sender, PointerPressedEventArgs e)
     {
+        if (!e.GetCurrentPoint(AddressArea).Properties.IsLeftButtonPressed) return;
         if (FindAncestor<Button>(e.Source) != null || AddressBox.IsVisible) return;
         BeginEditAddress();
         e.Handled = true;
@@ -1018,6 +1020,7 @@ public partial class MainWindow
             {
                 menu.Items.Add(new Separator());
                 menu.Items.Add(MI("Copy path", "", () => SetClipboardText(current.Path), "Ctrl+Shift+C"));
+                menu.Items.Add(await PasteAndGoItem(GoToLocation));
                 menu.Items.Add(MI("Open in Terminal", "", () => Shell.OpenTerminal(current.Path)));
                 menu.Items.Add(MI("Open in File Manager", "", () => Shell.OpenInFileManager(current.Path)));
                 menu.Items.Add(new Separator());

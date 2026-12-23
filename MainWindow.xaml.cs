@@ -2201,6 +2201,7 @@ public partial class MainWindow : Window
             {
                 menu.Items.Add(new Separator());
                 menu.Items.Add(MI("Copy path", "", () => SetClipboardText(current.Path), "Ctrl+Shift+C"));
+                menu.Items.Add(PasteAndGoItem(GoToLocation));
                 menu.Items.Add(MI("Open in Terminal", "", () => Shell.OpenTerminal(current.Path)));
                 menu.Items.Add(MI("Open in Explorer", "", () => Shell.OpenInExplorer(current.Path)));
                 menu.Items.Add(new Separator());

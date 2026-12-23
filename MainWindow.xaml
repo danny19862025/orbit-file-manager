@@ -610,7 +610,7 @@
             <Button x:Name="StarBtn" Style="{StaticResource IconButton}" Content="&#xE734;" Click="Star_Click" ToolTip="Bookmark this folder (Ctrl+D)" Margin="2,0,0,0"/>
           </StackPanel>
           <Grid x:Name="AddressArea" Grid.Column="1" Margin="10,0,6,0" Height="34" Background="Transparent"
-                MouseLeftButtonDown="AddressArea_MouseDown" Cursor="IBeam">
+                MouseLeftButtonDown="AddressArea_MouseDown" MouseRightButtonUp="AddressArea_RightClick" Cursor="IBeam">
             <ScrollViewer x:Name="CrumbScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
                           Focusable="False" Cursor="Arrow" HorizontalAlignment="Left">
               <ItemsControl ItemsSource="{Binding Crumbs}" ItemTemplate="{StaticResource CrumbTemplate}" Focusable="False" VerticalAlignment="Center">
