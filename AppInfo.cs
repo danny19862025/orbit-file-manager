@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -20,6 +22,19 @@ public static class AppInfo
 
     public static Version Version => Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0);
     public static string VersionText => Version.ToString(3);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    static extern int GetCurrentPackageFullName(ref int length, StringBuilder name);
+
+    /// <summary>True when running from an MSIX/Store package (the Store handles updates there).</summary>
+    public static bool IsPackaged
+    {
+        get
+        {
+            try { int len = 0; return GetCurrentPackageFullName(ref len, null) == 122; /* ERROR_INSUFFICIENT_BUFFER */ }
+            catch { return false; }
+        }
+    }
 
     public static bool HasRepo => TryGetRepo(out _, out _);
 
@@ -39,6 +54,8 @@ public static class AppInfo
     /// <summary>Compares this build with the newest GitHub release of <see cref="RepoUrl"/>.</summary>
     public static async Task<UpdateResult> CheckForUpdateAsync()
     {
+        // Microsoft Store policy 10.2.5: never look for updates outside the Store, whatever the UI shows
+        if (IsPackaged) return new UpdateResult(false, null, null, "Updates come from the Microsoft Store.");
         if (!TryGetRepo(out var owner, out var repo))
             return new UpdateResult(false, null, null, "Add your GitHub repository link in AppInfo.cs to enable update checks.");
         try

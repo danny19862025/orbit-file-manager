@@ -336,6 +336,9 @@ public partial class SettingsWindow : Window
         };
         LogoGlow.BeginAnimation(OpacityProperty, glow);
 
+        // Microsoft Store policy 10.2.5: a Store (MSIX) install may only update through the Store.
+        if (AppInfo.IsPackaged) UpdatesHeader.Visibility = UpdatesRow.Visibility = Visibility.Collapsed;
+
         bool repo = AppInfo.HasRepo, coffee = AppInfo.CoffeeUrl.Length > 0;
         RepoBtn.Visibility = IssueBtn.Visibility = repo ? Visibility.Visible : Visibility.Collapsed;
         CoffeeBtn.Visibility = coffee ? Visibility.Visible : Visibility.Collapsed;
