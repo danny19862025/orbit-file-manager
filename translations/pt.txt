@@ -189,3 +189,4 @@
 214 | Configurações
 215 | Ajustes de aparência: temas, transparência e pacotes de ícones.
 216 | Captura do Orbit: {note}
+217 | Gentoo (compile o gvfs com as USE flags samba e udisks)

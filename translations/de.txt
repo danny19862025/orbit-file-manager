@@ -189,3 +189,4 @@
 214 | Einstellungen
 215 | Darstellung: Themes, Transparenz und Icon-Pakete.
 216 | Orbit-Screenshot: {note}
+217 | Gentoo (gvfs mit den USE-Flags samba und udisks bauen)

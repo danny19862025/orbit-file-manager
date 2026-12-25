@@ -214,3 +214,4 @@
 214 | Settings
 215 | Appearance settings: themes, transparency and icon packs.
 216 | Orbit screenshot: {note}
+217 | Gentoo (build gvfs with the samba and udisks USE flags)

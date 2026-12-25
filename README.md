@@ -155,6 +155,7 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    - **Arch, Manjaro, EndeavourOS:** `sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3`
    - **Debian, Ubuntu, Linux Mint, Pop!_OS:** `sudo apt install mpv ffmpeg poppler-utils imagemagick gvfs-backends udisks2 rclone fuse3`
    - **Fedora:** `sudo dnf install mpv ffmpeg-free poppler-utils ImageMagick gvfs-smb udisks2 rclone fuse3`
+   - **Gentoo:** `sudo emerge --ask --noreplace media-video/mpv media-video/ffmpeg app-text/poppler media-gfx/imagemagick gnome-base/gvfs sys-fs/udisks net-misc/rclone sys-fs/fuse:3` (build gvfs with the `samba` and `udisks` USE flags)
 
 Your settings are saved in `~/.config/Orbit/settings.json` — the same format as on Windows — and folders locked with a password open on either system.
 

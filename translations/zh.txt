@@ -189,3 +189,4 @@
 214 | 设置
 215 | 外观设置：主题、透明度和图标包。
 216 | Orbit 截图：{note}
+217 | Gentoo（编译 gvfs 时启用 samba 和 udisks USE 标志）
