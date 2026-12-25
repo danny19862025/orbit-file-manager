@@ -1,0 +1,191 @@
+1 | Orbit — Gestionnaire de fichiers pour Windows, macOS et Linux
+2 | Orbit est un gestionnaire de fichiers natif pour Windows 10/11, macOS (Apple Silicon et Intel) et Linux : onglets, quatre vues, recherche approximative, aperçu rapide, archives, carte du disque, conversion de médias et dossiers verrouillés en AES-256.
+4 | Orbit, retour en haut
+5 | Lumière de scène : froide. Appuyez pour la réchauffer.
+6 | Prévisualiser
+7 | Fonctions
+8 | Architecture
+10 | Télécharger
+11 | Navigation principale
+15 | Gestionnaire de fichiers pour Windows, macOS et Linux
+16 | Onglets, quatre vues et recherche approximative sur tous les disques.
+17 | Une fenêtre calme, le clavier d’abord.
+18 | Télécharger Orbit
+19 | Essayer la fenêtre <1/>
+20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · Licence MIT
+21 | Un gestionnaire de fichiers calme pour Windows, macOS et Linux
+22 | Onglets, quatre vues, recherche approximative sur tous les disques, aperçu avec Espace, archives natives, carte du disque, conversion de médias et dossiers verrouillés en AES-256, dans une seule fenêtre pensée pour le clavier.
+27 | <1>Ctrl+K</1> / <2>⌘K</2>Tout trouver
+28 | <1>Space</1>Aperçu rapide
+29 | <1>Ctrl+\</1> / <2>⌘\</2>Diviser le volet
+30 | Comment installer
+31 | Versions .NET 10 autonomes. Aucun prérequis ni droit administrateur.
+33 | Système d’exploitation
+34 | Le plus simple : installez depuis le <1>Microsoft Store</1>, en un clic et avec mises à jour automatiques.
+35 | Ou lancez <1>OrbitSetup-1.0.6.exe</1> (si SmartScreen avertit : Informations complémentaires → Exécuter quand même).
+36 | S’installe dans <1>%LocalAppData%\Programs\Orbit</1> sans demande UAC.
+37 | Vérification facultative dans PowerShell
+38 | Copier
+39 | Téléchargez <1>Orbit-1.0.4-osx-arm64.zip</1> (Apple Silicon) ou <2>Orbit-1.0.4-osx-x64.zip</2> (Intel).
+40 | Décompressez et glissez <1>Orbit.app</1> dans <2>/Applications</2>.
+41 | Au premier lancement, retirez une fois la quarantaine Gatekeeper (ou Control-clic → Ouvrir).
+42 | Autoriser l’app non signée au premier lancement
+43 | Téléchargez <1>Orbit-1.0.6-linux-x64.tar.gz</1> et décompressez-le.
+44 | Lancez <1>./install.sh</1> pour installer dans <2>~/.local/opt/orbit</2> et enregistrer <3>orbit</3>.
+45 | Si vous voulez, lancez <1>~/.local/opt/orbit/install.sh --default</1> pour ouvrir les dossiers dans Orbit.
+46 | Décompresser et installer
+47 | Orbit sous Windows en vue Grid : emplacements, favoris, étiquettes, disques et réseau dans la barre latérale, une Dropzone en bas, dossiers et fichiers dans le volet principal.
+48 | Orbit sous Windows · Vue Grid
+49 | Emplacements · Favoris · Étiquettes · Disques · Réseau · Dropzone
+50 | Essayez ici
+51 | Aperçu interactif de la fenêtre
+52 | Passez entre les quatre vues d’Orbit et les palettes de <1>Themes.cs</1>, ouvrez un volet divisé, rassemblez des fichiers dans la Dropzone, ou activez la fenêtre et appuyez sur <2>Space</2> pour l’aperçu.
+53 | Thème
+54 | Glissez un fichier dans la Dropzone ou utilisez le + d’une carte. Un double-clic ouvre l’aperçu.
+55 | Captures
+56 | La vraie application, pas une maquette
+57 | Capturé dans Orbit même. Toutes ces vues et outils sont dans le même téléchargement.
+58 | Intégré
+59 | Outils intégrés, aucune extension requise
+60 | Recherche, aperçu, archives, analyse du disque, conversion locale, chiffrement de dossiers et lecteurs réseau sont tous dans Orbit.
+61 | Tout
+62 | Navigation
+63 | Outils intégrés
+64 | Sécurité et réseau
+65 | Filtrer les fonctions
+66 | <1/>Tout trouver sur vos disques
+67 | Recherche approximative dans un index d’arrière-plan de vos disques locaux. « invc 2026 » trouve « Invoices 2026 » et classe par qualité de correspondance.
+68 | Ignore les dossiers système comme Windows, /proc et /usr
+69 | Gardé en local dans search-index.bin pour un lancement immédiat
+70 | Mis à jour en direct quand un fichier est créé, renommé ou déplacé
+71 | <1/>Aperçu rapide
+72 | Inspectez images (dont HEIC, AVIF, WebP, DDS), code source, PDF, contenu ZIP, audio ou vidéo sans quitter la fenêtre.
+73 | Les flèches parcourent le dossier courant
+74 | Moteur PDF de Windows sous Windows, sips / Quick Look sous macOS, pdftoppm et mpv sous Linux
+75 | <1/>Le terminal en un clic
+76 | Le bouton terminal à côté de Refresh ouvre votre terminal dans le dossier affiché. Sur un serveur SFTP, il ouvre une session SSH.
+77 | Aussi dans le menu contextuel de la barre de chemin
+78 | Windows et Linux, depuis la version 1.0.6
+79 | <1/>Coller et y aller
+80 | Copiez un chemin depuis une discussion, un script ou un message d’erreur, puis appuyez sur <1>Ctrl+V</1> dans la liste : Orbit l’ouvre.
+81 | Accepte les chemins entre guillemets, les variables comme %APPDATA%, ~, les partages réseau et les adresses sftp://
+82 | Le chemin d’un fichier ouvre son dossier avec le fichier sélectionné
+83 | <1/>Des archives comme des dossiers
+84 | Ouvrez ZIP, RAR, 7z, TAR, .tar.gz, .jar, .apk et .cbz directement en chemins <1>arc:</1>, prévisualisez, extrayez un fichier par glisser ou montez des images ISO/VHD.
+85 | Lecture seule dans Orbit, avec demande claire de mot de passe
+86 | Compressez fichiers et dossiers en ZIP en un clic
+87 | <1/>Carte à bulles du disque
+88 | Une analyse en arrière-plan dessine dossiers et fichiers en bulles proportionnelles : les caches lourds sautent aux yeux. Strictement en lecture seule.
+89 | Double-cliquez sur une bulle pour descendre
+90 | Show in Orbit mène directement à l’élément
+91 | <1/>Conversion locale de médias
+92 | Convertissez des images par lots (JPG, PNG, TIFF, BMP, GIF) avec estimation de la taille avant d’enregistrer, plus vidéo et audio via ffmpeg.
+93 | Taille maximale 3840, 1920 ou 1280 px et réglage de qualité en option
+94 | Enregistre à côté de l’original, sans jamais écraser
+95 | <1/>Dossiers protégés par mot de passe
+96 | Transformez un dossier en un seul fichier chiffré <1>.orbitlock</1> avec AES-256-GCM par blocs de 1 Mo et PBKDF2-SHA256 à 600 000 itérations.
+97 | Relu et vérifié avant de mettre l’original à la corbeille
+98 | Même format sous Windows, macOS et Linux ; les mots de passe ne sont jamais enregistrés
+99 | <1/>Lecteurs réseau et dossiers cloud
+100 | Connectez-vous à SMB / Samba, SFTP intégré (SSH.NET), WebDAV et aux dossiers OneDrive, Google Drive, Dropbox et iCloud détectés.
+101 | Détecte les clés ~/.ssh et retient les empreintes SSH approuvées
+102 | Montages cloud en option via rclone + WinFsp (Windows) ou FUSE (Linux)
+103 | Parité des plateformes
+104 | Architecture et parité des plateformes
+105 | Un même format de réglages et de coffre chiffré pour Windows (.NET 10 WPF), macOS et Linux (.NET 10 Avalonia 12), avec une intégration native partout.
+106 | Dérivation de clé PBKDF2
+107 | Itérations SHA-256 par coffre .orbitlock
+108 | Thèmes intégrés
+109 | Palettes fixes plus accent du système / pywal
+110 | Packs d’icônes
+111 | Plus de 1 100 icônes Material et thèmes Freedesktop
+112 | Télémétrie et comptes
+113 | Hors ligne par défaut ; réseau sur demande
+114 | Domaine
+115 | Windows 10 / 11
+118 | Interface
+122 | Corbeille
+123 | Corbeille Windows (restaurer, vider, chemin d’origine)
+124 | Corbeille macOS (~/.Trash et .Trashes/uid, restaurer et vider)
+126 | Partages réseau
+130 | Aperçu médias et PDF
+131 | Codecs Windows, MediaElement et moteur PDF Windows
+132 | sips et Quick Look intégrés, mpv et poppler en option
+133 | mpv intégré, pdftoppm (poppler) et vignettes ffmpeg
+134 | Verre translucide
+135 | Mica / acrylique de Windows 11 (réglage 5 %–90 %)
+136 | Translucidité native macOS (AcrylicBlur, 5 %–90 %)
+137 | Flou du compositeur (KDE Plasma, Hyprland, picom)
+138 | Réglages et coffres
+142 | Télécharger et installer
+143 | Versions autonomes pour Windows, macOS et Linux. Pas de .NET à installer, ni root ni administrateur, sous licence MIT.
+144 | Orbit pour Windows
+145 | Windows 10 (version 1903 ou plus) ou Windows 11, 64 bits. Ni administrateur ni installation de .NET.
+146 | <1/>Télécharger OrbitSetup-1.0.6.exe
+147 | ZIP portable (win-x64)
+148 | Recommandé : installer depuis le Microsoft Store
+149 | Installation en un clic et mises à jour automatiques, sans alerte SmartScreen. Les nouvelles versions passent d’abord par Microsoft : le Store peut avoir quelques jours de retard sur le .exe.
+150 | Ou lancer OrbitSetup-1.0.6.exe
+151 | S’installe par utilisateur dans %LocalAppData%\Programs\Orbit, ajoute une entrée au menu Démarrer et s’inscrit dans Paramètres › Applications.
+152 | Facultatif : vérifier la somme SHA-256 dans PowerShell
+153 | Comparez le résultat à la ligne OrbitSetup-1.0.6.exe de SHA256SUMS.txt.
+154 | Facultatif : installation silencieuse pour scripts
+155 | Installe avec les valeurs par défaut ; dossier et raccourci bureau en option.
+156 | Le .exe autonome n’est pas encore signé. Si SmartScreen apparaît, cliquez sur Informations complémentaires, puis Exécuter quand même.
+157 | Toutes les versions sur GitHub <1/>
+158 | Orbit pour macOS
+159 | macOS 12 Monterey ou plus récent sur Apple Silicon (M1–M4) et Mac Intel. Orbit.app est autonome, sans .NET à installer.
+160 | <1/>Télécharger pour Apple Silicon (arm64)
+163 | Télécharger, décompresser et glisser Orbit.app dans Applications
+164 | Double-cliquez sur le .zip et déplacez Orbit.app dans /Applications. Raccourcis ⌘ natifs, corbeille macOS, Finder et détection d’iCloud Drive / CloudStorage.
+165 | Premier lancement (app non signée)
+166 | Orbit n’étant pas encore notariée avec un Apple Developer ID, retirez une fois l’attribut de quarantaine dans le Terminal (ou Control-clic sur Orbit.app › Ouvrir).
+167 | Facultatif : ajouter la commande orbit
+168 | Ouvrez Orbit sur n’importe quel dossier depuis le Terminal (p. ex. orbit . ou orbit --space ~/Downloads).
+169 | Facultatif : installer les outils Homebrew
+170 | La conversion HEIC/TIFF/BMP/GIF et les vignettes Quick Look marchent d’emblée via sips et qlmanage de macOS. Installez mpv, ffmpeg et poppler pour la vidéo et la conversion.
+171 | Supprimez-la quand vous voulez en glissant <1>Orbit.app</1> dans la corbeille (réglages dans <2>~/Library/Application Support/Orbit</2>).
+172 | Orbit pour Linux
+173 | Bureau Linux 64 bits (x86_64) : KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland. Ni root ni installation de .NET.
+174 | <1/>Télécharger Orbit-1.0.6-linux-x64.tar.gz
+175 | Télécharger, décompresser et installer pour votre compte
+176 | S’installe dans ~/.local/opt/orbit et ajoute le lanceur du menu et la commande orbit.
+177 | Facultatif : faire d’Orbit votre application de dossiers
+178 | Les dossiers ouverts depuis d’autres applications ou le bureau s’ouvriront dans Orbit.
+179 | Facultatif : installer les outils de bureau (exemple Arch)
+180 | Active l’aperçu mpv, la conversion ffmpeg, les PDF poppler, les partages gvfs-smb et l’éjection udisks2. Utilisez les paquets apt ou dnf équivalents sous Debian/Ubuntu ou Fedora.
+181 | Supprimez-le à tout moment avec <1>~/.local/opt/orbit/uninstall.sh</1> (ajoutez <2>--purge</2> pour effacer réglages et index de recherche).
+182 | Vos fichiers, une fenêtre calme
+183 | Gratuit et sous licence MIT. Sans compte, sans télémétrie, réseau seulement si vous le demandez.
+184 | <1/>Orbit <2>· Licence MIT · Zéro télémétrie</2>
+185 | Versions
+186 | Signaler un bug
+187 | Offrez-moi un café
+188 | Pied de page
+189 | Lumière de scène : chaude. Appuyez pour l’éteindre.
+190 | Lumière de scène : éteinte. Appuyez pour l’allumer.
+191 | Copié
+192 | Détails
+193 | Vue Détails avec colonnes triables : nom, type, date de modification et taille.
+194 | Colonnes
+195 | Vue Colonnes : chaque dossier s’ouvre dans une nouvelle colonne à droite.
+196 | Arborescence
+197 | L’arborescence déplie les dossiers sur place.
+198 | Volet divisé
+199 | Deux dossiers côte à côte. Ctrl+\ active la division.
+200 | Aperçu rapide
+201 | Espace ouvre un aperçu du fichier sans quitter la fenêtre.
+202 | Archives
+203 | Les archives s’ouvrent comme des dossiers en chemins arc:.
+204 | Photos
+205 | Grandes vignettes pour les dossiers d’images.
+206 | Espace disque
+207 | La carte à bulles représente chaque élément selon la place qu’il occupe.
+208 | Convertir
+209 | Conversion locale avec estimation de la taille avant toute écriture.
+210 | Dossier verrouillé
+211 | Verrouiller un dossier dans un seul coffre .orbitlock.
+213 | La version Avalonia sur un bureau Linux.
+214 | Réglages
+215 | Réglages d’apparence : thèmes, transparence et packs d’icônes.
+216 | Capture d’Orbit : {note}

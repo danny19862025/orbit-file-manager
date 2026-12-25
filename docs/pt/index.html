@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit — Gerenciador de arquivos para Windows, macOS e Linux</title>
+<meta name="description" content="O Orbit é um gerenciador de arquivos nativo para Windows 10/11, macOS (Apple Silicon e Intel) e Linux com abas, quatro visualizações, busca aproximada, prévia rápida, compactados, mapa do disco, conversão de mídia e pastas bloqueadas com AES-256." />
+<meta name="theme-color" content="#07080d" />
+<link rel="icon" type="image/png" href="../orbit-256.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="canonical" href="https://danny19862025.github.io/orbit-file-manager/pt/">
+<!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/orbit-file-manager/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/orbit-file-manager/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/orbit-file-manager/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/orbit-file-manager/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/orbit-file-manager/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/orbit-file-manager/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/orbit-file-manager/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/orbit-file-manager/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/orbit-file-manager/">
+  <!-- /hreflang -->
+<link rel="stylesheet" href="../assets/site.css?v=2" />
+<link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Orbit, voltar ao topo"><img src="../orbit-256.png" alt="" width="26" height="26" /><span>Orbit</span></a>
+  <button class="lamp" id="lamp" type="button" aria-pressed="true" aria-describedby="lampLabel">
+    <span class="ring-wrap" aria-hidden="true"><span class="ring"></span><span class="moon"></span></span>
+    <span class="sr" id="lampLabel">Luz do palco: fria. Pressione para aquecer.</span>
+  </button>
+  <nav aria-label="Navegação principal">
+    <a href="#preview">Conferir</a>
+    <a href="#features">Recursos</a>
+    <a href="#architecture">Arquitetura</a>
+    <a href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener">GitHub</a>
+    <a class="nav-dl" href="#install">Baixar</a>
+    <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Português (Brasil)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Português (Brasil)</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+  </nav>
+</header>
+
+<div class="spotlight" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+<main>
+  <div class="stage-pin">
+    <div class="stage" id="stage">
+      <div class="field" aria-hidden="true">
+        <span class="br br--tl"></span><span class="br br--tr"></span>
+        <span class="br br--bl"></span><span class="br br--br"></span>
+        <div class="axis">
+          <div class="tk" style="--k:0"><i></i><span>~</span></div>
+          <div class="tk" style="--k:1"><i></i><span>Projects</span></div>
+          <div class="tk" style="--k:2"><i></i><span>orbit</span></div>
+          <div class="tk" style="--k:3"><i></i><span>linux</span></div>
+        </div>
+      </div>
+
+      <div class="intro"><p>Gerenciador de arquivos para Windows, macOS e Linux</p></div>
+      <div class="hero" id="hero">
+        <h1 id="wordmark">Orbit</h1>
+        <div class="sweep" aria-hidden="true">Orbit</div>
+      </div>
+      <div class="lead">
+        <p class="tagline">
+          <span class="ln">Abas, quatro visualizações e busca aproximada em todas as unidades.</span>
+          <span class="ln">Uma janela tranquila, teclado em primeiro lugar.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="pill" href="#install"><span>Baixar o Orbit</span><i class="glow" aria-hidden="true"></i></a>
+          <a class="ghost" href="#preview">Teste a janela <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+
+    <!-- Pitch, install, real window -->
+    <section class="pitch" aria-labelledby="pitch-title">
+      <div class="wrap">
+        <div class="pitch-grid">
+          <div class="rv">
+            <p class="meta">Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · Licença MIT</p>
+            <h2 id="pitch-title">Um gerenciador de arquivos tranquilo para Windows, macOS e Linux</h2>
+            <p class="lede">Abas, quatro visualizações, busca aproximada entre unidades, prévia com Espaço, compactados nativos, mapa do disco, conversão de mídia e pastas bloqueadas com AES-256 em uma só janela feita para o teclado.</p>
+            <div class="dl-row">
+              <a class="btn primary" href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener"><span class="ms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft Store</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Windows .exe</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz"><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</a>
+            </div>
+            <div class="keys">
+              <span><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd>Achar tudo</span>
+              <span><kbd>Space</kbd>Prévia rápida</span>
+              <span><kbd>Ctrl+\</kbd> / <kbd>⌘\</kbd>Dividir painel</span>
+            </div>
+          </div>
+
+          <div class="card install-card rv" id="quick-install">
+            <h3>Como instalar</h3>
+            <p>Versões completas do .NET 10. Sem requisitos nem permissão de administrador.</p>
+            <div class="os-tabs" role="tablist" aria-label="Sistema operacional">
+              <button class="pill os-btn" type="button" role="tab" aria-selected="true" data-qi="win"><span><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</span><i class="glow" aria-hidden="true"></i></button>
+              <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-qi="mac"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</span><i class="glow" aria-hidden="true"></i></button>
+              <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-qi="linux"><span><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</span><i class="glow" aria-hidden="true"></i></button>
+            </div>
+            <div data-qi-panel="win">
+              <ol class="steps">
+                <li><span class="n">01</span><span>O mais fácil: instale pela <a href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener">Microsoft Store</a> com um clique e atualizações automáticas.</span></li>
+                <li><span class="n">02</span><span>Ou rode <code>OrbitSetup-1.0.6.exe</code> (se o SmartScreen avisar, escolha Mais informações → Executar assim mesmo).</span></li>
+                <li><span class="n">03</span><span>Instala em <code>%LocalAppData%\Programs\Orbit</code> sem aviso do UAC.</span></li>
+              </ol>
+              <div class="cmd"><div><small>Verificação opcional no PowerShell</small><code>Get-FileHash .\OrbitSetup-1.0.6.exe</code></div><button class="copy" type="button" data-copy="Get-FileHash .\OrbitSetup-1.0.6.exe">Copiar</button></div>
+            </div>
+            <div data-qi-panel="mac" hidden>
+              <ol class="steps">
+                <li><span class="n">01</span><span>Baixe <code>Orbit-1.0.4-osx-arm64.zip</code> (Apple Silicon) ou <code>Orbit-1.0.4-osx-x64.zip</code> (Intel).</span></li>
+                <li><span class="n">02</span><span>Extraia e arraste <code>Orbit.app</code> para <code>/Applications</code>.</span></li>
+                <li><span class="n">03</span><span>Na primeira vez, remova a quarentena do Gatekeeper (ou Control-clique → Abrir).</span></li>
+              </ol>
+              <div class="cmd"><div><small>Permitir o app não assinado na primeira vez</small><code>xattr -cr /Applications/Orbit.app</code></div><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">Copiar</button></div>
+            </div>
+            <div data-qi-panel="linux" hidden>
+              <ol class="steps">
+                <li><span class="n">01</span><span>Baixe <code>Orbit-1.0.6-linux-x64.tar.gz</code> e extraia.</span></li>
+                <li><span class="n">02</span><span>Rode <code>./install.sh</code> para instalar em <code>~/.local/opt/orbit</code> e registrar <code>orbit</code>.</span></li>
+                <li><span class="n">03</span><span>Se quiser, rode <code>~/.local/opt/orbit/install.sh --default</code> para abrir pastas no Orbit.</span></li>
+              </ol>
+              <div class="cmd"><div><small>Extrair e instalar</small><code>tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh</code></div><button class="copy" type="button" data-copy="tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh">Copiar</button></div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="shot rv">
+          <div class="frame"><img src="../screenshots/main-grid.png" width="2100" height="1290" alt="Orbit no Windows na visualização Grid: locais, favoritos, etiquetas, unidades e rede na barra lateral, uma Dropzone embaixo e pastas e arquivos no painel principal." /></div>
+          <figcaption class="caption"><span>Orbit no Windows · Visualização Grid</span><span>Locais · Favoritos · Etiquetas · Unidades · Rede · Dropzone</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive window -->
+    <section class="sec" id="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">Teste aqui</p>
+            <h2 id="preview-title">Prévia interativa da janela</h2>
+            <p>Alterne entre as quatro visualizações do Orbit e as paletas do <code>Themes.cs</code>, abra um painel dividido, junte arquivos na Dropzone ou foque a janela e pressione <kbd>Space</kbd> para ver a prévia.</p>
+          </div>
+          <div class="chips" id="themes" role="group" aria-label="Tema"></div>
+        </div>
+        <div class="rv">
+          <div class="sim" id="sim" translate="no" tabindex="0" aria-label="Orbit window simulator"></div>
+          <p class="sim-hint">Arraste um arquivo para a Dropzone ou use o + de um cartão. Clique duplo abre a prévia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real screenshots -->
+    <section class="sec" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">Capturas</p>
+            <h2 id="screens-title">O app de verdade, não uma maquete</h2>
+            <p>Capturado no próprio Orbit. Todas as visualizações e ferramentas vêm no mesmo download.</p>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="gal-tabs" role="tablist" aria-label="Capturas" id="galTabs"></div>
+          <div class="frame gal-stage"><img id="galImg" src="../screenshots/details.png" width="2100" height="1290" alt="" loading="lazy" /></div>
+          <p class="gal-note" id="galNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">Incluído</p>
+            <h2 id="features-title">Ferramentas incluídas, sem extensões</h2>
+            <p>Busca, prévia, compactados, análise do disco, conversão local, criptografia de pastas e unidades de rede vêm todas no Orbit.</p>
+          </div>
+          <div class="seg" role="tablist" aria-label="Filtrar recursos" id="featFilter">
+            <button type="button" role="tab" aria-selected="true" data-f="all">Tudo</button>
+            <button type="button" role="tab" aria-selected="false" data-f="browsing">Navegação</button>
+            <button type="button" role="tab" aria-selected="false" data-f="tools">Ferramentas</button>
+            <button type="button" role="tab" aria-selected="false" data-f="security">Segurança e rede</button>
+          </div>
+        </div>
+        <div class="fgrid">
+          <article class="card feat wide rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Ache tudo em todas as unidades</h3><kbd>Ctrl+K</kbd></div>
+            <p>Busca aproximada em um índice em segundo plano das unidades locais. “invc 2026” acha “Invoices 2026” e ordena pela qualidade do resultado.</p>
+            <ul><li>Ignora pastas do sistema como Windows, /proc e /usr</li><li>Guardado localmente em search-index.bin para abrir na hora</li><li>Atualiza ao vivo quando arquivos são criados, renomeados ou movidos</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>Prévia rápida</h3><kbd>Space</kbd></div>
+            <p>Veja imagens (inclusive HEIC, AVIF, WebP, DDS), código, PDFs, conteúdo de ZIP e áudio ou vídeo sem sair da janela.</p>
+            <ul><li>As setas percorrem a pasta atual</li><li>Motor de PDF do Windows no Windows, sips / Quick Look no macOS, pdftoppm e mpv no Linux</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Terminal com um clique</h3></div>
+            <p>O botão de terminal ao lado de Refresh abre seu terminal na pasta atual. Em um servidor SFTP, abre uma sessão SSH.</p>
+            <ul><li>Também no menu de contexto da barra de caminho</li><li>Windows e Linux, a partir da versão 1.0.6</li></ul>
+          </article>
+          <article class="card feat wide rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 14h8M13 11l3 3-3 3"/></svg>Cole e vá</h3><kbd>Ctrl+V</kbd></div>
+            <p>Copie o caminho de uma pasta de um chat, script ou mensagem de erro, pressione <kbd>Ctrl+V</kbd> na lista e o Orbit abre.</p>
+            <ul><li>Aceita caminhos entre aspas, variáveis como %APPDATA%, ~, compartilhamentos de rede e endereços sftp://</li><li>O caminho de um arquivo abre a pasta com ele selecionado</li><li>Windows e Linux, a partir da versão 1.0.6</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>Compactados como pastas</h3></div>
+            <p>Abra ZIP, RAR, 7z, TAR, .tar.gz, .jar, .apk e .cbz direto em caminhos <code>arc:</code>, veja prévias, arraste arquivos para fora ou monte imagens ISO/VHD.</p>
+            <ul><li>Somente leitura no Orbit, com pedido claro de senha</li><li>Compacte arquivos e pastas em ZIP com um clique</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM6 16h.01M10 16h.01"/></svg>Mapa de bolhas do disco</h3></div>
+            <p>Uma varredura em segundo plano desenha pastas e arquivos como bolhas proporcionais, e os caches pesados aparecem na hora. Somente leitura.</p>
+            <ul><li>Clique duplo em uma bolha para se aprofundar</li><li>Show in Orbit vai direto ao item no painel principal</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>Conversão de mídia local</h3></div>
+            <p>Converta imagens em lote (JPG, PNG, TIFF, BMP, GIF) com estimativa de tamanho antes de salvar, além de vídeo e áudio com ffmpeg.</p>
+            <ul><li>Máximo opcional de 3840, 1920 ou 1280 px e controle de qualidade</li><li>Salva ao lado do original e nunca sobrescreve</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="security">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pastas com senha</h3></div>
+            <p>Transforme qualquer pasta em um único arquivo criptografado <code>.orbitlock</code> com AES-256-GCM em blocos de 1 MB e PBKDF2-SHA256 com 600.000 iterações.</p>
+            <ul><li>Relido e verificado antes de mandar o original para a lixeira</li><li>Mesmo formato no Windows, macOS e Linux; as senhas nunca são guardadas</li></ul>
+          </article>
+          <article class="card feat wide rv" data-cat="security">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Unidades de rede e pastas na nuvem</h3></div>
+            <p>Conecte a SMB / Samba, SFTP integrado (SSH.NET), WebDAV e às pastas detectadas do OneDrive, Google Drive, Dropbox e iCloud.</p>
+            <ul><li>Detecta chaves em ~/.ssh e lembra impressões SSH confiáveis</li><li>Montagens na nuvem opcionais com rclone + WinFsp (Windows) ou FUSE (Linux)</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="sec" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">Igual em cada sistema</p>
+            <h2 id="arch-title">Arquitetura e paridade entre sistemas</h2>
+            <p>Um só formato de ajustes e de cofre criptografado para Windows (.NET 10 WPF), macOS e Linux (.NET 10 Avalonia 12), com integração nativa em cada um.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="card stat rv"><small>Derivação de chave PBKDF2</small><b>600,000</b><p>Iterações SHA-256 por cofre .orbitlock</p></div>
+          <div class="card stat rv"><small>Temas incluídos</small><b>15 + 1</b><p>Paletas fixas mais cor do sistema / pywal</p></div>
+          <div class="card stat rv"><small>Pacotes de ícones</small><b>8</b><p>Mais de 1.100 ícones Material e temas Freedesktop</p></div>
+          <div class="card stat rv"><small>Telemetria e contas</small><b>0</b><p>Offline por padrão; rede só quando pedida</p></div>
+        </div>
+        <div class="tbl rv">
+          <table>
+            <thead><tr><th>Área</th><th>Windows 10 / 11</th><th>macOS (arm64 / x64)</th><th>Linux (x64)</th></tr></thead>
+            <tbody>
+              <tr><td>Interface</td><td>.NET 10 WPF (self-contained x64)</td><td>.NET 10 Avalonia 12 (.app, Apple Silicon &amp; Intel)</td><td>.NET 10 Avalonia 12 (Wayland / XWayland &amp; X11)</td></tr>
+              <tr><td>Lixeira</td><td>Lixeira do Windows (restaurar, esvaziar, caminho original)</td><td>Lixeira do macOS (~/.Trash e .Trashes/uid, restaurar e esvaziar)</td><td>freedesktop.org Trash (~/.local/share/Trash &amp; .Trash-uid)</td></tr>
+              <tr><td>Compartilhamentos de rede</td><td>Native Windows SMB &amp; WebClient + SSH.NET SFTP</td><td>Native macOS SMB / WebDAV (/Volumes) + SSH.NET SFTP</td><td>GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP</td></tr>
+              <tr><td>Prévia de mídia e PDF</td><td>Codecs do Windows, MediaElement e motor de PDF do Windows</td><td>sips e Quick Look nativos, mpv e poppler opcionais</td><td>mpv embutido, pdftoppm (poppler) e miniaturas do ffmpeg</td></tr>
+              <tr><td>Vidro translúcido</td><td>Mica / acrílico do Windows 11 (controle de 5% a 90%)</td><td>Transparência nativa do macOS (AcrylicBlur, 5% a 90%)</td><td>Desfoque do compositor (KDE Plasma, Hyprland, picom)</td></tr>
+              <tr><td>Ajustes e cofres</td><td>%AppData%\Orbit\settings.json &amp; .orbitlock</td><td>~/Library/Application Support/Orbit &amp; .orbitlock</td><td>~/.config/Orbit/settings.json &amp; cross-OS .orbitlock</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">Baixar</p>
+            <h2 id="install-title">Baixar e instalar</h2>
+            <p>Versões completas para Windows, macOS e Linux. Sem instalar .NET, sem root nem administrador, com licença MIT.</p>
+          </div>
+          <div class="os-tabs" role="tablist" aria-label="Sistema operacional" id="instTabs">
+            <button class="pill os-btn" type="button" role="tab" aria-selected="true" data-os="win"><span><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</span><i class="glow" aria-hidden="true"></i></button>
+            <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-os="mac"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</span><i class="glow" aria-hidden="true"></i></button>
+            <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-os="linux"><span><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</span><i class="glow" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="card inst rv" data-os-panel="win">
+          <h3>Orbit para Windows</h3>
+          <p>Windows 10 (versão 1903 ou posterior) ou Windows 11, 64 bits. Sem administrador nem instalação do .NET.</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener"><span class="ms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft Store</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Baixar OrbitSetup-1.0.6.exe</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-win-x64.zip">ZIP portátil (win-x64)</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>Recomendado: instalar pela Microsoft Store</b><p>Instalação com um clique e atualizações automáticas, sem aviso do SmartScreen. Novas versões passam antes pela Microsoft, então a loja pode ficar alguns dias atrás do .exe.</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>Ou rode OrbitSetup-1.0.6.exe</b><p>Instala por usuário em %LocalAppData%\Programs\Orbit, adiciona ao menu Iniciar e registra em Configurações › Aplicativos.</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>Opcional: verifique a soma SHA-256 no PowerShell</b><p>Compare o resultado com a linha OrbitSetup-1.0.6.exe em SHA256SUMS.txt.</p></div></div>
+              <div class="cmd"><code>Get-FileHash .\OrbitSetup-1.0.6.exe</code><button class="copy" type="button" data-copy="Get-FileHash .\OrbitSetup-1.0.6.exe">Copiar</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">04</span><div><b>Opcional: instalação silenciosa para scripts</b><p>Instala com os padrões; pasta própria e atalho no desktop opcionais.</p></div></div>
+              <div class="cmd"><code>.\OrbitSetup-1.0.6.exe /quiet /desktop</code><button class="copy" type="button" data-copy=".\OrbitSetup-1.0.6.exe /quiet /desktop">Copiar</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>O .exe independente ainda não é assinado. Se o SmartScreen aparecer, clique em Mais informações e depois em Executar assim mesmo.</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">Todas as versões no GitHub <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+
+        <div class="card inst" data-os-panel="mac" hidden>
+          <h3>Orbit para macOS</h3>
+          <p>macOS 12 Monterey ou mais novo em Apple Silicon (M1–M4) e Macs Intel. O Orbit.app é completo, sem instalar .NET.</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Baixar para Apple Silicon (arm64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip">Intel Mac (x64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>Baixe, extraia e arraste Orbit.app para Applications</b><p>Clique duas vezes no .zip e mova Orbit.app para /Applications. Usa atalhos ⌘ nativos, a Lixeira do macOS, o Finder e detecta iCloud Drive / CloudStorage.</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>Primeira abertura (app não assinado)</b><p>Como o Orbit ainda não é notarizado com um Apple Developer ID, remova uma vez o atributo de quarentena no Terminal (ou Control-clique em Orbit.app › Abrir).</p></div></div>
+              <div class="cmd"><code>xattr -cr /Applications/Orbit.app</code><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">Copiar</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>Opcional: adicione o comando orbit</b><p>Abra o Orbit em qualquer pasta pelo Terminal (ex.: orbit . ou orbit --space ~/Downloads).</p></div></div>
+              <div class="cmd"><code>sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit</code><button class="copy" type="button" data-copy="sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit">Copiar</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">04</span><div><b>Opcional: instale auxiliares com o Homebrew</b><p>A conversão HEIC/TIFF/BMP/GIF e as miniaturas do Quick Look já funcionam com sips e qlmanage do macOS. Instale mpv, ffmpeg e poppler para vídeo e conversão.</p></div></div>
+              <div class="cmd"><code>brew install mpv ffmpeg poppler rclone</code><button class="copy" type="button" data-copy="brew install mpv ffmpeg poppler rclone">Copiar</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>Remova quando quiser arrastando <code>Orbit.app</code> para a Lixeira (os ajustes ficam em <code>~/Library/Application Support/Orbit</code>).</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">Todas as versões no GitHub <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+
+        <div class="card inst" data-os-panel="linux" hidden>
+          <h3>Orbit para Linux</h3>
+          <p>Desktop Linux de 64 bits (x86_64): KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland. Sem root nem instalação do .NET.</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Baixar Orbit-1.0.6-linux-x64.tar.gz</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>Baixe, extraia e instale para sua conta</b><p>Instala em ~/.local/opt/orbit e adiciona o item do menu e o comando orbit.</p></div></div>
+              <div class="cmd"><code>cd ~/Downloads &amp;&amp; wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh</code><button class="copy" type="button" data-copy="cd ~/Downloads &amp;&amp; wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh">Copiar</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>Opcional: faça do Orbit seu app de pastas</b><p>Pastas abertas por outros apps ou pelo desktop abrirão no Orbit.</p></div></div>
+              <div class="cmd"><code>~/.local/opt/orbit/install.sh --default</code><button class="copy" type="button" data-copy="~/.local/opt/orbit/install.sh --default">Copiar</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>Opcional: instale auxiliares de desktop (exemplo no Arch)</b><p>Ativa a prévia com mpv, conversão com ffmpeg, PDFs com poppler, compartilhamentos gvfs-smb e ejeção com udisks2. No Debian/Ubuntu ou Fedora, use os pacotes apt ou dnf equivalentes.</p></div></div>
+              <div class="cmd"><code>sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3</code><button class="copy" type="button" data-copy="sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3">Copiar</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>Remova quando quiser com <code>~/.local/opt/orbit/uninstall.sh</code> (use <code>--purge</code> para apagar ajustes e índice de busca).</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">Todas as versões no GitHub <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="wrap rv">
+        <h2 id="close-title">Seus arquivos, uma janela tranquila</h2>
+        <p>Gratuito e com licença MIT. Sem conta, sem telemetria, rede só quando você pede.</p>
+        <a class="pill" href="#install"><span>Baixar o Orbit</span><i class="glow" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span class="brand"><img src="../orbit-256.png" alt="" width="20" height="20" />Orbit <span style="color:var(--ink-3);font-weight:400">· Licença MIT · Zero telemetria</span></span>
+        <nav aria-label="Rodapé">
+          <a href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">Versões</a>
+          <a href="https://github.com/danny19862025/orbit-file-manager/issues" target="_blank" rel="noopener">Relatar um erro</a>
+          <a href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">Me pague um café</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script type="application/json" id="js-text">{
+ "Stage light: cool. Press to warm it.": "Luz do palco: fria. Pressione para aquecer.",
+ "Stage light: warm. Press to switch it off.": "Luz do palco: quente. Pressione para apagar.",
+ "Stage light: off. Press to switch it on.": "Luz do palco: apagada. Pressione para acender.",
+ "Copied": "Copiado",
+ "Copy": "Copiar",
+ "Details": "Detalhes",
+ "Details view with sortable columns for name, kind, modified date and size.": "Visualização de detalhes com colunas ordenáveis de nome, tipo, data e tamanho.",
+ "Columns": "Colunas",
+ "Columns view: each folder opens in a new column to the right.": "Visualização em colunas: cada pasta abre uma nova coluna à direita.",
+ "Tree": "Árvore",
+ "Tree view expands folders in place.": "A árvore expande as pastas no lugar.",
+ "Split pane": "Painel dividido",
+ "Two folders side by side. Ctrl+\\ toggles the split.": "Duas pastas lado a lado. Ctrl+\\ liga a divisão.",
+ "Quick preview": "Prévia rápida",
+ "Space opens a preview of the selected file without leaving the window.": "Espaço abre uma prévia do arquivo sem sair da janela.",
+ "Archives": "Compactados",
+ "Archives open like folders under arc: paths.": "Compactados abrem como pastas em caminhos arc:.",
+ "Photos": "Fotos",
+ "Large thumbnails for picture folders.": "Miniaturas grandes para pastas de imagens.",
+ "Disk space": "Disco",
+ "The bubble map sizes every folder and file by what it takes up on disk.": "O mapa de bolhas mostra cada item pelo espaço que ocupa.",
+ "Convert": "Converter",
+ "Local conversion with output size estimates before anything is written.": "Conversão local com estimativa de tamanho antes de gravar.",
+ "Locked folder": "Pasta bloqueada",
+ "Locking a folder into a single .orbitlock vault.": "Bloquear uma pasta em um único cofre .orbitlock.",
+ "Linux": "Linux",
+ "The Avalonia build on a Linux desktop.": "A versão Avalonia em um desktop Linux.",
+ "Settings": "Configurações",
+ "Appearance settings: themes, transparency and icon packs.": "Ajustes de aparência: temas, transparência e pacotes de ícones.",
+ "Orbit screenshot: {note}": "Captura do Orbit: {note}"
+}</script>
+<script src="../i18n.js" defer></script>
+<script src="../assets/site.js?v=3" defer></script>
+</body>
+</html>

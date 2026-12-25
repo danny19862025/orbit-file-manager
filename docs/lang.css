@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "Vazirmatn"; src: url("assets/vazirmatn.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+.lang { position: relative; flex: none; font-size: 14px; line-height: 1.4; text-align: start; }
+.lang summary { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 10px; border-radius: 10px; color: inherit; cursor: pointer; list-style: none; white-space: nowrap; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { background: color-mix(in srgb, currentColor 9%, transparent); }
+.lang summary:focus-visible, .lang a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lang svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.lang ul { position: absolute; z-index: 100; top: calc(100% + 8px); inset-inline-end: 0; min-width: 180px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--lang-bg); color: var(--lang-ink); border: 1px solid color-mix(in srgb, var(--lang-ink) 18%, transparent); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45); }
+.lang li { margin: 0; padding: 0; }
+.lang li a { display: block; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+.lang li a:hover, .lang li a[aria-current] { background: color-mix(in srgb, var(--lang-ink) 10%, transparent); }
+@media (max-width: 1100px) { .lang-name { display: none; } }
+
+[dir="rtl"] *:not(code, code *, pre, pre *, kbd, samp) { letter-spacing: 0 !important; }
+[dir="rtl"] :is(h1, h2, h3) { line-height: 1.4; }
+[dir="rtl"] button { font-family: inherit; }
+[dir="rtl"] :is(code, pre, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(pre, [translate="no"]:not(.lang)) { direction: ltr; text-align: left; }
+html:lang(zh) :is(h1, h2) { line-height: 1.25; }
+.lang { --lang-bg: var(--raise); --lang-ink: var(--ink); color: var(--ink-2); }
+[dir="rtl"] { --display: "Vazirmatn", "Segoe UI", Tahoma, sans-serif; --mono: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace; }
+[dir="rtl"] #wordmark { direction: ltr; }
+[dir="rtl"] .feat li::before { left: auto; right: 0; }
+[dir="rtl"] .feat li { padding-left: 0; padding-right: 16px; }
+[dir="rtl"] .tbl :is(th, td) { text-align: right; }
+[dir="rtl"] .tbl td { unicode-bidi: plaintext; }
+[dir="rtl"] .axis { direction: ltr; }
+/* The menu shares the bar with the lamp in the middle, so it gives way before it reaches it. */
+@media (max-width: 1400px) { .lang-name { display: none; } .top nav { gap: 16px; font-size: 13.5px; } }
+@media (max-width: 1200px) { .top nav a:is([href="#architecture"], [target]) { display: none; } }
+@media (max-width: 900px) { .top nav a:not(.nav-dl, .lang a) { display: none; } }
+@media (max-width: 460px) {
+  .top { padding: 0 16px; }
+  .top nav { gap: 6px; }
+  .top .nav-dl { padding: 0 12px; font-size: 12.5px; }
+  .lang summary { padding: 0 4px; }
+  .seg { flex-wrap: wrap; }
+}

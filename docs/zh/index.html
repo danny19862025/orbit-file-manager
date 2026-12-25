@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit — 适用于 Windows、macOS 和 Linux 的文件管理器</title>
+<meta name="description" content="Orbit 是一款原生桌面文件管理器，支持 Windows 10/11、macOS（Apple Silicon 和 Intel）以及 Linux，带有标签页、四种视图、模糊搜索、快速预览、压缩包、磁盘空间图、媒体转换和 AES-256 锁定文件夹。" />
+<meta name="theme-color" content="#07080d" />
+<link rel="icon" type="image/png" href="../orbit-256.png" />
+<link rel="canonical" href="https://danny19862025.github.io/orbit-file-manager/zh/">
+<!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/orbit-file-manager/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/orbit-file-manager/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/orbit-file-manager/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/orbit-file-manager/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/orbit-file-manager/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/orbit-file-manager/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/orbit-file-manager/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/orbit-file-manager/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/orbit-file-manager/">
+  <!-- /hreflang -->
+<link rel="stylesheet" href="../assets/site.css?v=2" />
+<link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Orbit，返回顶部"><img src="../orbit-256.png" alt="" width="26" height="26" /><span>Orbit</span></a>
+  <button class="lamp" id="lamp" type="button" aria-pressed="true" aria-describedby="lampLabel">
+    <span class="ring-wrap" aria-hidden="true"><span class="ring"></span><span class="moon"></span></span>
+    <span class="sr" id="lampLabel">舞台灯光：冷色。按下切换为暖色。</span>
+  </button>
+  <nav aria-label="主导航">
+    <a href="#preview">预览</a>
+    <a href="#features">功能</a>
+    <a href="#architecture">架构</a>
+    <a href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener">GitHub</a>
+    <a class="nav-dl" href="#install">下载</a>
+    <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
+  </nav>
+</header>
+
+<div class="spotlight" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+<main>
+  <div class="stage-pin">
+    <div class="stage" id="stage">
+      <div class="field" aria-hidden="true">
+        <span class="br br--tl"></span><span class="br br--tr"></span>
+        <span class="br br--bl"></span><span class="br br--br"></span>
+        <div class="axis">
+          <div class="tk" style="--k:0"><i></i><span>~</span></div>
+          <div class="tk" style="--k:1"><i></i><span>Projects</span></div>
+          <div class="tk" style="--k:2"><i></i><span>orbit</span></div>
+          <div class="tk" style="--k:3"><i></i><span>linux</span></div>
+        </div>
+      </div>
+
+      <div class="intro"><p>适用于 Windows、macOS 和 Linux 的文件管理器</p></div>
+      <div class="hero" id="hero">
+        <h1 id="wordmark">Orbit</h1>
+        <div class="sweep" aria-hidden="true">Orbit</div>
+      </div>
+      <div class="lead">
+        <p class="tagline">
+          <span class="ln">标签页、四种视图，跨所有磁盘模糊搜索。</span>
+          <span class="ln">一个安静的窗口，键盘优先。</span>
+        </p>
+        <div class="hero-cta">
+          <a class="pill" href="#install"><span>下载 Orbit</span><i class="glow" aria-hidden="true"></i></a>
+          <a class="ghost" href="#preview">试用窗口 <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+
+    <!-- Pitch, install, real window -->
+    <section class="pitch" aria-labelledby="pitch-title">
+      <div class="wrap">
+        <div class="pitch-grid">
+          <div class="rv">
+            <p class="meta">Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · MIT 许可</p>
+            <h2 id="pitch-title">适用于 Windows、macOS 和 Linux 的安静文件管理器</h2>
+            <p class="lede">标签页、四种视图、跨磁盘模糊搜索、空格键快速预览、原生浏览压缩包、磁盘空间图、媒体转换和 AES-256 锁定文件夹，全在一个键盘优先的窗口里。</p>
+            <div class="dl-row">
+              <a class="btn primary" href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener"><span class="ms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft Store</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Windows .exe</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</a>
+              <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz"><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</a>
+            </div>
+            <div class="keys">
+              <span><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd>查找一切</span>
+              <span><kbd>Space</kbd>快速预览</span>
+              <span><kbd>Ctrl+\</kbd> / <kbd>⌘\</kbd>拆分窗格</span>
+            </div>
+          </div>
+
+          <div class="card install-card rv" id="quick-install">
+            <h3>如何安装</h3>
+            <p>自带运行时的 .NET 10 版本，无需安装运行时或管理员权限。</p>
+            <div class="os-tabs" role="tablist" aria-label="操作系统">
+              <button class="pill os-btn" type="button" role="tab" aria-selected="true" data-qi="win"><span><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</span><i class="glow" aria-hidden="true"></i></button>
+              <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-qi="mac"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</span><i class="glow" aria-hidden="true"></i></button>
+              <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-qi="linux"><span><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</span><i class="glow" aria-hidden="true"></i></button>
+            </div>
+            <div data-qi-panel="win">
+              <ol class="steps">
+                <li><span class="n">01</span><span>最简单：从 <a href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener">Microsoft Store</a> 安装，一键完成并自动更新。</span></li>
+                <li><span class="n">02</span><span>或运行 <code>OrbitSetup-1.0.6.exe</code>（如果 SmartScreen 提示，请选择更多信息 → 仍要运行）。</span></li>
+                <li><span class="n">03</span><span>安装到 <code>%LocalAppData%\Programs\Orbit</code>，没有 UAC 提示。</span></li>
+              </ol>
+              <div class="cmd"><div><small>可选的 PowerShell 校验和检查</small><code>Get-FileHash .\OrbitSetup-1.0.6.exe</code></div><button class="copy" type="button" data-copy="Get-FileHash .\OrbitSetup-1.0.6.exe">复制</button></div>
+            </div>
+            <div data-qi-panel="mac" hidden>
+              <ol class="steps">
+                <li><span class="n">01</span><span>下载 <code>Orbit-1.0.4-osx-arm64.zip</code>（Apple Silicon）或 <code>Orbit-1.0.4-osx-x64.zip</code>（Intel）。</span></li>
+                <li><span class="n">02</span><span>解压并把 <code>Orbit.app</code> 拖入 <code>/Applications</code>。</span></li>
+                <li><span class="n">03</span><span>首次启动时移除一次 Gatekeeper 隔离（或按住 Control 点击 → 打开）。</span></li>
+              </ol>
+              <div class="cmd"><div><small>首次启动时允许未签名应用</small><code>xattr -cr /Applications/Orbit.app</code></div><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">复制</button></div>
+            </div>
+            <div data-qi-panel="linux" hidden>
+              <ol class="steps">
+                <li><span class="n">01</span><span>下载 <code>Orbit-1.0.6-linux-x64.tar.gz</code> 并解压。</span></li>
+                <li><span class="n">02</span><span>运行 <code>./install.sh</code>，安装到 <code>~/.local/opt/orbit</code> 并注册 <code>orbit</code>。</span></li>
+                <li><span class="n">03</span><span>可选：运行 <code>~/.local/opt/orbit/install.sh --default</code>，用 Orbit 打开文件夹。</span></li>
+              </ol>
+              <div class="cmd"><div><small>解压并安装</small><code>tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh</code></div><button class="copy" type="button" data-copy="tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh">复制</button></div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="shot rv">
+          <div class="frame"><img src="../screenshots/main-grid.png" width="2100" height="1290" alt="Windows 上的 Orbit 网格视图：侧边栏有位置、书签、标签、磁盘和网络，底部是 Dropzone，主窗格显示文件夹和文件。" /></div>
+          <figcaption class="caption"><span>Windows 上的 Orbit · Grid 视图</span><span>位置 · 书签 · 标签 · 磁盘 · 网络 · Dropzone</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive window -->
+    <section class="sec" id="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">在这里试用</p>
+            <h2 id="preview-title">交互式窗口预览</h2>
+            <p>切换 Orbit 的四种视图和 <code>Themes.cs</code> 中的内置配色，打开拆分窗格，把文件放进 Dropzone，或聚焦窗口后按 <kbd>Space</kbd> 预览。</p>
+          </div>
+          <div class="chips" id="themes" role="group" aria-label="主题"></div>
+        </div>
+        <div class="rv">
+          <div class="sim" id="sim" translate="no" tabindex="0" aria-label="Orbit window simulator"></div>
+          <p class="sim-hint">把文件拖到 Dropzone，或点击卡片上的 +。双击打开预览。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real screenshots -->
+    <section class="sec" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">截图</p>
+            <h2 id="screens-title">真实应用，不是效果图</h2>
+            <p>截自 Orbit 本身。下面的所有视图和工具都包含在同一个下载中。</p>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="gal-tabs" role="tablist" aria-label="截图" id="galTabs"></div>
+          <div class="frame gal-stage"><img id="galImg" src="../screenshots/details.png" width="2100" height="1290" alt="" loading="lazy" /></div>
+          <p class="gal-note" id="galNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">内置</p>
+            <h2 id="features-title">工具内置，无需扩展</h2>
+            <p>搜索、预览、压缩包浏览、磁盘分析、本地媒体转换、文件夹加密和网络磁盘全都内置于 Orbit。</p>
+          </div>
+          <div class="seg" role="tablist" aria-label="筛选功能" id="featFilter">
+            <button type="button" role="tab" aria-selected="true" data-f="all">全部</button>
+            <button type="button" role="tab" aria-selected="false" data-f="browsing">浏览</button>
+            <button type="button" role="tab" aria-selected="false" data-f="tools">内置工具</button>
+            <button type="button" role="tab" aria-selected="false" data-f="security">安全与网络</button>
+          </div>
+        </div>
+        <div class="fgrid">
+          <article class="card feat wide rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>跨磁盘查找一切</h3><kbd>Ctrl+K</kbd></div>
+            <p>对本地磁盘的后台索引进行模糊搜索。输入“invc 2026”即可匹配“Invoices 2026”，并按匹配质量排序。</p>
+            <ul><li>自动跳过 Windows、/proc 和 /usr 等系统目录</li><li>本地缓存在 search-index.bin 中，启动即用</li><li>创建、重命名或移动文件时实时更新</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>快速预览</h3><kbd>Space</kbd></div>
+            <p>不离开窗口即可查看图片（包括 HEIC、AVIF、WebP、DDS）、源代码、PDF、ZIP 内容以及音频和视频。</p>
+            <ul><li>方向键在当前文件夹中逐个切换</li><li>Windows 使用 Windows PDF 引擎，macOS 使用 sips / Quick Look，Linux 使用 pdftoppm 和 mpv</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>一键打开终端</h3></div>
+            <p>Refresh 旁边的终端按钮会在当前文件夹打开终端。在 SFTP 服务器上则打开 SSH 会话。</p>
+            <ul><li>路径栏的右键菜单中也有</li><li>Windows 和 Linux，自 1.0.6 版起</li></ul>
+          </article>
+          <article class="card feat wide rv" data-cat="browsing">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 14h8M13 11l3 3-3 3"/></svg>粘贴即达</h3><kbd>Ctrl+V</kbd></div>
+            <p>从聊天、脚本或错误信息中复制文件夹路径，在文件列表中按 <kbd>Ctrl+V</kbd>，Orbit 就会打开它。</p>
+            <ul><li>支持带引号的路径、%APPDATA% 之类的变量、~、网络共享和 sftp:// 地址</li><li>粘贴文件路径会打开所在文件夹并选中该文件</li><li>Windows 和 Linux，自 1.0.6 版起</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>像文件夹一样浏览压缩包</h3></div>
+            <p>在 <code>arc:</code> 路径下直接打开 ZIP、RAR、7z、TAR、.tar.gz、.jar、.apk 和 .cbz，预览条目，拖出单个文件，或挂载 ISO/VHD 镜像。</p>
+            <ul><li>在 Orbit 中为只读，有密码时会明确提示</li><li>一键把选中的文件和文件夹压缩为 ZIP</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM6 16h.01M10 16h.01"/></svg>磁盘空间气泡图</h3></div>
+            <p>后台扫描把文件夹和文件画成按比例的气泡，占空间的缓存一眼可见。严格只读。</p>
+            <ul><li>双击任意文件夹气泡可深入查看</li><li>Show in Orbit 会直接跳到主窗格中的该项目</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="tools">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>本地媒体转换</h3></div>
+            <p>批量转换图片（JPG、PNG、TIFF、BMP、GIF），保存前实时估算大小，并通过 ffmpeg 转换视频和音频。</p>
+            <ul><li>可选 3840、1920 或 1280 px 最大尺寸和质量滑块</li><li>保存在原文件旁，绝不覆盖已有文件</li></ul>
+          </article>
+          <article class="card feat rv" data-cat="security">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>密码锁定的文件夹</h3></div>
+            <p>把任意文件夹变成一个加密的 <code>.orbitlock</code> 文件，采用 1 MB 分块的 AES-256-GCM 和 600,000 次迭代的 PBKDF2-SHA256。</p>
+            <ul><li>回读校验后才把原文件移到回收站</li><li>Windows、macOS 和 Linux 格式相同；密码从不保存</li></ul>
+          </article>
+          <article class="card feat wide rv" data-cat="security">
+            <div class="feat-h"><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>网络磁盘与云文件夹</h3></div>
+            <p>连接 SMB / Samba 共享、内置 SFTP（SSH.NET）、WebDAV 服务器，以及检测到的 OneDrive、Google Drive、Dropbox 和 iCloud 文件夹。</p>
+            <ul><li>自动检测 ~/.ssh 密钥，并记住受信任的 SSH 主机指纹</li><li>可选的 rclone + WinFsp（Windows）或 FUSE（Linux）云挂载</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="sec" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">平台一致性</p>
+            <h2 id="arch-title">架构与平台一致性</h2>
+            <p>Windows（.NET 10 WPF）、macOS 和 Linux（.NET 10 Avalonia 12）共用一种设置格式和一种加密保险库格式，并各自与系统原生集成。</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="card stat rv"><small>PBKDF2 密钥派生</small><b>600,000</b><p>每个 .orbitlock 保险库的 SHA-256 迭代次数</p></div>
+          <div class="card stat rv"><small>内置主题</small><b>15 + 1</b><p>固定配色，外加系统强调色 / pywal</p></div>
+          <div class="card stat rv"><small>图标包</small><b>8</b><p>1,100 多个 Material 图标和 Freedesktop 主题</p></div>
+          <div class="card stat rv"><small>遥测与账号</small><b>0</b><p>默认离线，仅按需联网</p></div>
+        </div>
+        <div class="tbl rv">
+          <table>
+            <thead><tr><th>项目</th><th>Windows 10 / 11</th><th>macOS (arm64 / x64)</th><th>Linux (x64)</th></tr></thead>
+            <tbody>
+              <tr><td>UI 框架</td><td>.NET 10 WPF (self-contained x64)</td><td>.NET 10 Avalonia 12 (.app, Apple Silicon &amp; Intel)</td><td>.NET 10 Avalonia 12 (Wayland / XWayland &amp; X11)</td></tr>
+              <tr><td>废纸篓 / 回收站</td><td>Windows 回收站（还原、清空、原始路径）</td><td>macOS 废纸篓（~/.Trash 和 .Trashes/uid，还原与清空）</td><td>freedesktop.org Trash (~/.local/share/Trash &amp; .Trash-uid)</td></tr>
+              <tr><td>网络共享</td><td>Native Windows SMB &amp; WebClient + SSH.NET SFTP</td><td>Native macOS SMB / WebDAV (/Volumes) + SSH.NET SFTP</td><td>GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP</td></tr>
+              <tr><td>媒体与 PDF 预览</td><td>Windows 编解码器、MediaElement 和 Windows PDF 引擎</td><td>内置 sips 和 Quick Look，可选 mpv 和 poppler</td><td>内嵌 mpv、pdftoppm（poppler）和 ffmpeg 缩略图</td></tr>
+              <tr><td>半透明玻璃</td><td>Windows 11 Mica / 亚克力（5%–90% 滑块）</td><td>macOS 原生半透明（AcrylicBlur，5%–90% 滑块）</td><td>合成器模糊（KDE Plasma、Hyprland、picom）</td></tr>
+              <tr><td>配置与保险库</td><td>%AppData%\Orbit\settings.json &amp; .orbitlock</td><td>~/Library/Application Support/Orbit &amp; .orbitlock</td><td>~/.config/Orbit/settings.json &amp; cross-OS .orbitlock</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="label">下载</p>
+            <h2 id="install-title">下载与安装</h2>
+            <p>适用于 Windows、macOS 和 Linux 的完整版本。无需安装 .NET，无需 root 或管理员，MIT 许可。</p>
+          </div>
+          <div class="os-tabs" role="tablist" aria-label="操作系统" id="instTabs">
+            <button class="pill os-btn" type="button" role="tab" aria-selected="true" data-os="win"><span><svg class="i" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</span><i class="glow" aria-hidden="true"></i></button>
+            <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-os="mac"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>macOS</span><i class="glow" aria-hidden="true"></i></button>
+            <button class="pill os-btn" type="button" role="tab" aria-selected="false" data-os="linux"><span><svg class="i" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Linux</span><i class="glow" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="card inst rv" data-os-panel="win">
+          <h3>Windows 版 Orbit</h3>
+          <p>Windows 10（1903 或更高版本）或 Windows 11，64 位。无需管理员权限或安装 .NET。</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://apps.microsoft.com/detail/9PJ3HSP7FZHP?hl=en-us&amp;gl=AU&amp;ocid=pdpshare" target="_blank" rel="noopener"><span class="ms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft Store</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/OrbitSetup-1.0.6.exe"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>下载 OrbitSetup-1.0.6.exe</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-win-x64.zip">便携 ZIP (win-x64)</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>推荐：从 Microsoft Store 安装</b><p>一键安装、自动更新，没有 SmartScreen 提示。新版本需先经微软审核，因此商店版可能比 .exe 晚几天。</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>或运行 OrbitSetup-1.0.6.exe</b><p>按用户安装到 %LocalAppData%\Programs\Orbit，添加开始菜单项，并登记到设置 › 应用。</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>可选：在 PowerShell 中验证 SHA-256 校验和</b><p>将输出与 SHA256SUMS.txt 中 OrbitSetup-1.0.6.exe 一行比较。</p></div></div>
+              <div class="cmd"><code>Get-FileHash .\OrbitSetup-1.0.6.exe</code><button class="copy" type="button" data-copy="Get-FileHash .\OrbitSetup-1.0.6.exe">复制</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">04</span><div><b>可选：用于脚本的静默安装</b><p>按默认设置安装，可自定义目录和桌面快捷方式。</p></div></div>
+              <div class="cmd"><code>.\OrbitSetup-1.0.6.exe /quiet /desktop</code><button class="copy" type="button" data-copy=".\OrbitSetup-1.0.6.exe /quiet /desktop">复制</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>独立的 .exe 尚未签名。如果出现 SmartScreen，请点击更多信息，再点仍要运行。</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">GitHub 上的所有版本 <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+
+        <div class="card inst" data-os-panel="mac" hidden>
+          <h3>macOS 版 Orbit</h3>
+          <p>macOS 12 Monterey 或更高版本，支持 Apple Silicon（M1–M4）和 Intel Mac。Orbit.app 自带运行时，无需安装 .NET。</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-arm64.zip"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>下载 Apple Silicon 版 (arm64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.4-osx-x64.zip">Intel Mac (x64)</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>下载、解压并把 Orbit.app 拖到 Applications</b><p>双击下载的 .zip，把 Orbit.app 移到 /Applications。支持原生 ⌘ 快捷键、macOS 废纸篓、在 Finder 中显示，以及 iCloud Drive / CloudStorage 检测。</p></div></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>首次启动（未签名应用）</b><p>Orbit 尚未使用 Apple Developer ID 公证，请在终端中移除一次隔离属性（或按住 Control 点击 Orbit.app › 打开）。</p></div></div>
+              <div class="cmd"><code>xattr -cr /Applications/Orbit.app</code><button class="copy" type="button" data-copy="xattr -cr /Applications/Orbit.app">复制</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>可选：添加 orbit 命令</b><p>从终端在任意文件夹打开 Orbit（例如 orbit . 或 orbit --space ~/Downloads）。</p></div></div>
+              <div class="cmd"><code>sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit</code><button class="copy" type="button" data-copy="sudo ln -sf /Applications/Orbit.app/Contents/MacOS/orbit /usr/local/bin/orbit">复制</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">04</span><div><b>可选：安装 Homebrew 辅助工具</b><p>HEIC/TIFF/BMP/GIF 转换和 Quick Look 缩略图通过 macOS 的 sips 和 qlmanage 即可使用。安装 mpv、ffmpeg 和 poppler 可播放视频并转换媒体。</p></div></div>
+              <div class="cmd"><code>brew install mpv ffmpeg poppler rclone</code><button class="copy" type="button" data-copy="brew install mpv ffmpeg poppler rclone">复制</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>随时可把 <code>Orbit.app</code> 拖到废纸篓移除（设置位于 <code>~/Library/Application Support/Orbit</code>）。</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">GitHub 上的所有版本 <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+
+        <div class="card inst" data-os-panel="linux" hidden>
+          <h3>Linux 版 Orbit</h3>
+          <p>64 位（x86_64）Linux 桌面（KDE Plasma、GNOME、Xfce、Cinnamon、Hyprland）。无需 root 或安装 .NET。</p>
+          <div class="dl-row">
+            <a class="btn primary" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>下载 Orbit-1.0.6-linux-x64.tar.gz</a>
+            <a class="btn" href="https://github.com/danny19862025/orbit-file-manager/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+          <ol class="isteps">
+            <li class="istep"><div class="istep-h"><span class="n">01</span><div><b>下载、解压并为你的账户安装</b><p>安装到 ~/.local/opt/orbit，并添加应用菜单启动项和 orbit 命令。</p></div></div>
+              <div class="cmd"><code>cd ~/Downloads &amp;&amp; wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh</code><button class="copy" type="button" data-copy="cd ~/Downloads &amp;&amp; wget https://github.com/danny19862025/orbit-file-manager/releases/latest/download/Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; tar xf Orbit-1.0.6-linux-x64.tar.gz &amp;&amp; cd Orbit-1.0.6-linux-x64 &amp;&amp; ./install.sh">复制</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">02</span><div><b>可选：把 Orbit 设为默认文件夹应用</b><p>从其他应用或桌面打开的文件夹会在 Orbit 中打开。</p></div></div>
+              <div class="cmd"><code>~/.local/opt/orbit/install.sh --default</code><button class="copy" type="button" data-copy="~/.local/opt/orbit/install.sh --default">复制</button></div></li>
+            <li class="istep"><div class="istep-h"><span class="n">03</span><div><b>可选：安装桌面辅助工具（以 Arch 为例）</b><p>启用 mpv 预览、ffmpeg 转换、poppler PDF、gvfs-smb 共享和 udisks2 弹出。在 Debian/Ubuntu 或 Fedora 上请使用对应的 apt 或 dnf 软件包。</p></div></div>
+              <div class="cmd"><code>sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3</code><button class="copy" type="button" data-copy="sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3">复制</button></div></li>
+          </ol>
+          <div class="inst-foot"><span>随时可用 <code>~/.local/opt/orbit/uninstall.sh</code> 移除（加上 <code>--purge</code> 可删除设置和搜索索引）。</span><a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">GitHub 上的所有版本 <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="wrap rv">
+        <h2 id="close-title">你的文件，一个安静的窗口</h2>
+        <p>免费，MIT 许可。没有账号，没有遥测，仅在你要求时联网。</p>
+        <a class="pill" href="#install"><span>下载 Orbit</span><i class="glow" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span class="brand"><img src="../orbit-256.png" alt="" width="20" height="20" />Orbit <span style="color:var(--ink-3);font-weight:400">· MIT 许可 · 零遥测</span></span>
+        <nav aria-label="页脚">
+          <a href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/danny19862025/orbit-file-manager/releases/latest" target="_blank" rel="noopener">版本发布</a>
+          <a href="https://github.com/danny19862025/orbit-file-manager/issues" target="_blank" rel="noopener">报告问题</a>
+          <a href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">请我喝杯咖啡</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script type="application/json" id="js-text">{
+ "Stage light: cool. Press to warm it.": "舞台灯光：冷色。按下切换为暖色。",
+ "Stage light: warm. Press to switch it off.": "舞台灯光：暖色。按下关闭。",
+ "Stage light: off. Press to switch it on.": "舞台灯光：关闭。按下打开。",
+ "Copied": "已复制",
+ "Copy": "复制",
+ "Details": "详细信息",
+ "Details view with sortable columns for name, kind, modified date and size.": "详细信息视图，可按名称、类型、修改日期和大小排序。",
+ "Columns": "分栏",
+ "Columns view: each folder opens in a new column to the right.": "分栏视图：每个文件夹在右侧新的一栏中打开。",
+ "Tree": "树形",
+ "Tree view expands folders in place.": "树形视图可原位展开文件夹。",
+ "Split pane": "拆分窗格",
+ "Two folders side by side. Ctrl+\\ toggles the split.": "两个文件夹并排显示。Ctrl+\\ 切换拆分。",
+ "Quick preview": "快速预览",
+ "Space opens a preview of the selected file without leaving the window.": "按空格键即可预览所选文件，无需离开窗口。",
+ "Archives": "压缩包",
+ "Archives open like folders under arc: paths.": "压缩包在 arc: 路径下像文件夹一样打开。",
+ "Photos": "照片",
+ "Large thumbnails for picture folders.": "图片文件夹使用大缩略图。",
+ "Disk space": "磁盘空间",
+ "The bubble map sizes every folder and file by what it takes up on disk.": "气泡图按磁盘占用显示每个文件夹和文件的大小。",
+ "Convert": "转换",
+ "Local conversion with output size estimates before anything is written.": "本地转换，写入前先估算输出大小。",
+ "Locked folder": "锁定的文件夹",
+ "Locking a folder into a single .orbitlock vault.": "把一个文件夹锁定为单个 .orbitlock 保险库。",
+ "Linux": "Linux",
+ "The Avalonia build on a Linux desktop.": "Linux 桌面上的 Avalonia 版本。",
+ "Settings": "设置",
+ "Appearance settings: themes, transparency and icon packs.": "外观设置：主题、透明度和图标包。",
+ "Orbit screenshot: {note}": "Orbit 截图：{note}"
+}</script>
+<script src="../i18n.js" defer></script>
+<script src="../assets/site.js?v=3" defer></script>
+</body>
+</html>

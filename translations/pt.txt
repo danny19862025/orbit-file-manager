@@ -1,0 +1,191 @@
+1 | Orbit — Gerenciador de arquivos para Windows, macOS e Linux
+2 | O Orbit é um gerenciador de arquivos nativo para Windows 10/11, macOS (Apple Silicon e Intel) e Linux com abas, quatro visualizações, busca aproximada, prévia rápida, compactados, mapa do disco, conversão de mídia e pastas bloqueadas com AES-256.
+4 | Orbit, voltar ao topo
+5 | Luz do palco: fria. Pressione para aquecer.
+6 | Conferir
+7 | Recursos
+8 | Arquitetura
+10 | Baixar
+11 | Navegação principal
+15 | Gerenciador de arquivos para Windows, macOS e Linux
+16 | Abas, quatro visualizações e busca aproximada em todas as unidades.
+17 | Uma janela tranquila, teclado em primeiro lugar.
+18 | Baixar o Orbit
+19 | Teste a janela <1/>
+20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · Licença MIT
+21 | Um gerenciador de arquivos tranquilo para Windows, macOS e Linux
+22 | Abas, quatro visualizações, busca aproximada entre unidades, prévia com Espaço, compactados nativos, mapa do disco, conversão de mídia e pastas bloqueadas com AES-256 em uma só janela feita para o teclado.
+27 | <1>Ctrl+K</1> / <2>⌘K</2>Achar tudo
+28 | <1>Space</1>Prévia rápida
+29 | <1>Ctrl+\</1> / <2>⌘\</2>Dividir painel
+30 | Como instalar
+31 | Versões completas do .NET 10. Sem requisitos nem permissão de administrador.
+33 | Sistema operacional
+34 | O mais fácil: instale pela <1>Microsoft Store</1> com um clique e atualizações automáticas.
+35 | Ou rode <1>OrbitSetup-1.0.6.exe</1> (se o SmartScreen avisar, escolha Mais informações → Executar assim mesmo).
+36 | Instala em <1>%LocalAppData%\Programs\Orbit</1> sem aviso do UAC.
+37 | Verificação opcional no PowerShell
+38 | Copiar
+39 | Baixe <1>Orbit-1.0.4-osx-arm64.zip</1> (Apple Silicon) ou <2>Orbit-1.0.4-osx-x64.zip</2> (Intel).
+40 | Extraia e arraste <1>Orbit.app</1> para <2>/Applications</2>.
+41 | Na primeira vez, remova a quarentena do Gatekeeper (ou Control-clique → Abrir).
+42 | Permitir o app não assinado na primeira vez
+43 | Baixe <1>Orbit-1.0.6-linux-x64.tar.gz</1> e extraia.
+44 | Rode <1>./install.sh</1> para instalar em <2>~/.local/opt/orbit</2> e registrar <3>orbit</3>.
+45 | Se quiser, rode <1>~/.local/opt/orbit/install.sh --default</1> para abrir pastas no Orbit.
+46 | Extrair e instalar
+47 | Orbit no Windows na visualização Grid: locais, favoritos, etiquetas, unidades e rede na barra lateral, uma Dropzone embaixo e pastas e arquivos no painel principal.
+48 | Orbit no Windows · Visualização Grid
+49 | Locais · Favoritos · Etiquetas · Unidades · Rede · Dropzone
+50 | Teste aqui
+51 | Prévia interativa da janela
+52 | Alterne entre as quatro visualizações do Orbit e as paletas do <1>Themes.cs</1>, abra um painel dividido, junte arquivos na Dropzone ou foque a janela e pressione <2>Space</2> para ver a prévia.
+53 | Tema
+54 | Arraste um arquivo para a Dropzone ou use o + de um cartão. Clique duplo abre a prévia.
+55 | Capturas
+56 | O app de verdade, não uma maquete
+57 | Capturado no próprio Orbit. Todas as visualizações e ferramentas vêm no mesmo download.
+58 | Incluído
+59 | Ferramentas incluídas, sem extensões
+60 | Busca, prévia, compactados, análise do disco, conversão local, criptografia de pastas e unidades de rede vêm todas no Orbit.
+61 | Tudo
+62 | Navegação
+63 | Ferramentas
+64 | Segurança e rede
+65 | Filtrar recursos
+66 | <1/>Ache tudo em todas as unidades
+67 | Busca aproximada em um índice em segundo plano das unidades locais. “invc 2026” acha “Invoices 2026” e ordena pela qualidade do resultado.
+68 | Ignora pastas do sistema como Windows, /proc e /usr
+69 | Guardado localmente em search-index.bin para abrir na hora
+70 | Atualiza ao vivo quando arquivos são criados, renomeados ou movidos
+71 | <1/>Prévia rápida
+72 | Veja imagens (inclusive HEIC, AVIF, WebP, DDS), código, PDFs, conteúdo de ZIP e áudio ou vídeo sem sair da janela.
+73 | As setas percorrem a pasta atual
+74 | Motor de PDF do Windows no Windows, sips / Quick Look no macOS, pdftoppm e mpv no Linux
+75 | <1/>Terminal com um clique
+76 | O botão de terminal ao lado de Refresh abre seu terminal na pasta atual. Em um servidor SFTP, abre uma sessão SSH.
+77 | Também no menu de contexto da barra de caminho
+78 | Windows e Linux, a partir da versão 1.0.6
+79 | <1/>Cole e vá
+80 | Copie o caminho de uma pasta de um chat, script ou mensagem de erro, pressione <1>Ctrl+V</1> na lista e o Orbit abre.
+81 | Aceita caminhos entre aspas, variáveis como %APPDATA%, ~, compartilhamentos de rede e endereços sftp://
+82 | O caminho de um arquivo abre a pasta com ele selecionado
+83 | <1/>Compactados como pastas
+84 | Abra ZIP, RAR, 7z, TAR, .tar.gz, .jar, .apk e .cbz direto em caminhos <1>arc:</1>, veja prévias, arraste arquivos para fora ou monte imagens ISO/VHD.
+85 | Somente leitura no Orbit, com pedido claro de senha
+86 | Compacte arquivos e pastas em ZIP com um clique
+87 | <1/>Mapa de bolhas do disco
+88 | Uma varredura em segundo plano desenha pastas e arquivos como bolhas proporcionais, e os caches pesados aparecem na hora. Somente leitura.
+89 | Clique duplo em uma bolha para se aprofundar
+90 | Show in Orbit vai direto ao item no painel principal
+91 | <1/>Conversão de mídia local
+92 | Converta imagens em lote (JPG, PNG, TIFF, BMP, GIF) com estimativa de tamanho antes de salvar, além de vídeo e áudio com ffmpeg.
+93 | Máximo opcional de 3840, 1920 ou 1280 px e controle de qualidade
+94 | Salva ao lado do original e nunca sobrescreve
+95 | <1/>Pastas com senha
+96 | Transforme qualquer pasta em um único arquivo criptografado <1>.orbitlock</1> com AES-256-GCM em blocos de 1 MB e PBKDF2-SHA256 com 600.000 iterações.
+97 | Relido e verificado antes de mandar o original para a lixeira
+98 | Mesmo formato no Windows, macOS e Linux; as senhas nunca são guardadas
+99 | <1/>Unidades de rede e pastas na nuvem
+100 | Conecte a SMB / Samba, SFTP integrado (SSH.NET), WebDAV e às pastas detectadas do OneDrive, Google Drive, Dropbox e iCloud.
+101 | Detecta chaves em ~/.ssh e lembra impressões SSH confiáveis
+102 | Montagens na nuvem opcionais com rclone + WinFsp (Windows) ou FUSE (Linux)
+103 | Igual em cada sistema
+104 | Arquitetura e paridade entre sistemas
+105 | Um só formato de ajustes e de cofre criptografado para Windows (.NET 10 WPF), macOS e Linux (.NET 10 Avalonia 12), com integração nativa em cada um.
+106 | Derivação de chave PBKDF2
+107 | Iterações SHA-256 por cofre .orbitlock
+108 | Temas incluídos
+109 | Paletas fixas mais cor do sistema / pywal
+110 | Pacotes de ícones
+111 | Mais de 1.100 ícones Material e temas Freedesktop
+112 | Telemetria e contas
+113 | Offline por padrão; rede só quando pedida
+114 | Área
+115 | Windows 10 / 11
+118 | Interface
+122 | Lixeira
+123 | Lixeira do Windows (restaurar, esvaziar, caminho original)
+124 | Lixeira do macOS (~/.Trash e .Trashes/uid, restaurar e esvaziar)
+126 | Compartilhamentos de rede
+130 | Prévia de mídia e PDF
+131 | Codecs do Windows, MediaElement e motor de PDF do Windows
+132 | sips e Quick Look nativos, mpv e poppler opcionais
+133 | mpv embutido, pdftoppm (poppler) e miniaturas do ffmpeg
+134 | Vidro translúcido
+135 | Mica / acrílico do Windows 11 (controle de 5% a 90%)
+136 | Transparência nativa do macOS (AcrylicBlur, 5% a 90%)
+137 | Desfoque do compositor (KDE Plasma, Hyprland, picom)
+138 | Ajustes e cofres
+142 | Baixar e instalar
+143 | Versões completas para Windows, macOS e Linux. Sem instalar .NET, sem root nem administrador, com licença MIT.
+144 | Orbit para Windows
+145 | Windows 10 (versão 1903 ou posterior) ou Windows 11, 64 bits. Sem administrador nem instalação do .NET.
+146 | <1/>Baixar OrbitSetup-1.0.6.exe
+147 | ZIP portátil (win-x64)
+148 | Recomendado: instalar pela Microsoft Store
+149 | Instalação com um clique e atualizações automáticas, sem aviso do SmartScreen. Novas versões passam antes pela Microsoft, então a loja pode ficar alguns dias atrás do .exe.
+150 | Ou rode OrbitSetup-1.0.6.exe
+151 | Instala por usuário em %LocalAppData%\Programs\Orbit, adiciona ao menu Iniciar e registra em Configurações › Aplicativos.
+152 | Opcional: verifique a soma SHA-256 no PowerShell
+153 | Compare o resultado com a linha OrbitSetup-1.0.6.exe em SHA256SUMS.txt.
+154 | Opcional: instalação silenciosa para scripts
+155 | Instala com os padrões; pasta própria e atalho no desktop opcionais.
+156 | O .exe independente ainda não é assinado. Se o SmartScreen aparecer, clique em Mais informações e depois em Executar assim mesmo.
+157 | Todas as versões no GitHub <1/>
+158 | Orbit para macOS
+159 | macOS 12 Monterey ou mais novo em Apple Silicon (M1–M4) e Macs Intel. O Orbit.app é completo, sem instalar .NET.
+160 | <1/>Baixar para Apple Silicon (arm64)
+163 | Baixe, extraia e arraste Orbit.app para Applications
+164 | Clique duas vezes no .zip e mova Orbit.app para /Applications. Usa atalhos ⌘ nativos, a Lixeira do macOS, o Finder e detecta iCloud Drive / CloudStorage.
+165 | Primeira abertura (app não assinado)
+166 | Como o Orbit ainda não é notarizado com um Apple Developer ID, remova uma vez o atributo de quarentena no Terminal (ou Control-clique em Orbit.app › Abrir).
+167 | Opcional: adicione o comando orbit
+168 | Abra o Orbit em qualquer pasta pelo Terminal (ex.: orbit . ou orbit --space ~/Downloads).
+169 | Opcional: instale auxiliares com o Homebrew
+170 | A conversão HEIC/TIFF/BMP/GIF e as miniaturas do Quick Look já funcionam com sips e qlmanage do macOS. Instale mpv, ffmpeg e poppler para vídeo e conversão.
+171 | Remova quando quiser arrastando <1>Orbit.app</1> para a Lixeira (os ajustes ficam em <2>~/Library/Application Support/Orbit</2>).
+172 | Orbit para Linux
+173 | Desktop Linux de 64 bits (x86_64): KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland. Sem root nem instalação do .NET.
+174 | <1/>Baixar Orbit-1.0.6-linux-x64.tar.gz
+175 | Baixe, extraia e instale para sua conta
+176 | Instala em ~/.local/opt/orbit e adiciona o item do menu e o comando orbit.
+177 | Opcional: faça do Orbit seu app de pastas
+178 | Pastas abertas por outros apps ou pelo desktop abrirão no Orbit.
+179 | Opcional: instale auxiliares de desktop (exemplo no Arch)
+180 | Ativa a prévia com mpv, conversão com ffmpeg, PDFs com poppler, compartilhamentos gvfs-smb e ejeção com udisks2. No Debian/Ubuntu ou Fedora, use os pacotes apt ou dnf equivalentes.
+181 | Remova quando quiser com <1>~/.local/opt/orbit/uninstall.sh</1> (use <2>--purge</2> para apagar ajustes e índice de busca).
+182 | Seus arquivos, uma janela tranquila
+183 | Gratuito e com licença MIT. Sem conta, sem telemetria, rede só quando você pede.
+184 | <1/>Orbit <2>· Licença MIT · Zero telemetria</2>
+185 | Versões
+186 | Relatar um erro
+187 | Me pague um café
+188 | Rodapé
+189 | Luz do palco: quente. Pressione para apagar.
+190 | Luz do palco: apagada. Pressione para acender.
+191 | Copiado
+192 | Detalhes
+193 | Visualização de detalhes com colunas ordenáveis de nome, tipo, data e tamanho.
+194 | Colunas
+195 | Visualização em colunas: cada pasta abre uma nova coluna à direita.
+196 | Árvore
+197 | A árvore expande as pastas no lugar.
+198 | Painel dividido
+199 | Duas pastas lado a lado. Ctrl+\ liga a divisão.
+200 | Prévia rápida
+201 | Espaço abre uma prévia do arquivo sem sair da janela.
+202 | Compactados
+203 | Compactados abrem como pastas em caminhos arc:.
+204 | Fotos
+205 | Miniaturas grandes para pastas de imagens.
+206 | Disco
+207 | O mapa de bolhas mostra cada item pelo espaço que ocupa.
+208 | Converter
+209 | Conversão local com estimativa de tamanho antes de gravar.
+210 | Pasta bloqueada
+211 | Bloquear uma pasta em um único cofre .orbitlock.
+213 | A versão Avalonia em um desktop Linux.
+214 | Configurações
+215 | Ajustes de aparência: temas, transparência e pacotes de ícones.
+216 | Captura do Orbit: {note}

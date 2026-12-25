@@ -1,6 +1,8 @@
 /* Orbit site script. No libraries. */
 (() => {
 "use strict";
+// Pages in language folders share this script, so screenshot paths start from the site root.
+const ROOT = new URL("..", document.currentScript.src).href;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -35,9 +37,9 @@ const ic = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n] 
 /* ---------- lamp: cool → warm → off ---------- */
 const lamp = $("#lamp"), lampLabel = $("#lampLabel");
 const LAMP = [
-  { flare: false, out: false, say: "Stage light: cool. Press to warm it." },
-  { flare: true, out: false, say: "Stage light: warm. Press to switch it off." },
-  { flare: false, out: true, say: "Stage light: off. Press to switch it on." }
+  { flare: false, out: false, say: tr("Stage light: cool. Press to warm it.") },
+  { flare: true, out: false, say: tr("Stage light: warm. Press to switch it off.") },
+  { flare: false, out: true, say: tr("Stage light: off. Press to switch it on.") }
 ];
 let lampAt = 0;
 lamp.addEventListener("click", () => {
@@ -125,39 +127,39 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-copy]");
   if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
-  b.textContent = "Copied";
-  setTimeout(() => { b.textContent = "Copy"; }, 1600);
+  b.textContent = tr("Copied");
+  setTimeout(() => { b.textContent = tr("Copy"); }, 1600);
 });
 
 /* ---------- screenshot gallery ---------- */
 (() => {
   const SHOTS = [
-    { id: "details", label: "Details", note: "Details view with sortable columns for name, kind, modified date and size." },
-    { id: "columns", label: "Columns", note: "Columns view: each folder opens in a new column to the right." },
-    { id: "tree", label: "Tree", note: "Tree view expands folders in place." },
-    { id: "split", label: "Split pane", note: "Two folders side by side. Ctrl+\\ toggles the split." },
-    { id: "preview", label: "Quick preview", note: "Space opens a preview of the selected file without leaving the window." },
-    { id: "archive", label: "Archives", note: "Archives open like folders under arc: paths." },
-    { id: "photos", label: "Photos", note: "Large thumbnails for picture folders." },
-    { id: "disk-space", label: "Disk space", note: "The bubble map sizes every folder and file by what it takes up on disk." },
-    { id: "convert", label: "Convert", note: "Local conversion with output size estimates before anything is written." },
-    { id: "lock", label: "Locked folder", note: "Locking a folder into a single .orbitlock vault." },
-    { id: "linux-grid", label: "Linux", note: "The Avalonia build on a Linux desktop." },
-    { id: "settings-appearance", label: "Settings", note: "Appearance settings: themes, transparency and icon packs." }
+    { id: "details", label: tr("Details"), note: tr("Details view with sortable columns for name, kind, modified date and size.") },
+    { id: "columns", label: tr("Columns"), note: tr("Columns view: each folder opens in a new column to the right.") },
+    { id: "tree", label: tr("Tree"), note: tr("Tree view expands folders in place.") },
+    { id: "split", label: tr("Split pane"), note: tr("Two folders side by side. Ctrl+\\ toggles the split.") },
+    { id: "preview", label: tr("Quick preview"), note: tr("Space opens a preview of the selected file without leaving the window.") },
+    { id: "archive", label: tr("Archives"), note: tr("Archives open like folders under arc: paths.") },
+    { id: "photos", label: tr("Photos"), note: tr("Large thumbnails for picture folders.") },
+    { id: "disk-space", label: tr("Disk space"), note: tr("The bubble map sizes every folder and file by what it takes up on disk.") },
+    { id: "convert", label: tr("Convert"), note: tr("Local conversion with output size estimates before anything is written.") },
+    { id: "lock", label: tr("Locked folder"), note: tr("Locking a folder into a single .orbitlock vault.") },
+    { id: "linux-grid", label: tr("Linux"), note: tr("The Avalonia build on a Linux desktop.") },
+    { id: "settings-appearance", label: tr("Settings"), note: tr("Appearance settings: themes, transparency and icon packs.") }
   ];
   const wrap = $("#galTabs"), img = $("#galImg"), note = $("#galNote");
   wrap.innerHTML = SHOTS.map((s, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-shot="${s.id}">${esc(s.label)}</button>`).join("");
   const show = (id) => {
     const s = SHOTS.find((x) => x.id === id);
     note.textContent = s.note;
-    const apply = () => { img.src = `./screenshots/${s.id}.png`; img.alt = `Orbit screenshot: ${s.note}`; img.removeAttribute("width"); img.removeAttribute("height"); };
+    const apply = () => { img.src = `${ROOT}screenshots/${s.id}.png`; img.alt = tr("Orbit screenshot: {note}").replace("{note}", s.note); img.removeAttribute("width"); img.removeAttribute("height"); };
     if (REDUCED) { apply(); return; }
     img.classList.add("swap");
     setTimeout(() => { apply(); img.onload = () => img.classList.remove("swap"); }, 200);
   };
   tabs($$("button", wrap), "shot", show);
   note.textContent = SHOTS[0].note;
-  img.alt = `Orbit screenshot: ${SHOTS[0].note}`;
+  img.alt = tr("Orbit screenshot: {note}").replace("{note}", SHOTS[0].note);
 })();
 
 /* ============================================================

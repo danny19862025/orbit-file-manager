@@ -1,0 +1,191 @@
+1 | Orbit — 适用于 Windows、macOS 和 Linux 的文件管理器
+2 | Orbit 是一款原生桌面文件管理器，支持 Windows 10/11、macOS（Apple Silicon 和 Intel）以及 Linux，带有标签页、四种视图、模糊搜索、快速预览、压缩包、磁盘空间图、媒体转换和 AES-256 锁定文件夹。
+4 | Orbit，返回顶部
+5 | 舞台灯光：冷色。按下切换为暖色。
+6 | 预览
+7 | 功能
+8 | 架构
+10 | 下载
+11 | 主导航
+15 | 适用于 Windows、macOS 和 Linux 的文件管理器
+16 | 标签页、四种视图，跨所有磁盘模糊搜索。
+17 | 一个安静的窗口，键盘优先。
+18 | 下载 Orbit
+19 | 试用窗口 <1/>
+20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · MIT 许可
+21 | 适用于 Windows、macOS 和 Linux 的安静文件管理器
+22 | 标签页、四种视图、跨磁盘模糊搜索、空格键快速预览、原生浏览压缩包、磁盘空间图、媒体转换和 AES-256 锁定文件夹，全在一个键盘优先的窗口里。
+27 | <1>Ctrl+K</1> / <2>⌘K</2>查找一切
+28 | <1>Space</1>快速预览
+29 | <1>Ctrl+\</1> / <2>⌘\</2>拆分窗格
+30 | 如何安装
+31 | 自带运行时的 .NET 10 版本，无需安装运行时或管理员权限。
+33 | 操作系统
+34 | 最简单：从 <1>Microsoft Store</1> 安装，一键完成并自动更新。
+35 | 或运行 <1>OrbitSetup-1.0.6.exe</1>（如果 SmartScreen 提示，请选择更多信息 → 仍要运行）。
+36 | 安装到 <1>%LocalAppData%\Programs\Orbit</1>，没有 UAC 提示。
+37 | 可选的 PowerShell 校验和检查
+38 | 复制
+39 | 下载 <1>Orbit-1.0.4-osx-arm64.zip</1>（Apple Silicon）或 <2>Orbit-1.0.4-osx-x64.zip</2>（Intel）。
+40 | 解压并把 <1>Orbit.app</1> 拖入 <2>/Applications</2>。
+41 | 首次启动时移除一次 Gatekeeper 隔离（或按住 Control 点击 → 打开）。
+42 | 首次启动时允许未签名应用
+43 | 下载 <1>Orbit-1.0.6-linux-x64.tar.gz</1> 并解压。
+44 | 运行 <1>./install.sh</1>，安装到 <2>~/.local/opt/orbit</2> 并注册 <3>orbit</3>。
+45 | 可选：运行 <1>~/.local/opt/orbit/install.sh --default</1>，用 Orbit 打开文件夹。
+46 | 解压并安装
+47 | Windows 上的 Orbit 网格视图：侧边栏有位置、书签、标签、磁盘和网络，底部是 Dropzone，主窗格显示文件夹和文件。
+48 | Windows 上的 Orbit · Grid 视图
+49 | 位置 · 书签 · 标签 · 磁盘 · 网络 · Dropzone
+50 | 在这里试用
+51 | 交互式窗口预览
+52 | 切换 Orbit 的四种视图和 <1>Themes.cs</1> 中的内置配色，打开拆分窗格，把文件放进 Dropzone，或聚焦窗口后按 <2>Space</2> 预览。
+53 | 主题
+54 | 把文件拖到 Dropzone，或点击卡片上的 +。双击打开预览。
+55 | 截图
+56 | 真实应用，不是效果图
+57 | 截自 Orbit 本身。下面的所有视图和工具都包含在同一个下载中。
+58 | 内置
+59 | 工具内置，无需扩展
+60 | 搜索、预览、压缩包浏览、磁盘分析、本地媒体转换、文件夹加密和网络磁盘全都内置于 Orbit。
+61 | 全部
+62 | 浏览
+63 | 内置工具
+64 | 安全与网络
+65 | 筛选功能
+66 | <1/>跨磁盘查找一切
+67 | 对本地磁盘的后台索引进行模糊搜索。输入“invc 2026”即可匹配“Invoices 2026”，并按匹配质量排序。
+68 | 自动跳过 Windows、/proc 和 /usr 等系统目录
+69 | 本地缓存在 search-index.bin 中，启动即用
+70 | 创建、重命名或移动文件时实时更新
+71 | <1/>快速预览
+72 | 不离开窗口即可查看图片（包括 HEIC、AVIF、WebP、DDS）、源代码、PDF、ZIP 内容以及音频和视频。
+73 | 方向键在当前文件夹中逐个切换
+74 | Windows 使用 Windows PDF 引擎，macOS 使用 sips / Quick Look，Linux 使用 pdftoppm 和 mpv
+75 | <1/>一键打开终端
+76 | Refresh 旁边的终端按钮会在当前文件夹打开终端。在 SFTP 服务器上则打开 SSH 会话。
+77 | 路径栏的右键菜单中也有
+78 | Windows 和 Linux，自 1.0.6 版起
+79 | <1/>粘贴即达
+80 | 从聊天、脚本或错误信息中复制文件夹路径，在文件列表中按 <1>Ctrl+V</1>，Orbit 就会打开它。
+81 | 支持带引号的路径、%APPDATA% 之类的变量、~、网络共享和 sftp:// 地址
+82 | 粘贴文件路径会打开所在文件夹并选中该文件
+83 | <1/>像文件夹一样浏览压缩包
+84 | 在 <1>arc:</1> 路径下直接打开 ZIP、RAR、7z、TAR、.tar.gz、.jar、.apk 和 .cbz，预览条目，拖出单个文件，或挂载 ISO/VHD 镜像。
+85 | 在 Orbit 中为只读，有密码时会明确提示
+86 | 一键把选中的文件和文件夹压缩为 ZIP
+87 | <1/>磁盘空间气泡图
+88 | 后台扫描把文件夹和文件画成按比例的气泡，占空间的缓存一眼可见。严格只读。
+89 | 双击任意文件夹气泡可深入查看
+90 | Show in Orbit 会直接跳到主窗格中的该项目
+91 | <1/>本地媒体转换
+92 | 批量转换图片（JPG、PNG、TIFF、BMP、GIF），保存前实时估算大小，并通过 ffmpeg 转换视频和音频。
+93 | 可选 3840、1920 或 1280 px 最大尺寸和质量滑块
+94 | 保存在原文件旁，绝不覆盖已有文件
+95 | <1/>密码锁定的文件夹
+96 | 把任意文件夹变成一个加密的 <1>.orbitlock</1> 文件，采用 1 MB 分块的 AES-256-GCM 和 600,000 次迭代的 PBKDF2-SHA256。
+97 | 回读校验后才把原文件移到回收站
+98 | Windows、macOS 和 Linux 格式相同；密码从不保存
+99 | <1/>网络磁盘与云文件夹
+100 | 连接 SMB / Samba 共享、内置 SFTP（SSH.NET）、WebDAV 服务器，以及检测到的 OneDrive、Google Drive、Dropbox 和 iCloud 文件夹。
+101 | 自动检测 ~/.ssh 密钥，并记住受信任的 SSH 主机指纹
+102 | 可选的 rclone + WinFsp（Windows）或 FUSE（Linux）云挂载
+103 | 平台一致性
+104 | 架构与平台一致性
+105 | Windows（.NET 10 WPF）、macOS 和 Linux（.NET 10 Avalonia 12）共用一种设置格式和一种加密保险库格式，并各自与系统原生集成。
+106 | PBKDF2 密钥派生
+107 | 每个 .orbitlock 保险库的 SHA-256 迭代次数
+108 | 内置主题
+109 | 固定配色，外加系统强调色 / pywal
+110 | 图标包
+111 | 1,100 多个 Material 图标和 Freedesktop 主题
+112 | 遥测与账号
+113 | 默认离线，仅按需联网
+114 | 项目
+115 | Windows 10 / 11
+118 | UI 框架
+122 | 废纸篓 / 回收站
+123 | Windows 回收站（还原、清空、原始路径）
+124 | macOS 废纸篓（~/.Trash 和 .Trashes/uid，还原与清空）
+126 | 网络共享
+130 | 媒体与 PDF 预览
+131 | Windows 编解码器、MediaElement 和 Windows PDF 引擎
+132 | 内置 sips 和 Quick Look，可选 mpv 和 poppler
+133 | 内嵌 mpv、pdftoppm（poppler）和 ffmpeg 缩略图
+134 | 半透明玻璃
+135 | Windows 11 Mica / 亚克力（5%–90% 滑块）
+136 | macOS 原生半透明（AcrylicBlur，5%–90% 滑块）
+137 | 合成器模糊（KDE Plasma、Hyprland、picom）
+138 | 配置与保险库
+142 | 下载与安装
+143 | 适用于 Windows、macOS 和 Linux 的完整版本。无需安装 .NET，无需 root 或管理员，MIT 许可。
+144 | Windows 版 Orbit
+145 | Windows 10（1903 或更高版本）或 Windows 11，64 位。无需管理员权限或安装 .NET。
+146 | <1/>下载 OrbitSetup-1.0.6.exe
+147 | 便携 ZIP (win-x64)
+148 | 推荐：从 Microsoft Store 安装
+149 | 一键安装、自动更新，没有 SmartScreen 提示。新版本需先经微软审核，因此商店版可能比 .exe 晚几天。
+150 | 或运行 OrbitSetup-1.0.6.exe
+151 | 按用户安装到 %LocalAppData%\Programs\Orbit，添加开始菜单项，并登记到设置 › 应用。
+152 | 可选：在 PowerShell 中验证 SHA-256 校验和
+153 | 将输出与 SHA256SUMS.txt 中 OrbitSetup-1.0.6.exe 一行比较。
+154 | 可选：用于脚本的静默安装
+155 | 按默认设置安装，可自定义目录和桌面快捷方式。
+156 | 独立的 .exe 尚未签名。如果出现 SmartScreen，请点击更多信息，再点仍要运行。
+157 | GitHub 上的所有版本 <1/>
+158 | macOS 版 Orbit
+159 | macOS 12 Monterey 或更高版本，支持 Apple Silicon（M1–M4）和 Intel Mac。Orbit.app 自带运行时，无需安装 .NET。
+160 | <1/>下载 Apple Silicon 版 (arm64)
+163 | 下载、解压并把 Orbit.app 拖到 Applications
+164 | 双击下载的 .zip，把 Orbit.app 移到 /Applications。支持原生 ⌘ 快捷键、macOS 废纸篓、在 Finder 中显示，以及 iCloud Drive / CloudStorage 检测。
+165 | 首次启动（未签名应用）
+166 | Orbit 尚未使用 Apple Developer ID 公证，请在终端中移除一次隔离属性（或按住 Control 点击 Orbit.app › 打开）。
+167 | 可选：添加 orbit 命令
+168 | 从终端在任意文件夹打开 Orbit（例如 orbit . 或 orbit --space ~/Downloads）。
+169 | 可选：安装 Homebrew 辅助工具
+170 | HEIC/TIFF/BMP/GIF 转换和 Quick Look 缩略图通过 macOS 的 sips 和 qlmanage 即可使用。安装 mpv、ffmpeg 和 poppler 可播放视频并转换媒体。
+171 | 随时可把 <1>Orbit.app</1> 拖到废纸篓移除（设置位于 <2>~/Library/Application Support/Orbit</2>）。
+172 | Linux 版 Orbit
+173 | 64 位（x86_64）Linux 桌面（KDE Plasma、GNOME、Xfce、Cinnamon、Hyprland）。无需 root 或安装 .NET。
+174 | <1/>下载 Orbit-1.0.6-linux-x64.tar.gz
+175 | 下载、解压并为你的账户安装
+176 | 安装到 ~/.local/opt/orbit，并添加应用菜单启动项和 orbit 命令。
+177 | 可选：把 Orbit 设为默认文件夹应用
+178 | 从其他应用或桌面打开的文件夹会在 Orbit 中打开。
+179 | 可选：安装桌面辅助工具（以 Arch 为例）
+180 | 启用 mpv 预览、ffmpeg 转换、poppler PDF、gvfs-smb 共享和 udisks2 弹出。在 Debian/Ubuntu 或 Fedora 上请使用对应的 apt 或 dnf 软件包。
+181 | 随时可用 <1>~/.local/opt/orbit/uninstall.sh</1> 移除（加上 <2>--purge</2> 可删除设置和搜索索引）。
+182 | 你的文件，一个安静的窗口
+183 | 免费，MIT 许可。没有账号，没有遥测，仅在你要求时联网。
+184 | <1/>Orbit <2>· MIT 许可 · 零遥测</2>
+185 | 版本发布
+186 | 报告问题
+187 | 请我喝杯咖啡
+188 | 页脚
+189 | 舞台灯光：暖色。按下关闭。
+190 | 舞台灯光：关闭。按下打开。
+191 | 已复制
+192 | 详细信息
+193 | 详细信息视图，可按名称、类型、修改日期和大小排序。
+194 | 分栏
+195 | 分栏视图：每个文件夹在右侧新的一栏中打开。
+196 | 树形
+197 | 树形视图可原位展开文件夹。
+198 | 拆分窗格
+199 | 两个文件夹并排显示。Ctrl+\ 切换拆分。
+200 | 快速预览
+201 | 按空格键即可预览所选文件，无需离开窗口。
+202 | 压缩包
+203 | 压缩包在 arc: 路径下像文件夹一样打开。
+204 | 照片
+205 | 图片文件夹使用大缩略图。
+206 | 磁盘空间
+207 | 气泡图按磁盘占用显示每个文件夹和文件的大小。
+208 | 转换
+209 | 本地转换，写入前先估算输出大小。
+210 | 锁定的文件夹
+211 | 把一个文件夹锁定为单个 .orbitlock 保险库。
+213 | Linux 桌面上的 Avalonia 版本。
+214 | 设置
+215 | 外观设置：主题、透明度和图标包。
+216 | Orbit 截图：{note}

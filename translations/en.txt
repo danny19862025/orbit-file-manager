@@ -1,0 +1,216 @@
+1 | Orbit — File Manager for Windows, macOS, and Linux
+2 | Orbit is a native desktop file manager for Windows 10/11, macOS (Apple Silicon & Intel), and Linux with tabs, four views, fuzzy search, quick preview, archives, disk space map, media conversion, and AES-256 locked folders.
+= | Orbit
+4 | Orbit, back to top
+5 | Stage light: cool. Press to warm it.
+6 | Preview
+7 | Features
+8 | Architecture
+= | GitHub
+10 | Download
+11 | Primary
+= | Projects
+= | orbit
+= | linux
+15 | File manager for Windows, macOS & Linux
+16 | Tabs, four views and fuzzy search across every drive.
+17 | One quiet window, keyboard first.
+18 | Download Orbit
+19 | Try the window <1/>
+20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · MIT License
+21 | A quiet file manager for Windows, macOS, and Linux
+22 | Tabs, four views, fuzzy search across drives, Spacebar quick preview, native archive browsing, a disk space map, media conversion, and AES-256 locked folders in one keyboard-first window.
+= | <1/>Microsoft Store
+= | <1/>Windows .exe
+= | <1/>macOS
+= | <1/>Linux
+27 | <1>Ctrl+K</1> / <2>⌘K</2>Find anything
+28 | <1>Space</1>Quick preview
+29 | <1>Ctrl+\</1> / <2>⌘\</2>Split pane
+30 | How to install
+31 | Self-contained .NET 10 builds. No runtime or admin rights required.
+= | <1/>Windows
+33 | Operating system
+34 | Easiest: install from the <1>Microsoft Store</1> for one-click setup and automatic updates.
+35 | Or run <1>OrbitSetup-1.0.6.exe</1> (if SmartScreen warns, choose More info → Run anyway).
+36 | Installs to <1>%LocalAppData%\Programs\Orbit</1> with no UAC prompt.
+37 | Optional PowerShell checksum check
+38 | Copy
+39 | Download <1>Orbit-1.0.4-osx-arm64.zip</1> (Apple Silicon) or <2>Orbit-1.0.4-osx-x64.zip</2> (Intel).
+40 | Unpack and drag <1>Orbit.app</1> into <2>/Applications</2>.
+41 | On first launch, clear Gatekeeper quarantine once (or Control-click → Open).
+42 | Allow unsigned app on first launch
+43 | Download <1>Orbit-1.0.6-linux-x64.tar.gz</1> and unpack it.
+44 | Run <1>./install.sh</1> to install into <2>~/.local/opt/orbit</2> and register <3>orbit</3>.
+45 | Optionally run <1>~/.local/opt/orbit/install.sh --default</1> to open folders in Orbit.
+46 | Unpack and install
+47 | Orbit on Windows in Grid view: Places, Bookmarks, Tags, Drives and Network in the sidebar, a Dropzone at the bottom, and folders and files in the main pane.
+48 | Orbit on Windows · Grid view
+49 | Places · Bookmarks · Tags · Drives · Network · Dropzone
+50 | Try it here
+51 | Interactive window preview
+52 | Switch between Orbit’s four views and built-in palettes from <1>Themes.cs</1>, open a split pane, stage files in the Dropzone, or focus the window and press <2>Space</2> to preview.
+53 | Theme
+54 | Drag a file onto the Dropzone, or use the + on a card. Double-click opens the preview.
+55 | Screenshots
+56 | The real app, not a mockup
+57 | Captured from Orbit itself. Every view and tool below ships in the same download.
+58 | Built in
+59 | Built-in tools, no extensions needed
+60 | Search, preview, archive browsing, disk space analysis, local media conversion, folder encryption, and network drives all ship inside Orbit.
+61 | All
+62 | Browsing
+63 | Built-in tools
+64 | Security & network
+65 | Filter features
+66 | <1/>Find anything across drives
+67 | Fuzzy search over a background index of your local drives. Typing “invc 2026” matches “Invoices 2026” and ranks hits by match quality.
+68 | Skips system trees like Windows, /proc, and /usr automatically
+69 | Cached locally in search-index.bin for immediate launches
+70 | Updates live as files are created, renamed, or moved
+71 | <1/>Quick preview
+72 | Inspect images (including HEIC, AVIF, WebP, DDS), source code, PDFs, ZIP contents, and inline audio or video without leaving the window.
+73 | Arrow keys step through the current folder
+74 | Windows PDF engine on Windows, sips / Quick Look on macOS, pdftoppm and mpv on Linux
+75 | <1/>Terminal in one click
+76 | The terminal button beside Refresh opens your terminal in the folder you’re viewing. On an SFTP server it opens an SSH session instead.
+77 | Also in the path bar’s right-click menu
+78 | Windows and Linux, from version 1.0.6
+79 | <1/>Paste and go
+80 | Copy a folder path from a chat, a script, or an error message, then press <1>Ctrl+V</1> in the file list and Orbit opens it.
+81 | Accepts quoted paths, %APPDATA%-style variables, ~, network shares, and sftp:// addresses
+82 | A path to a file opens its folder with the file selected
+83 | <1/>Browse archives like folders
+84 | Open ZIP, RAR, 7z, TAR, .tar.gz, .jar, .apk, and .cbz files directly under <1>arc:</1> paths, preview entries, drag single files out, or mount ISO/VHD images.
+85 | Read-only inside Orbit with clear password-protected prompts
+86 | Compress selected files and folders to ZIP in one click
+87 | <1/>Disk space bubble map
+88 | A background drive scanner draws folders and files as proportional bubbles so heavy caches stand out immediately. Strictly read-only.
+89 | Double-click any folder bubble to drill deeper
+90 | Show in Orbit jumps straight to that item in the main pane
+91 | <1/>Local media conversion
+92 | Batch convert pictures (JPG, PNG, TIFF, BMP, GIF) with live output size estimates before saving, plus video and audio via ffmpeg.
+93 | Optional 3840, 1920, or 1280 px max dimension and quality slider
+94 | Saves next to originals and never overwrites existing files
+95 | <1/>Password-locked folders
+96 | Turn any folder into a single encrypted <1>.orbitlock</1> file using AES-256-GCM in 1 MB chunks and PBKDF2-SHA256 with 600,000 iterations.
+97 | Read-back verified before moving the original to Trash / Recycle Bin
+98 | Same format on Windows, macOS, and Linux; passwords are never stored
+99 | <1/>Network drives and cloud folders
+100 | Connect to SMB / Samba shares, built-in SFTP (SSH.NET), WebDAV servers, and detected OneDrive, Google Drive, Dropbox, and iCloud folders.
+101 | Auto-detects ~/.ssh keys and remembers trusted SSH host fingerprints
+102 | Optional rclone + WinFsp (Windows) or FUSE (Linux) cloud mounts
+103 | Platform parity
+104 | Architecture and platform parity
+105 | One settings format and one encrypted vault format shared across Windows (.NET 10 WPF), macOS, and Linux (.NET 10 Avalonia 12), with native OS integrations on each side.
+106 | PBKDF2 key derivation
+107 | SHA-256 iterations per .orbitlock vault
+108 | Built-in themes
+109 | Fixed palettes plus live OS accent / pywal
+110 | Icon packs
+111 | 1,100+ Material icons plus Freedesktop themes
+112 | Telemetry & accounts
+113 | Offline by default; network only on request
+114 | Area
+115 | Windows 10 / 11
+= | macOS (arm64 / x64)
+= | Linux (x64)
+118 | UI framework
+= | .NET 10 WPF (self-contained x64)
+= | .NET 10 Avalonia 12 (.app, Apple Silicon & Intel)
+= | .NET 10 Avalonia 12 (Wayland / XWayland & X11)
+122 | Trash / Recycle Bin
+123 | Windows Recycle Bin (restore, empty, original path)
+124 | macOS Trash (~/.Trash & .Trashes/uid, restore & empty)
+= | freedesktop.org Trash (~/.local/share/Trash & .Trash-uid)
+126 | Network shares
+= | Native Windows SMB & WebClient + SSH.NET SFTP
+= | Native macOS SMB / WebDAV (/Volumes) + SSH.NET SFTP
+= | GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP
+130 | Media & PDF preview
+131 | Windows codecs, MediaElement & Windows PDF engine
+132 | Built-in sips & Quick Look, optional mpv & poppler
+133 | Embedded mpv, pdftoppm (poppler) & ffmpeg thumbnails
+134 | Translucent glass
+135 | Windows 11 Mica / acrylic (5%–90% slider)
+136 | Native macOS vibrancy (AcrylicBlur, 5%–90% slider)
+137 | Compositor blur (KDE Plasma, Hyprland, picom)
+138 | Config & vaults
+= | %AppData%\Orbit\settings.json & .orbitlock
+= | ~/Library/Application Support/Orbit & .orbitlock
+= | ~/.config/Orbit/settings.json & cross-OS .orbitlock
+142 | Download and install
+143 | Self-contained releases for Windows, macOS, and Linux. No .NET runtime install, no root or administrator prompt, and MIT licensed.
+144 | Orbit for Windows
+145 | Windows 10 (version 1903 or later) or Windows 11, 64-bit. No administrator prompt or .NET install required.
+146 | <1/>Download OrbitSetup-1.0.6.exe
+147 | Portable ZIP (win-x64)
+148 | Recommended: install from the Microsoft Store
+149 | One-click install and automatic updates with no SmartScreen prompt. New versions go through Microsoft review first, so the Store can be a few days behind the .exe.
+150 | Or run OrbitSetup-1.0.6.exe
+151 | Installs per-user into %LocalAppData%\Programs\Orbit, adds a Start menu entry, and registers in Settings › Apps.
+152 | Optional: verify the SHA-256 checksum in PowerShell
+153 | Compare the output hash against the OrbitSetup-1.0.6.exe line in SHA256SUMS.txt.
+154 | Optional: silent install for scripts
+155 | Installs with defaults, optional custom directory and desktop shortcut.
+156 | The standalone .exe is not code-signed yet. If Windows SmartScreen appears, click More info, then Run anyway.
+157 | All releases on GitHub <1/>
+158 | Orbit for macOS
+159 | macOS 12 Monterey or later on Apple Silicon (M1–M4) and Intel Macs. Self-contained Orbit.app — no .NET install required.
+160 | <1/>Download Apple Silicon (arm64)
+= | Intel Mac (x64)
+= | SHA256SUMS.txt
+163 | Download, unpack, and drag Orbit.app to Applications
+164 | Double-click the downloaded .zip and move Orbit.app into /Applications. Uses native ⌘ shortcuts, macOS Trash, Finder reveal, and iCloud Drive / CloudStorage detection.
+165 | First launch (unsigned app)
+166 | Because Orbit is not yet notarised with an Apple Developer ID, clear the quarantine attribute once in Terminal (or Control-click Orbit.app › Open).
+167 | Optional: add the orbit CLI command
+168 | Launch Orbit on any folder from Terminal (e.g. orbit . or orbit --space ~/Downloads).
+169 | Optional: install Homebrew helpers
+170 | HEIC/TIFF/BMP/GIF conversion and Quick Look thumbnails work out of the box via macOS sips & qlmanage. Install mpv, ffmpeg, and poppler for inline video playback and media conversion.
+171 | Remove anytime by dragging <1>Orbit.app</1> to Trash (settings live in <2>~/Library/Application Support/Orbit</2>).
+172 | Orbit for Linux
+173 | 64-bit (x86_64) Linux desktop (KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland). No root or .NET install required.
+174 | <1/>Download Orbit-1.0.6-linux-x64.tar.gz
+175 | Download, unpack, and install for your account
+176 | Installs to ~/.local/opt/orbit, adds the app-menu launcher and the orbit CLI command.
+177 | Optional: make Orbit your default folder app
+178 | Folders opened from other apps or the desktop will open in Orbit.
+179 | Optional: install desktop helpers (Arch shown)
+180 | Enables mpv preview, ffmpeg conversion, poppler PDFs, gvfs-smb shares, and udisks2 eject. Use the equivalent apt or dnf packages on Debian/Ubuntu or Fedora.
+181 | Remove anytime with <1>~/.local/opt/orbit/uninstall.sh</1> (add <2>--purge</2> to delete settings and the search index).
+182 | Your files, one quiet window
+183 | Free and MIT licensed. No account, no telemetry, network only when you ask for it.
+184 | <1/>Orbit <2>· MIT License · Zero telemetry</2>
+185 | Releases
+186 | Report a bug
+187 | Buy me a coffee
+188 | Footer
+189 | Stage light: warm. Press to switch it off.
+190 | Stage light: off. Press to switch it on.
+191 | Copied
+192 | Details
+193 | Details view with sortable columns for name, kind, modified date and size.
+194 | Columns
+195 | Columns view: each folder opens in a new column to the right.
+196 | Tree
+197 | Tree view expands folders in place.
+198 | Split pane
+199 | Two folders side by side. Ctrl+\ toggles the split.
+200 | Quick preview
+201 | Space opens a preview of the selected file without leaving the window.
+202 | Archives
+203 | Archives open like folders under arc: paths.
+204 | Photos
+205 | Large thumbnails for picture folders.
+206 | Disk space
+207 | The bubble map sizes every folder and file by what it takes up on disk.
+208 | Convert
+209 | Local conversion with output size estimates before anything is written.
+210 | Locked folder
+211 | Locking a folder into a single .orbitlock vault.
+= | Linux
+213 | The Avalonia build on a Linux desktop.
+214 | Settings
+215 | Appearance settings: themes, transparency and icon packs.
+216 | Orbit screenshot: {note}

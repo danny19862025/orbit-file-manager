@@ -1,0 +1,10 @@
+{
+  "url": "https://danny19862025.github.io/orbit-file-manager/",
+  "root": "docs",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "assets/site.js"
+  ]
+}
