@@ -96,7 +96,7 @@ public partial class MainWindow : Window
         Icon = AppIcon;
 
         fsTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(200), DispatcherPriority.Background, (_, _) => FlushFsEvents());
-        driveTimer = new DispatcherTimer(TimeSpan.FromSeconds(8), DispatcherPriority.Background, (_, _) => RefreshDrives());
+        driveTimer = new DispatcherTimer(TimeSpan.FromSeconds(3), DispatcherPriority.Background, (_, _) => RefreshDrives());
         FileOps.Failed += msg => Dispatcher.UIThread.Post(() => Toast(msg));
         springTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(900) };
         springTimer.Tick += SpringTimer_Tick;
@@ -457,29 +457,32 @@ public partial class MainWindow : Window
         try
         {
             var list = await Task.Run(Orbit.Drives.List);
+            list.AddRange(await Task.Run(Orbit.Drives.Unmounted));
             bool sameSet = list.Count == Drives.Count && list.Select(x => x.Mount).SequenceEqual(Drives.Select(d => d.Path), StringComparer.Ordinal);
             if (!sameSet)
             {
                 Drives.Clear();
                 foreach (var d in list)
                 {
+                    bool unmounted = d.Mount == d.Device;
                     var glyph = d.Optical ? "" : d.Removable ? "" : d.Network ? "" : "";
                     Drives.Add(new SideItem
                     {
                         Name = d.Name,
                         Path = d.Mount,
                         Glyph = glyph,
-                        Kind = "drive",
+                        Kind = unmounted ? "unmounted" : "drive",
                         Device = d.Device,
                         Removable = d.Removable || d.Optical || d.Device.Contains("/loop"),
-                        ShowUsage = d.Total > 0,
-                        ToolTipText = string.IsNullOrEmpty(d.Label) ? $"{d.Mount} ({d.Fs})" : $"{d.Label} ({d.Mount})"
+                        ShowUsage = !unmounted && d.Total > 0,
+                        ToolTipText = unmounted ? $"{d.Name} ({d.Device}) — click to mount and open" : string.IsNullOrEmpty(d.Label) ? $"{d.Mount} ({d.Fs})" : $"{d.Label} ({d.Mount})"
                     });
                 }
                 MarkActive();
             }
             for (int i = 0; i < list.Count && i < Drives.Count; i++)
             {
+                if (Drives[i].Kind == "unmounted") { Drives[i].Detail = Fmt.Size(list[i].Total); continue; }
                 Drives[i].Detail = Fmt.Size(list[i].Free) + " free";
                 Drives[i].Usage = list[i].Total > 0 ? 1.0 - (double)list[i].Free / list[i].Total : 0;
             }
@@ -543,6 +546,7 @@ public partial class MainWindow : Window
         }
         if (s.Kind == "connect") { ShowConnectDialog(null); return; }
         if (s.Kind == "server") { _ = ConnectServer(s.Server, newTab, null); return; }
+        if (s.Kind == "unmounted") { MountDrive(s, newTab); return; }
         if (!LocationExists(s.Path) && !NetMount.IsNetUri(s.Path))
         {
             Toast($"“{s.Name}” is not available");
@@ -558,6 +562,7 @@ public partial class MainWindow : Window
         if (e.InitialPressMouseButton == MouseButton.Middle && s.Kind is not ("recycle" or "connect"))
         {
             if (s.Kind == "server") _ = ConnectServer(s.Server, true, null);
+            else if (s.Kind == "unmounted") MountDrive(s, true);
             else AddTab(s.Path, false);
             e.Handled = true;
         }
@@ -587,7 +592,9 @@ public partial class MainWindow : Window
             menu.Items.Add(MI("Open", "", () => OpenSide(s, false)));
             menu.Items.Add(MI("Open in new tab", "", () => OpenSide(s, true)));
             AddDriveMenuItems(menu, s);
-            if (!IsTag(s.Path))
+            if (s.Kind == "unmounted")
+                menu.Items.Add(MI("Eject", "", () => EjectDrive(s)));
+            else if (!IsTag(s.Path))
             {
                 menu.Items.Add(new Separator());
                 bool marked = S.Bookmarks.Any(b => Same(b, s.Path));

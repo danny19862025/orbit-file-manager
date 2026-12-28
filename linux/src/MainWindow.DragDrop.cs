@@ -328,7 +328,7 @@ public partial class MainWindow
         e.DragEffects = DragDropEffects.None;
         if (s.Kind == "recycle" && TryGetDropFiles(e.DataTransfer, out _))
             e.DragEffects = DragDropEffects.Move;
-        else if (!IsTag(s.Path) && s.Kind is not ("recycle" or "connect" or "server") && TryGetDropFiles(e.DataTransfer, out var files))
+        else if (!IsTag(s.Path) && s.Kind is not ("recycle" or "connect" or "server" or "unmounted") && TryGetDropFiles(e.DataTransfer, out var files))
             e.DragEffects = ChooseEffect(e, files, s.Path);
     }
 
@@ -339,7 +339,7 @@ public partial class MainWindow
         e.Handled = true;
         if (s.Kind == "recycle" && TryGetDropFiles(e.DataTransfer, out var binned))
             RecycleDropped(binned);
-        else if (!IsTag(s.Path) && s.Kind is not ("recycle" or "connect" or "server") && TryGetDropFiles(e.DataTransfer, out var files))
+        else if (!IsTag(s.Path) && s.Kind is not ("recycle" or "connect" or "server" or "unmounted") && TryGetDropFiles(e.DataTransfer, out var files))
             DoTransfer(files, s.Path, ChooseEffect(e, files, s.Path));
     }
 

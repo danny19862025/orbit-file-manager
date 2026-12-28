@@ -27,7 +27,7 @@ Everything Orbit needs is inside the download (no .NET to install). `./uninstall
 | Tool | Used for |
 |---|---|
 | `gio` + `gvfs-smb` / `gvfs-dav` | SMB / Samba and WebDAV shares, the Trash fallback |
-| `udisks2` (`udisksctl`) | Eject drives, mount ISO / IMG disk images |
+| `udisks2` (`udisksctl`) | Open plugged-in USB drives, eject drives, mount ISO / IMG disk images |
 | `mpv` | Playing videos and music inside Quick preview |
 | `ffmpeg` | Video thumbnails, video / audio conversion, HEIC / AVIF pictures |
 | `poppler` (`pdftoppm`, `pdfinfo`) | PDF previews and thumbnails |

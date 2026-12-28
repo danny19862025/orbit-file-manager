@@ -53,6 +53,11 @@ public partial class MainWindow
                     case "selectall": ActiveList.SelectAll(); break;
                     case "preview": OpenPreview(); break;
                     case "closepreview": ClosePreview(); break;
+                    case "drive":
+                        var drive = Drives.FirstOrDefault(d => d.Name == arg);
+                        Log(drive != null ? $"  PASS listed {arg} ({drive.Kind})" : "  FAIL not listed " + arg);
+                        if (drive != null) OpenSide(drive, false);
+                        break;
                     case "find": FindBox.Text = arg; OpenFind(); break;
                     case "closefind": CloseFind(); break;
                     case "settings": OpenSettings(arg.Length == 0 ? null : arg); break;

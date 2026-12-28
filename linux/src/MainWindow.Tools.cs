@@ -102,6 +102,15 @@ public partial class MainWindow
             menu.Items.Add(MI("Eject", "", () => EjectDrive(s)));
     }
 
+    async void MountDrive(SideItem s, bool newTab)
+    {
+        var (mount, err) = await Orbit.Drives.Mount(s.Device);
+        RefreshDrives();
+        if (mount == null) { Toast($"Couldn't mount {s.Name}: {err}"); return; }
+        if (newTab) AddTab(mount, true);
+        else Navigate(mount);
+    }
+
     async void EjectDrive(SideItem s)
     {
         if (current?.Path != null && (Same(current.Path, s.Path) || current.Path.StartsWith(s.Path.TrimEnd('/') + "/", StringComparison.Ordinal))) Navigate(Home);
