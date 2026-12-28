@@ -12,7 +12,7 @@
 17 | 一个安静的窗口，键盘优先。
 18 | 下载 Orbit
 19 | 试用窗口 <1/>
-20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · MIT 许可
+20 | Windows 10/11 (v1.0.7) · macOS (v1.0.4) · Linux x64 (v1.0.7) · MIT 许可
 21 | 适用于 Windows、macOS 和 Linux 的安静文件管理器
 22 | 标签页、四种视图、跨磁盘模糊搜索、空格键快速预览、原生浏览压缩包、磁盘空间图、媒体转换和 AES-256 锁定文件夹，全在一个键盘优先的窗口里。
 27 | <1>Ctrl+K</1> / <2>⌘K</2>查找一切
@@ -22,7 +22,7 @@
 31 | 自带运行时的 .NET 10 版本，无需安装运行时或管理员权限。
 33 | 操作系统
 34 | 最简单：从 <1>Microsoft Store</1> 安装，一键完成并自动更新。
-35 | 或运行 <1>OrbitSetup-1.0.6.exe</1>（如果 SmartScreen 提示，请选择更多信息 → 仍要运行）。
+35 | 或运行 <1>OrbitSetup-1.0.7.exe</1>（如果 SmartScreen 提示，请选择更多信息 → 仍要运行）。
 36 | 安装到 <1>%LocalAppData%\Programs\Orbit</1>，没有 UAC 提示。
 37 | 可选的 PowerShell 校验和检查
 38 | 复制
@@ -30,7 +30,7 @@
 40 | 解压并把 <1>Orbit.app</1> 拖入 <2>/Applications</2>。
 41 | 首次启动时移除一次 Gatekeeper 隔离（或按住 Control 点击 → 打开）。
 42 | 首次启动时允许未签名应用
-43 | 下载 <1>Orbit-1.0.6-linux-x64.tar.gz</1> 并解压。
+43 | 下载 <1>Orbit-1.0.7-linux-x64.tar.gz</1> 并解压。
 44 | 运行 <1>./install.sh</1>，安装到 <2>~/.local/opt/orbit</2> 并注册 <3>orbit</3>。
 45 | 可选：运行 <1>~/.local/opt/orbit/install.sh --default</1>，用 Orbit 打开文件夹。
 46 | 解压并安装
@@ -121,14 +121,14 @@
 143 | 适用于 Windows、macOS 和 Linux 的完整版本。无需安装 .NET，无需 root 或管理员，MIT 许可。
 144 | Windows 版 Orbit
 145 | Windows 10（1903 或更高版本）或 Windows 11，64 位。无需管理员权限或安装 .NET。
-146 | <1/>下载 OrbitSetup-1.0.6.exe
+146 | <1/>下载 OrbitSetup-1.0.7.exe
 147 | 便携 ZIP (win-x64)
 148 | 推荐：从 Microsoft Store 安装
 149 | 一键安装、自动更新，没有 SmartScreen 提示。新版本需先经微软审核，因此商店版可能比 .exe 晚几天。
-150 | 或运行 OrbitSetup-1.0.6.exe
+150 | 或运行 OrbitSetup-1.0.7.exe
 151 | 按用户安装到 %LocalAppData%\Programs\Orbit，添加开始菜单项，并登记到设置 › 应用。
 152 | 可选：在 PowerShell 中验证 SHA-256 校验和
-153 | 将输出与 SHA256SUMS.txt 中 OrbitSetup-1.0.6.exe 一行比较。
+153 | 将输出与 SHA256SUMS.txt 中 OrbitSetup-1.0.7.exe 一行比较。
 154 | 可选：用于脚本的静默安装
 155 | 按默认设置安装，可自定义目录和桌面快捷方式。
 156 | 独立的 .exe 尚未签名。如果出现 SmartScreen，请点击更多信息，再点仍要运行。
@@ -147,7 +147,7 @@
 171 | 随时可把 <1>Orbit.app</1> 拖到废纸篓移除（设置位于 <2>~/Library/Application Support/Orbit</2>）。
 172 | Linux 版 Orbit
 173 | 64 位（x86_64）Linux 桌面（KDE Plasma、GNOME、Xfce、Cinnamon、Hyprland）。无需 root 或安装 .NET。
-174 | <1/>下载 Orbit-1.0.6-linux-x64.tar.gz
+174 | <1/>下载 Orbit-1.0.7-linux-x64.tar.gz
 175 | 下载、解压并为你的账户安装
 176 | 安装到 ~/.local/opt/orbit，并添加应用菜单启动项和 orbit 命令。
 177 | 可选：把 Orbit 设为默认文件夹应用

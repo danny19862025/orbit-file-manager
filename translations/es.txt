@@ -12,7 +12,7 @@
 17 | Una ventana tranquila, primero el teclado.
 18 | Descargar Orbit
 19 | Prueba la ventana <1/>
-20 | Windows 10/11 (v1.0.6) · macOS (v1.0.4) · Linux x64 (v1.0.6) · Licencia MIT
+20 | Windows 10/11 (v1.0.7) · macOS (v1.0.4) · Linux x64 (v1.0.7) · Licencia MIT
 21 | Un gestor de archivos tranquilo para Windows, macOS y Linux
 22 | Pestañas, cuatro vistas, búsqueda aproximada entre unidades, vista rápida con Espacio, comprimidos nativos, mapa de disco, conversión multimedia y carpetas bloqueadas con AES-256 en una sola ventana pensada para el teclado.
 27 | <1>Ctrl+K</1> / <2>⌘K</2>Encontrar todo
@@ -22,7 +22,7 @@
 31 | Versiones autónomas de .NET 10. Sin entorno adicional ni permisos de administrador.
 33 | Sistema operativo
 34 | Lo más fácil: instálalo desde <1>Microsoft Store</1> con un clic y actualizaciones automáticas.
-35 | O ejecuta <1>OrbitSetup-1.0.6.exe</1> (si SmartScreen avisa, elige Más información → Ejecutar de todas formas).
+35 | O ejecuta <1>OrbitSetup-1.0.7.exe</1> (si SmartScreen avisa, elige Más información → Ejecutar de todas formas).
 36 | Se instala en <1>%LocalAppData%\Programs\Orbit</1> sin aviso de UAC.
 37 | Comprobación opcional en PowerShell
 38 | Copiar
@@ -30,7 +30,7 @@
 40 | Descomprime y arrastra <1>Orbit.app</1> a <2>/Applications</2>.
 41 | En el primer inicio, quita una vez la cuarentena de Gatekeeper (o Control-clic → Abrir).
 42 | Permitir la app sin firmar la primera vez
-43 | Descarga <1>Orbit-1.0.6-linux-x64.tar.gz</1> y descomprímelo.
+43 | Descarga <1>Orbit-1.0.7-linux-x64.tar.gz</1> y descomprímelo.
 44 | Ejecuta <1>./install.sh</1> para instalar en <2>~/.local/opt/orbit</2> y registrar <3>orbit</3>.
 45 | Si quieres, ejecuta <1>~/.local/opt/orbit/install.sh --default</1> para abrir las carpetas en Orbit.
 46 | Descomprimir e instalar
@@ -121,14 +121,14 @@
 143 | Versiones autónomas para Windows, macOS y Linux. Sin instalar .NET, sin root ni administrador, con licencia MIT.
 144 | Orbit para Windows
 145 | Windows 10 (versión 1903 o posterior) o Windows 11, 64 bits. Sin administrador ni instalación de .NET.
-146 | <1/>Descargar OrbitSetup-1.0.6.exe
+146 | <1/>Descargar OrbitSetup-1.0.7.exe
 147 | ZIP portátil (win-x64)
 148 | Recomendado: instalar desde Microsoft Store
 149 | Instalación con un clic y actualizaciones automáticas, sin aviso de SmartScreen. Las versiones nuevas pasan antes por la revisión de Microsoft, así que la tienda puede ir unos días por detrás del .exe.
-150 | O ejecuta OrbitSetup-1.0.6.exe
+150 | O ejecuta OrbitSetup-1.0.7.exe
 151 | Se instala por usuario en %LocalAppData%\Programs\Orbit, añade una entrada al menú Inicio y se registra en Configuración › Aplicaciones.
 152 | Opcional: verifica la suma SHA-256 en PowerShell
-153 | Compara el resultado con la línea OrbitSetup-1.0.6.exe de SHA256SUMS.txt.
+153 | Compara el resultado con la línea OrbitSetup-1.0.7.exe de SHA256SUMS.txt.
 154 | Opcional: instalación silenciosa para scripts
 155 | Instala con valores predeterminados; carpeta propia y acceso directo opcionales.
 156 | El .exe independiente aún no está firmado. Si aparece SmartScreen, pulsa Más información y luego Ejecutar de todas formas.
@@ -147,7 +147,7 @@
 171 | Quítala cuando quieras arrastrando <1>Orbit.app</1> a la papelera (los ajustes están en <2>~/Library/Application Support/Orbit</2>).
 172 | Orbit para Linux
 173 | Escritorio Linux de 64 bits (x86_64): KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland. Sin root ni instalación de .NET.
-174 | <1/>Descargar Orbit-1.0.6-linux-x64.tar.gz
+174 | <1/>Descargar Orbit-1.0.7-linux-x64.tar.gz
 175 | Descarga, descomprime e instala para tu cuenta
 176 | Se instala en ~/.local/opt/orbit y añade el lanzador del menú y el comando orbit.
 177 | Opcional: haz de Orbit tu app de carpetas
