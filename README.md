@@ -85,7 +85,7 @@ That's it. The installer also registered Orbit in **Settings › Apps**, so you 
 ![Orbit on Linux](docs/screenshots/linux-grid.png)
 
 Orbit runs on Linux too — the same app, with the same window, views, menus, shortcuts, themes, icon packs and tools —
-using your desktop's **Trash**, **drives** (USB drives appear as soon as you plug them in) with Eject, **GVfs** for SMB / WebDAV shares, your **icon theme** and
+using your desktop's **Trash**, **drives** (USB and internal drives appear even before they are mounted) with Eject, **GVfs** for SMB / WebDAV shares, your **icon theme** and
 thumbnails, and **mpv** for video and music previews. See **[Orbit for Linux](linux/README.md)** for everything that works differently.
 
 **Requirements:** a 64-bit (x86-64) Linux with a desktop — KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland and others, on
