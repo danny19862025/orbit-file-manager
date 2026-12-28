@@ -53,26 +53,36 @@ public static class Drives
         return result.OrderBy(d => d.Mount == "/" ? 0 : d.Removable || d.Optical ? 2 : d.Network ? 3 : 1).ThenBy(d => d.Mount, StringComparer.Ordinal).ToList();
     }
 
-    /// <summary>Plugged-in USB / hot-plug volumes nothing has mounted yet. Their Mount is the device path until <see cref="Mount"/> is called.</summary>
+    // EFI system, Windows recovery and extended boot partitions, as GPT and MBR type codes
+    static readonly HashSet<string> SystemPartTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "de94bba4-06d1-4d40-a16a-bfd50179d6ac", "bc13c2ff-59e6-4262-a352-b275fd6f7172", "0xef", "0x27"
+    };
+
+    /// <summary>Volumes nothing has mounted yet, on plugged-in and internal disks alike. Their Mount is the device path until <see cref="Mount"/> is called.</summary>
     public static async Task<List<Drive>> Unmounted()
     {
         var result = new List<Drive>();
         if (IconService.Which("lsblk") == null || IconService.Which("udisksctl") == null) return result;
-        var (code, output) = await Run("lsblk", "-J", "-l", "-p", "-b", "-o", "NAME,PKNAME,FSTYPE,LABEL,SIZE,HOTPLUG,MOUNTPOINT");
+        var (code, output) = await Run("lsblk", "-J", "-l", "-p", "-b", "-o", "NAME,PKNAME,FSTYPE,LABEL,SIZE,HOTPLUG,MOUNTPOINT,UUID,PARTTYPE");
         if (code != 0) return result;
         using var doc = JsonDocument.Parse(output);
         var rows = doc.RootElement.GetProperty("blockdevices").EnumerateArray().ToList();
         // bootable ISO sticks report a file system on the whole disk as well as on its partitions
         var parents = rows.Select(r => r.GetProperty("pkname").ToString()).ToHashSet(StringComparer.Ordinal);
+        // lsblk gives a mount point for only one disk of a multi-disk btrfs volume
+        var btrfs = rows.Where(r => r.GetProperty("mountpoint").ToString().Length > 0).Select(r => r.GetProperty("uuid").ToString()).ToHashSet(StringComparer.Ordinal);
         foreach (var r in rows)
         {
             string dev = r.GetProperty("name").ToString(), fs = r.GetProperty("fstype").ToString(), label = r.GetProperty("label").ToString();
             // util-linux before 2.33 writes booleans as "1"
             bool hotplug = r.GetProperty("hotplug").ToString() is "True" or "1";
-            if (!hotplug || !RealFs.Contains(fs) || parents.Contains(dev) || r.GetProperty("mountpoint").ToString().Length > 0) continue;
+            if (!RealFs.Contains(fs) || parents.Contains(dev) || r.GetProperty("mountpoint").ToString().Length > 0) continue;
+            if (!hotplug && SystemPartTypes.Contains(r.GetProperty("parttype").ToString())) continue;
+            if (fs == "btrfs" && !btrfs.Add(r.GetProperty("uuid").ToString())) continue;
             long.TryParse(r.GetProperty("size").ToString(), out var size);
             bool optical = Path.GetFileName(dev).StartsWith("sr");
-            result.Add(new Drive(dev, label.Length > 0 ? label : Fmt.Size(size) + " drive", label, dev, fs, true, optical, false, 0, size));
+            result.Add(new Drive(dev, label.Length > 0 ? label : Fmt.Size(size) + " drive", label, dev, fs, hotplug, optical, false, 0, size));
         }
         return result;
     }

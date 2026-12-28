@@ -40,7 +40,7 @@ Everything Orbit needs is inside the download (no .NET to install). `./uninstall
 | On Windows | On Linux |
 |---|---|
 | Recycle Bin | The freedesktop.org **Trash** (`~/.local/share/Trash` and `.Trash-<uid>` on other drives) — shared with Dolphin, Files and the desktop. Restore, delete permanently, empty. |
-| Drive letters | Mounted drives (`/`, `/home`, USB sticks under `/run/media`…) with labels, free space and **Eject** via udisks. |
+| Drive letters | Mounted drives (`/`, `/home`, USB sticks under `/run/media`…) and unmounted ones (click to mount) with labels, free space and **Eject** via udisks. |
 | Shell copy / move / delete | Orbit's own: progress window, **Replace / Skip / Keep both** for conflicts, same-drive moves are instant renames, permissions, times and symlinks are kept. |
 | "Windows" icon pack | **System**: your desktop's icon theme (Breeze, Adwaita, Papirus…) chosen via the shared MIME database, plus thumbnails from `~/.cache/thumbnails` or made by Orbit. |
 | Windows properties… | **System properties…** — your file manager's dialog via `org.freedesktop.FileManager1`. Orbit's own Properties adds a **Permissions** row; *Read-only* is the write permission and *Hidden* is the leading dot. |
