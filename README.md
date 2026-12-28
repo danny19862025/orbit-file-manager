@@ -148,7 +148,7 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    | `poppler` (`pdftoppm`) | PDF previews and thumbnails |
    | `imagemagick` | Converting pictures to TIFF / BMP / GIF |
    | `gvfs` + `gvfs-smb` | SMB / Samba (Windows shares, NAS) and WebDAV |
-   | `udisks2` | Eject for USB sticks, mounting ISO images |
+   | `udisks2` | Opening and ejecting USB drives, mounting ISO images |
    | `rclone` + `fuse3` | Mounting Google Drive / Dropbox as a folder |
 
    One command installs them all:

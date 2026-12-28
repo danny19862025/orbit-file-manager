@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Orbit;
 
-/// <summary>Mounted drives (the Linux counterpart of Windows' drive letters), plus eject and disk-image mounting through udisks.</summary>
+/// <summary>Drives (the Linux counterpart of Windows' drive letters), plus mount, eject and disk-image mounting through udisks.</summary>
 public static class Drives
 {
     public sealed record Drive(string Mount, string Name, string Label, string Device, string Fs, bool Removable, bool Optical, bool Network, long Free, long Total);
@@ -50,6 +51,39 @@ public static class Drives
             result.Add(d);
         }
         return result.OrderBy(d => d.Mount == "/" ? 0 : d.Removable || d.Optical ? 2 : d.Network ? 3 : 1).ThenBy(d => d.Mount, StringComparer.Ordinal).ToList();
+    }
+
+    /// <summary>Plugged-in USB / hot-plug volumes nothing has mounted yet. Their Mount is the device path until <see cref="Mount"/> is called.</summary>
+    public static async Task<List<Drive>> Unmounted()
+    {
+        var result = new List<Drive>();
+        if (IconService.Which("lsblk") == null || IconService.Which("udisksctl") == null) return result;
+        var (code, output) = await Run("lsblk", "-J", "-l", "-p", "-b", "-o", "NAME,PKNAME,FSTYPE,LABEL,SIZE,HOTPLUG,MOUNTPOINT");
+        if (code != 0) return result;
+        using var doc = JsonDocument.Parse(output);
+        var rows = doc.RootElement.GetProperty("blockdevices").EnumerateArray().ToList();
+        // bootable ISO sticks report a file system on the whole disk as well as on its partitions
+        var parents = rows.Select(r => r.GetProperty("pkname").ToString()).ToHashSet(StringComparer.Ordinal);
+        foreach (var r in rows)
+        {
+            string dev = r.GetProperty("name").ToString(), fs = r.GetProperty("fstype").ToString(), label = r.GetProperty("label").ToString();
+            // util-linux before 2.33 writes booleans as "1"
+            bool hotplug = r.GetProperty("hotplug").ToString() is "True" or "1";
+            if (!hotplug || !RealFs.Contains(fs) || parents.Contains(dev) || r.GetProperty("mountpoint").ToString().Length > 0) continue;
+            long.TryParse(r.GetProperty("size").ToString(), out var size);
+            bool optical = Path.GetFileName(dev).StartsWith("sr");
+            result.Add(new Drive(dev, label.Length > 0 ? label : Fmt.Size(size) + " drive", label, dev, fs, true, optical, false, 0, size));
+        }
+        return result;
+    }
+
+    /// <summary>Mounts a volume through udisks. Returns (mount folder, null) or (null, error).</summary>
+    public static async Task<(string path, string error)> Mount(string device)
+    {
+        var (_, output) = await Run("udisksctl", "mount", "-b", device);
+        // read the result from the mount table: the command also fails when something else mounted it first
+        var mount = RecycleBin.Mounts().FirstOrDefault(x => x.Device == device).Mount;
+        return mount != null ? (mount, null) : (null, Last(output));
     }
 
     static bool Skip(string m) =>
@@ -176,9 +210,8 @@ public static class Drives
         }
         foreach (var dev in new[] { loop, loop + "p1" })
         {
-            var (c2, o2) = await Run("udisksctl", "mount", "-b", dev);
-            var mm = System.Text.RegularExpressions.Regex.Match(o2, @" at (.+?)\.?$", System.Text.RegularExpressions.RegexOptions.Multiline);
-            if (c2 == 0 && mm.Success) return (mm.Groups[1].Value.Trim(), null);
+            var (path, _) = await Mount(dev);
+            if (path != null) return (path, null);
         }
         return (null, "The image was attached but couldn't be mounted.");
     }
