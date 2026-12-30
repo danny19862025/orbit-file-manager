@@ -94,6 +94,7 @@ public static class FileOps
         public CancellationTokenSource Cts = new();
         public Conflict Policy = Conflict.Ask;
         public Window Owner;
+        public Action HideProgress, ShowProgressSoon;
         public List<string> Errors = new();
     }
 
@@ -112,6 +113,8 @@ public static class FileOps
         };
         var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
         tick.Tick += (_, _) => win?.Update(job.DoneBytes, job.TotalBytes, job.Current);
+        job.HideProgress = () => { showTimer.Stop(); win?.Close(); win = null; };
+        job.ShowProgressSoon = showTimer.Start;
         showTimer.Start();
         tick.Start();
 
@@ -264,9 +267,16 @@ public static class FileOps
         if (job.Policy != Conflict.Ask) return job.Policy;
         var name = Path.GetFileName(target);
         var where = Path.GetDirectoryName(target);
-        var (choice, all) = Dialog.OnUi(() => Dialog.Show(job.Owner, "Replace or skip",
-            $"“{name}” already exists in {MainWindow.Display(where)}." + (folderOverFile ? "\nA file there has the same name as the folder you're copying." : ""),
-            new[] { "Cancel", "Skip", "Keep both", "Replace" }, primary: 3, checkText: "Do this for all conflicts", cancel: 0));
+        var (choice, all) = Dialog.OnUi(async () =>
+        {
+            // the progress window would open on top of the question and hide its buttons
+            job.HideProgress();
+            var answer = await Dialog.Show(job.Owner, "Replace or skip",
+                $"“{name}” already exists in {MainWindow.Display(where)}." + (folderOverFile ? "\nA file there has the same name as the folder you're copying." : ""),
+                new[] { "Cancel", "Skip", "Keep both", "Replace" }, primary: 3, checkText: "Do this for all conflicts", cancel: 0);
+            job.ShowProgressSoon();
+            return answer;
+        });
         var c = choice switch { 1 => Conflict.Skip, 2 => Conflict.KeepBoth, 3 => Conflict.Replace, _ => Conflict.Ask };
         if (c == Conflict.Ask) { job.Cts.Cancel(); job.Cts.Token.ThrowIfCancellationRequested(); }
         if (all) job.Policy = c;
