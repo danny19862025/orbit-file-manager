@@ -250,6 +250,30 @@ public partial class MainWindow
         catch { }
     }
 
+    static bool IsAtOrUnder(string path, string dir) =>
+        path != null && (Same(path, dir) || path.StartsWith(dir + "\\", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Windows won't rename a folder while a folder inside it is being watched, so let go of them first.</summary>
+    void StopWatchersUnder(string dir)
+    {
+        foreach (var k in treeWatchers.Keys.Where(k => IsAtOrUnder(k, dir)).ToList())
+        {
+            treeWatchers[k].Dispose();
+            treeWatchers.Remove(k);
+        }
+        // a cached folder without a watcher would go stale; the rebuild reads it again and watches it
+        foreach (var k in treeCache.Keys.Where(k => IsAtOrUnder(k, dir)).ToList()) treeCache.Remove(k);
+        if (IsAtOrUnder(splitPath, dir)) StopSplitWatcher();
+    }
+
+    void ResumeWatchersUnder(string dir, string newDir)
+    {
+        ScheduleTreeRebuild();
+        if (!IsAtOrUnder(splitPath, dir)) return;
+        splitPath = newDir + splitPath[dir.Length..];
+        LoadSplit();
+    }
+
     void StopTreeWatchers()
     {
         foreach (var w in treeWatchers.Values) { try { w.Dispose(); } catch { } }
