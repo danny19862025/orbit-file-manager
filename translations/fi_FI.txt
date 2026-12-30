@@ -1,0 +1,217 @@
+1 | Orbit – Tiedostonhallintaohjelma Windowsille, macOS:lle ja Linuxille
+2 | Orbit on natiivi työpöytäkäyttöön tarkoitettu tiedostonhallintaohjelma Windows 10/11:lle, macOS:lle (Apple Silicon & Intel) ja Linuxille. Se sisältää välilehdet, neljä eri näkymää, joustavan haun (fuzzy search), pikaesikatselun, arkistojen käsittelyn, levytilan visualisoinnin, mediamuunnokset sekä AES-256-salatut kansiot.
+= | Orbit
+4 | Orbit, takaisin alkuun
+5 | Valokeila: viileä. Paina lämmittääksesi.
+6 | Esikatselu
+7 | Ominaisuudet
+8 | Arkkitehtuuri
+= | GitHub
+10 | Lataa
+11 | Pääsivu
+= | Projektit
+= | orbit
+= | linux
+15 | Tiedostonhallintaohjelma Windowsille, macOS:lle ja Linuxille
+16 | Välilehdet, neljä näkymää ja joustava haku kaikilta asemilta.
+17 | Selkeä ja rauhallinen käyttöliittymä, suunniteltu näppäimistökäyttö edellä.
+18 | Lataa Orbit
+19 | Kokeile sovellusta <1/>
+20 | Windows 10/11 (v1.0.11) · macOS (v1.0.4) · Linux x64 (v1.0.11) · MIT-lisenssi
+21 | Selkeä ja rauhallinen tiedostonhallintaohjelma Windowsille, macOS:lle ja Linuxille
+22 | Välilehdet, neljä näkymää, haku kaikilta asemilta, pikaesikatselu välilyönnillä, arkistojen selaus, levytilan visualisointi, mediamuunnokset ja AES-256-salatut kansiot – kaikki yhdessä, näppäimistökäyttöön optimoidussa ikkunassa.
+= | <1/>Microsoft Store
+= | <1/>Windows .exe
+= | <1/>macOS
+= | <1/>Linux
+27 | <1>Ctrl+K</1> / <2>⌘K</2>Etsi mitä tahansa
+28 | <1>Välilyönti</1>Pikaesikatselu
+29 | <1>Ctrl+\</1> / <2>⌘\</2>Jaa näkymä
+30 | Asennusohjeet
+31 | Itsenäiset .NET 10 -versiot. Ei vaadi erillistä ajonaikaista ympäristöä (runtime) tai järjestelmänvalvojan oikeuksia.
+= | <1/>Windows
+33 | Käyttöjärjestelmä
+34 | Helpoin tapa: asenna <1>Microsoft Storesta</1>, niin saat käyttöönoton yhdellä napsautuksella sekä automaattiset päivitykset.
+35 | Tai suorita <1>OrbitSetup-1.0.11.exe</1> (jos SmartScreen antaa varoituksen, valitse Lisätietoja → Suorita silti).
+36 | Asentuu kansioon <1>%LocalAppData%\Programs\Orbit</1> ilman UAC-käyttöoikeuskehotetta.
+37 | Valinnainen tarkistussumman tarkistus PowerShellillä
+38 | Kopioi
+39 | Lataa <1>Orbit-1.0.4-osx-arm64.zip</1> (Apple Silicon) tai <2>Orbit-1.0.4-osx-x64.zip</2> (Intel).
+40 | Pura paketti ja vedä <1>Orbit.app</1> kansioon <2>/Applications</2>.
+41 | Ensimmäisellä käynnistyskerralla poista Gatekeeperin asettama karanteeni (tai käytä Control-näppäintä napsauttaessasi ja valitse Avaa).
+42 | Salli allekirjoittamaton sovellus ensimmäisellä käynnistyskerralla
+43 | Lataa <1>Orbit-1.0.11-linux-x64.tar.gz</1> ja pura se.
+44 | Suorita <1>./install.sh</1> asentaaksesi ohjelman kansioon <2>~/.local/opt/orbit</2> ja rekisteröidäksesi <3>orbit</3>-komennon.
+45 | Voit myös suorittaa komennon <1>~/.local/opt/orbit/install.sh --default</1>, jolloin kansiot avautuvat Orbitissa.
+46 | Pura ja asenna
+47 | Orbit Windowsissa ruudukkonäkymässä: sivupalkissa ovat Sijainnit, Kirjanmerkit, Tunnisteet, Asemat ja Verkko; alareunassa on pudotusalue (Dropzone); pääikkunassa näkyvät kansiot ja tiedostot.
+48 | Orbit Windowsissa · Ruudukkonäkymä
+49 | Sijainnit · Kirjanmerkit · Tunnisteet · Asemat · Verkko · Pudotusalue
+50 | Kokeile tässä
+51 | Interaktiivinen ikkunan esikatselu
+52 | Vaihda Orbitin neljän näkymän ja sisäänrakennettujen palettien välillä <1>Themes.cs</1>-tiedostosta, avaa jaettu näkymä, lisää tiedostoja Dropzone-alueelle tai kohdista ikkuna ja paina <2>välilyöntiä</2> esikatsellaksesi sisältöä.
+53 | Teema
+54 | Vedä tiedosto Dropzone-alueelle tai käytä kortissa olevaa +-merkkiä. Kaksoisnapsautus avaa esikatselun.
+55 | Kuvakaappaukset
+56 | Varsinainen sovellus, ei vain mallinnus
+57 | Kaapattu suoraan Orbitista. Kaikki alla näkyvät näkymät ja työkalut sisältyvät samaan lataukseen.
+58 | Sisäänrakennettu
+59 | Sisäänrakennetut työkalut – lisäosia ei tarvita
+60 | Haku, esikatselu, arkistojen selaus, levytilan analysointi, paikallinen mediamuunnos, kansioiden salaus ja verkkolevyt – kaikki sisältyvät Orbitiin.
+61 | Kaikki
+62 | Selaus
+63 | Sisäänrakennetut työkalut
+64 | Tietoturva ja verkko
+65 | Suodatustoiminnot
+66 | <1/>Etsi mitä tahansa kaikilta levyiltä
+67 | Joustava haku (fuzzy search), joka hyödyntää paikallisten levyjesi taustalla luotua hakemistoa. Haku ”invc 2026” löytää esimerkiksi kohteen ”Invoices 2026”, ja tulokset järjestetään vastaavuuden perusteella.
+68 | Ohittaa automaattisesti järjestelmäkansiot, kuten Windowsin kansiot sekä hakemistot /proc ja /usr.
+69 | Välimuistitetaan paikallisesti search-index.bin-tiedostoon, mikä mahdollistaa välittömän käytön.
+70 | Päivittyy reaaliajassa, kun tiedostoja luodaan, nimetään uudelleen tai siirretään.
+71 | <1/>Nopea esikatselu
+72 | Tarkastele kuvia (mukaan lukien HEIC, AVIF, WebP, DDS), lähdekoodia, PDF-tiedostoja, ZIP-arkistojen sisältöä sekä ääni- ja videotiedostoja poistumatta ikkunasta.
+73 | Nuolinäppäimillä voit selata nykyisen kansion sisältöä.
+74 | Windowsissa käytetään Windowsin omaa PDF-moottoria, macOS:ssä sips- tai Quick Look -työkaluja, ja Linuxissa pdftoppm- ja mpv-työkaluja.
+75 | <1/>Pääte yhdellä napsautuksella
+76 | Päivityspainikkeen vieressä oleva päätepainike avaa päätteen juuri siinä kansiossa, jota parhaillaan tarkastelet. SFTP-palvelimella se avaa sen sijaan SSH-istunnon.
+77 | Myös polkurivin hiiren kakkospainikkeen valikossa
+78 | Windows ja Linux, versiosta 1.0.6 alkaen
+79 | <1/>Liitä ja siirry
+80 | Kopioi kansion polku keskustelusta, skriptistä tai virheilmoituksesta, paina sitten tiedostoluettelossa <1>Ctrl+V</1>, niin Orbit avaa kyseisen sijainnin.
+81 | Tukee lainausmerkkeihin suljettuja polkuja, %APPDATA%-tyyppisiä muuttujia, ~-merkintää, verkkojaettuja kansioita sekä sftp://-osoitteita.
+82 | Tiedostopolku avaa kansion, jossa kyseinen tiedosto on valittuna.
+83 | <1/>Selaa arkistoja kuin kansioita
+84 | Avaa ZIP-, RAR-, 7z-, TAR-, .tar.gz-, .jar-, .apk- ja .cbz-tiedostot suoraan <1>arc:</1>-polkujen kautta. Voit esikatsella sisältöä, vetää yksittäisiä tiedostoja ulos tai liittää (mountata) ISO/VHD-levykuvia.
+85 | Vain luku -tila Orbitin sisällä; selkeät kehotteet salasanoilla suojatuille arkistoille.
+86 | Pakkaa valitut tiedostot ja kansiot ZIP-muotoon yhdellä napsautuksella.
+87 | <1/>Levytilan kuplakartta
+88 | Taustalla toimiva levynskanneri esittää kansiot ja tiedostot suhteellisen kokoisina kuplina, jolloin suuret välimuistit erottuvat välittömästi. Vain luku -tila.
+89 | Kaksoisnapsauta mitä tahansa kansiopalloa siirtyäksesi syvemmälle
+90 | ”Näytä Orbitissa” (Show in Orbit) siirtyy suoraan kyseiseen kohteeseen pääpaneelissa
+91 | <1/>Paikallinen mediamuunnos
+92 | Muunna kuvia (JPG, PNG, TIFF, BMP, GIF) eräajona. Näet arvion lopputiedoston koosta ennen tallennusta. Tukee myös videoita ja ääntä ffmpeg-työkalun avulla.
+93 | Valinnainen enimmäismitta (3840, 1920 tai 1280 px) ja laadun säätöliukusäädin
+94 | Tallentaa tiedostot alkuperäisten viereen; ei koskaan korvaa olemassa olevia tiedostoja
+95 | <1/>Salasanasuojatut kansiot
+96 | Muuta mikä tahansa kansio yhdeksi salatuksi <1>.orbitlock</1>-tiedostoksi. Käytössä on AES-256-GCM (1 Mt:n lohkoissa) sekä PBKDF2-SHA256 (600 000 iteraatiota).
+97 | Tiedostojen eheys varmistetaan lukemalla ne takaisin ennen alkuperäisten siirtämistä roskakoriin
+98 | Sama tiedostomuoto Windowsissa, macOS:ssä ja Linuxissa; salasanoja ei koskaan tallenneta
+99 | <1/>Verkkoasemat ja pilvikansiot
+100 | Yhdistä SMB/Samba-jakoihin, sisäänrakennettuun SFTP:hen (SSH.NET) tai WebDAV-palvelimiin. Tunnistaa myös OneDrive-, Google Drive-, Dropbox- ja iCloud-kansiot.
+101 | Tunnistaa automaattisesti ~/.ssh-avaimet ja muistaa luotettujen SSH-isäntien sormenjäljet
+102 | Valinnainen pilvipalveluiden liittäminen (mount) rclone + WinFsp (Windows) tai FUSE (Linux) -työkaluilla
+103 | Alustojen välinen yhdenmukaisuus
+104 | Arkkitehtuurin ja alustan yhdenmukaisuus
+105 | Yhtenäinen asetusmuoto ja salattu holvimuoto Windowsissa (.NET 10 WPF), macOS:ssä ja Linuxissa (.NET 10 Avalonia 12) – kussakin ympäristössä hyödynnetään käyttöjärjestelmän omia integraatioita.
+106 | Avaimen johdanto PBKDF2-menetelmällä
+107 | SHA-256-iteraatiot kutakin .orbitlock-holvia kohden
+108 | Sisäänrakennetut teemat
+109 | Kiinteät väripaletit sekä tuki käyttöjärjestelmän korostusväreille ja pywal-työkalulle
+110 | Kuvakepaketit
+111 | Yli 1 100 Material-kuvaketta sekä Freedesktop-teemat
+112 | Telemetria ja tilit
+113 | Oletuksena offline-tilassa; verkko käytössä vain pyydettäessä
+114 | Alue
+115 | Windows 10 / 11
+= | macOS (arm64 / x64)
+= | Linux (x64)
+118 | Käyttöliittymäkehys
+= | .NET 10 WPF (itsenäinen/self-contained x64)
+= | .NET 10 Avalonia 12 (.app, Apple Silicon ja Intel)
+= | .NET 10 Avalonia 12 (Wayland / XWayland ja X11)
+122 | Roskakori
+123 | Windowsin roskakori (palautus, tyhjennys, alkuperäinen polku)
+124 | macOS:n roskakori (~/.Trash ja .Trashes/uid, palautus ja tyhjennys)
+= | freedesktop.org-standardin mukainen roskakori (~/.local/share/Trash ja .Trash-uid)
+126 | Verkkojaetut resurssit
+= | Windowsin natiivi SMB ja WebClient + SSH.NET SFTP
+= | macOS:n natiivi SMB / WebDAV (/Volumes) + SSH.NET SFTP
+= | GVfs (gio mount) SMB / WebDAV + SSH.NET SFTP
+130 | Median ja PDF-tiedostojen esikatselu
+131 | Windowsin koodekit, MediaElement ja Windowsin PDF-moottori
+132 | Sisäänrakennetut sips ja Quick Look; valinnaisina mpv ja poppler
+133 | Integroidut mpv, pdftoppm (poppler) ja ffmpeg-pikkukuvat
+134 | Läpikuultava lasiefekti
+135 | Windows 11 Mica / akryyli (liukusäädin 5–90 %)
+136 | macOS:n natiivi ”vibrancy”-efekti (AcrylicBlur, liukusäädin 5–90 %)
+137 | Ikkunanhallinnan (compositor) sumennus (KDE Plasma, Hyprland, picom)
+138 | Asetukset ja holvit (vaults)
+= | %AppData%\Orbit\settings.json ja .orbitlock
+= | ~/Library/Application Support/Orbit & .orbitlock
+= | ~/.config/Orbit/settings.json & käyttöjärjestelmäriippumaton .orbitlock
+142 | Lataa ja asenna
+143 | Itsenäiset julkaisut Windowsille, macOS:lle ja Linuxille. Ei vaadi .NET-ajoympäristön asennusta, ei järjestelmänvalvojan oikeuksia; lisensoitu MIT-lisenssillä.
+144 | Orbit Windowsille
+145 | Windows 10 (versio 1903 tai uudempi) tai Windows 11, 64-bittinen. Ei vaadi järjestelmänvalvojan oikeuksia tai .NET-asennusta.
+146 | <1/>Lataa OrbitSetup-1.0.11.exe
+147 | Kannettava ZIP-paketti (win-x64)
+148 | Suositus: asenna Microsoft Storesta
+149 | Asennus yhdellä napsautuksella ja automaattiset päivitykset ilman SmartScreen-varoituksia. Uudet versiot käyvät ensin läpi Microsoftin tarkistusprosessin, joten Storen versio voi olla muutaman päivän jäljessä .exe-tiedostosta.
+150 | Tai suorita OrbitSetup-1.0.11.exe
+151 | Asentaa ohjelman käyttäjäkohtaisesti kansioon %LocalAppData%\Programs\Orbit, lisää merkinnän Käynnistä-valikkoon ja rekisteröi sovelluksen kohtaan Asetukset › Sovellukset.
+152 | Valinnainen: tarkista SHA-256-tarkistussumma PowerShellissä
+153 | Vertaa saatua tiivistettä (hash) tiedostossa SHA256SUMS.txt olevaan OrbitSetup-1.0.11.exe-riviin.
+154 | Valinnainen: hiljainen asennus (silent install) skriptejä varten
+155 | Asentaa oletusasetuksilla; mahdollisuus määrittää oma asennuskansio ja luoda pikakuvake työpöydälle.
+156 | Itsenäistä .exe-tiedostoa ei ole vielä digitaalisesti allekirjoitettu. Jos Windows SmartScreen tulee näkyviin, valitse ”Lisätietoja” ja sen jälkeen ”Suorita silti”.
+157 | Kaikki julkaisut GitHubissa <1/>
+158 | Orbit macOS:lle
+159 | macOS 12 Monterey tai uudempi; toimii sekä Apple Silicon (M1–M4) - että Intel-pohjaisissa Maceissa. Itsenäinen Orbit.app – ei vaadi .NET-asennusta.
+160 | <1/>Lataa Apple Silicon (arm64)
+= | Intel Mac (x64)
+= | SHA256SUMS.txt
+163 | Lataa, pura pakkaus ja vedä Orbit.app Ohjelmat-kansioon
+164 | Kaksoisnapsauta ladattua .zip-tiedostoa ja siirrä Orbit.app /Applications-kansioon. Tukee natiiveja ⌘-pikanäppäimiä, macOS:n roskakoria, tiedoston näyttämistä Finderissa sekä iCloud Drive / CloudStorage -tunnistusta.
+165 | Ensimmäinen käynnistys (allekirjoittamaton sovellus)
+166 | Koska Orbitia ei ole vielä varmentanut Apple (notarization), poista sovellukselta karanteeni-määrite kertaalleen Päätteessä (tai napsauta Orbit.app-tiedostoa Control-näppäin pohjassa ja valitse ”Avaa”).
+167 | Valinnainen: lisää orbit-komentorivikomento (CLI)
+168 | Käynnistä Orbit missä tahansa kansiossa Päätteen kautta (esim. orbit . tai orbit --space ~/Downloads).
+169 | Valinnainen: asenna Homebrew-apuohjelmat
+170 | HEIC/TIFF/BMP/GIF-muunnos ja Quick Look -esikatselukuvat toimivat suoraan macOS:n sips- ja qlmanage-työkalujen avulla. Asenna mpv, ffmpeg ja poppler videoiden toistamiseksi suoraan sovelluksessa sekä mediatiedostojen muuntamiseksi.
+171 | Poista milloin tahansa vetämällä <1>Orbit.app</1> roskakoriin (asetukset ovat osoitteessa <2>~/Library/Application Support/Orbit</2>).
+172 | Orbit Linuxille
+173 | 64-bittinen (x86_64) Linux-työpöytä (KDE Plasma, GNOME, Xfce, Cinnamon, Hyprland). Ei root- tai .NET-asennusta.
+174 | <1/>Lataa Orbit-1.0.11-linux-x64.tar.gz
+175 | Lataa, pura ja asenna tiliäsi varten
+176 | Asentuu kohteeseen ~/.local/opt/orbit, lisää sovellusvalikon käynnistysohjelman ja orbit CLI -komennon.
+177 | Valinnainen: aseta Orbit oletuskansiosovellukseksi
+178 | Muista sovelluksista tai työpöydältä avatut kansiot avautuvat Orbitissa.
+179 | Valinnainen: asenna työpöydän apuohjelmat (kaari kuvassa)
+180 | Ottaa käyttöön mpv-esikatselun, ffmpeg-muunnoksen, poppler-PDF-tiedostot, gvfs-smb-osuudet ja udisks2-poiston. Käytä vastaavia apt- tai dnf-paketteja Debianissa/Ubuntussa tai Fedorassa.
+181 | Poista milloin tahansa komennolla <1>~/.local/opt/orbit/uninstall.sh</1> (lisää <2>--purge</2> poistaaksesi asetukset ja hakuhakemiston).
+182 | Tiedostosi, yksi hiljainen ikkuna
+183 | Ilmainen ja MIT-lisensoitu. Ei tiliä, ei telemetriaa, verkko vain pyydettäessä.
+184 | <1/>Orbit <2>· MIT-lisenssi · Nolla telemetriaa</2>
+185 | Julkaisut
+186 | Ilmoita virheestä
+187 | Osta minulle kahvi
+188 | Alatunniste
+189 | Lavavalo: lämmin. Paina kytkeäksesi sen pois päältä.
+190 | Lavavalo: pois päältä. Paina kytkeäksesi sen päälle.
+191 | Kopioitu
+192 | Yksityiskohdat
+193 | Tietonäkymä, jossa on lajiteltavat sarakkeet nimeä, lajia, muokattua päivämäärää ja kokoa varten.
+194 | Sarakkeet
+195 | Sarakenäkymä: jokainen kansio avautuu uuteen sarakkeeseen oikealle.
+196 | puu
+197 | Puunäkymä laajentaa kansiot paikoilleen.
+198 | Jaettu ruutu
+199 | Kaksi kansiota vierekkäin. Ctrl+\ vaihtaa jakoa.
+200 | Nopea esikatselu
+201 | Space avaa valitun tiedoston esikatselun poistumatta ikkunasta.
+202 | Arkistot
+203 | Arkistot avautuvat kuten kansiot kaaren alla: polut.
+204 | Valokuvat
+205 | Suuret pikkukuvat kuvakansioille.
+206 | Levytila
+207 | Kuplakartta koottelee jokaisen kansion ja tiedoston levyllä olevan koon mukaan.
+208 | Muunna
+209 | Paikallinen muunnos tulosten kokoarvioilla ennen kuin mitään kirjoitetaan.
+210 | Lukittu kansio
+211 | Kansion lukitseminen yhteen .orbitlock-holviin.
+= | Linux
+213 | Avalonia rakentuu Linux-työpöydälle.
+214 | Asetukset
+215 | Ulkoasuasetukset: teemat, läpinäkyvyys ja kuvakepaketit.
+216 | Orbit-kuvakaappaus: {note}
+217 | Gentoo (koonti gvfs samba- ja udisks USE -lippujen avulla)
