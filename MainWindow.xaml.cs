@@ -1082,7 +1082,11 @@ public partial class MainWindow : Window
         {
             if (ev.ver != loadVersion) continue;
             if (ev.overflow) overflow = true;
-            else if (ev.path != null) paths.Add(ev.path);
+            else if (ev.path != null)
+            {
+                paths.Remove(ev.path); // keep the latest casing, or a case-only rename shows the old name again
+                paths.Add(ev.path);
+            }
         }
         if (loading) return;
         if (overflow || paths.Count > 400)
@@ -1103,7 +1107,13 @@ public partial class MainWindow : Window
             FileSystemInfo info = null;
             try
             {
-                if (Directory.Exists(p)) info = new DirectoryInfo(p);
+                if (NeedsLiteralPath(p))
+                {
+                    // an ordinary lookup would find the neighbour without the trailing space or dot
+                    var lp = LiteralPath(p);
+                    if (Directory.Exists(lp) || File.Exists(lp)) continue;
+                }
+                else if (Directory.Exists(p)) info = new DirectoryInfo(p);
                 else if (File.Exists(p)) info = new FileInfo(p);
             }
             catch { }
@@ -1408,6 +1418,10 @@ public partial class MainWindow : Window
     }
 
     static string SafeParent(string p) { try { return IOPath.GetDirectoryName(p); } catch { return null; } }
+
+    /// <summary>Windows drops a trailing space or dot from ordinary paths, so items named that way are only reachable through \\?\.</summary>
+    static bool NeedsLiteralPath(string p) => p.EndsWith(' ') || p.EndsWith('.');
+    static string LiteralPath(string p) => p.StartsWith(@"\\") ? @"\\?\UNC\" + p[2..] : @"\\?\" + p;
 
     string DropTargetFor(DragEventArgs e, string[] files, out FileItem over)
     {
@@ -1948,7 +1962,9 @@ public partial class MainWindow : Window
         if (sender is not TextBox tb || tb.DataContext is not FileItem f) return;
         if (e.Key == Key.Enter) { CommitRename(f); FocusList(); }
         else if (e.Key == Key.Escape) { f.IsRenaming = false; FocusList(); }
-        e.Handled = true; // never let keystrokes leak to the list while typing a name
+        // only keys that would move the list: marking a letter as handled stops WPF from typing it
+        else if (e.Key is not (Key.Up or Key.Down or Key.Left or Key.Right or Key.Home or Key.End or Key.PageUp or Key.PageDown or Key.Tab)) return;
+        e.Handled = true;
     }
 
     void RenameBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
@@ -1966,7 +1982,9 @@ public partial class MainWindow : Window
     {
         if (!f.IsRenaming) return;
         f.IsRenaming = false;
+        if (f.EditName == f.Name) return;
         var newName = (f.EditName ?? "").Trim();
+        if (!f.IsRemote) newName = newName.TrimEnd('.', ' ');
         if (newName.Length == 0 || newName == f.Name) return;
         if (newName.IndexOfAny(IOPath.GetInvalidFileNameChars()) >= 0)
         {
@@ -1986,25 +2004,31 @@ public partial class MainWindow : Window
             Toast($"“{newName}” already exists here");
             return;
         }
+        bool literal = NeedsLiteralPath(src);
+        var from = literal ? LiteralPath(src) : src;
+        var to = literal ? LiteralPath(dest) : dest;
+        if (f.IsDir) StopWatchersUnder(src);
         try
         {
             if (f.IsDir)
             {
                 if (caseOnly)
                 {
-                    var tmp = dest + ".orbit-" + Guid.NewGuid().ToString("N")[..6];
-                    Directory.Move(src, tmp);
-                    Directory.Move(tmp, dest);
+                    var tmp = to + ".orbit-" + Guid.NewGuid().ToString("N")[..6];
+                    Directory.Move(from, tmp);
+                    Directory.Move(tmp, to);
                 }
-                else Directory.Move(src, dest);
+                else Directory.Move(from, to);
             }
-            else File.Move(src, dest);
+            else File.Move(from, to);
         }
         catch (Exception ex)
         {
+            if (f.IsDir) ResumeWatchersUnder(src, src);
             Toast("Couldn't rename: " + ex.Message);
             return;
         }
+        if (f.IsDir) ResumeWatchersUnder(src, dest);
 
         index.Remove(src);
         f.Rebase(newName, dest);
