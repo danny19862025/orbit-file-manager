@@ -140,7 +140,7 @@
                 <ItemsControl x:Name="DzList" ItemsSource="{Binding DropItems}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:FileItem">
-                      <Border Classes="dz" Background="Transparent" CornerRadius="6" Padding="6,3" Tag="{Binding}" ToolTip.Tip="{Binding FullPath}">
+                      <Border Classes="dz" Classes.selected="{Binding IsDzSelected}" CornerRadius="6" Padding="6,3" Tag="{Binding}" ToolTip.Tip="{Binding FullPath}">
                         <Grid ColumnDefinitions="24,*,Auto">
                           <Image Source="{Binding SmallIcon}" Width="16" Height="16" HorizontalAlignment="Left"/>
                           <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="12.5"/>
@@ -636,8 +636,10 @@
     <Style Selector="Border.tab:pointerover"><Setter Property="Background" Value="{DynamicResource HoverBg}"/></Style>
     <Style Selector="Border.tab Border.underline"><Setter Property="Opacity" Value="0"/></Style>
     <Style Selector="Border.tab.active Border.underline"><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="Border.dz"><Setter Property="Background" Value="Transparent"/></Style>
     <Style Selector="Border.dz Button.dzx"><Setter Property="Opacity" Value="0"/></Style>
     <Style Selector="Border.dz:pointerover"><Setter Property="Background" Value="{DynamicResource HoverBg}"/></Style>
+    <Style Selector="Border.dz.selected"><Setter Property="Background" Value="{DynamicResource SelectedBg}"/></Style>
     <Style Selector="Border.dz:pointerover Button.dzx"><Setter Property="Opacity" Value="1"/></Style>
     <Style Selector="TextBox.find /template/ Border#PART_BorderElement"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
     <Style Selector="TextBox.find:focus /template/ Border#PART_BorderElement"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>

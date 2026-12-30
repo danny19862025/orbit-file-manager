@@ -259,7 +259,8 @@
     <!-- Dropzone entry -->
     <DataTemplate x:Key="DzTemplate" DataType="{x:Type local:FileItem}">
       <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="6,3" Tag="{Binding}" ToolTip="{Binding FullPath}"
-              PreviewMouseLeftButtonDown="Dz_MouseDown" PreviewMouseMove="Dz_MouseMove" MouseRightButtonUp="Dz_RightClick">
+              PreviewMouseLeftButtonDown="Dz_MouseDown" PreviewMouseMove="Dz_MouseMove" PreviewMouseLeftButtonUp="Dz_MouseUp"
+              MouseRightButtonUp="Dz_RightClick">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="24"/>
@@ -277,6 +278,9 @@
           <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBg}"/><Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}"/>
           <Setter TargetName="X" Property="Visibility" Value="Visible"/>
         </Trigger>
+        <DataTrigger Binding="{Binding IsDzSelected}" Value="True">
+          <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectedBg}"/>
+        </DataTrigger>
       </DataTemplate.Triggers>
     </DataTemplate>
 

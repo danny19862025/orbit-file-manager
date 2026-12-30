@@ -126,6 +126,20 @@ public partial class MainWindow
                     case "restoreall": RestoreRecycled(view.ToList()); break;
                     case "compress": CompressSelection(Selected()); break;
                     case "extract": ExtractArchiveFiles(Selected(), true); break;
+                    case "dzselecttest":
+                        var di = Directory.GetFiles(arg).Take(4).Select(FileItem.TryFromPath).ToList();
+                        var ds = new DropSelection(di);
+                        void Expect(string what, params int[] want) =>
+                            Log((ds.Selected.Select(x => di.IndexOf(x)).SequenceEqual(want) ? "  PASS " : "  FAIL ") + what);
+                        ds.Press(di[0], false, false); ds.Release(); Expect("click selects one", 0);
+                        ds.Press(di[2], true, false); ds.Release(); Expect("Ctrl+click adds", 0, 2);
+                        ds.Press(di[2], false, false); Expect("pressing a selected item keeps the selection", 0, 2);
+                        ds.CancelRelease(); ds.Release(); Expect("dragging keeps the selection", 0, 2);
+                        ds.Press(di[0], true, false); ds.Release(); Expect("Ctrl+click removes", 2);
+                        ds.Press(di[1], false, false); ds.Release(); ds.Press(di[3], false, true); ds.Release(); Expect("Shift+click selects a range", 1, 2, 3);
+                        ds.Press(di[2], false, false); ds.Release(); Expect("click on a selected item selects only it", 2);
+                        di.RemoveAt(2); ds.Press(di[1], false, true); ds.Release(); Expect("Shift+click after the first item was removed", 1);
+                        break;
                     case "locktest":
                         var lf = await Task.Run(() => FolderLock.Lock(arg, "correct horse battery", null, default));
                         try { FolderLock.Unlock(lf, "wrong password!", null, default); Log("  FAIL wrong password accepted"); }

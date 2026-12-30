@@ -1133,13 +1133,17 @@ public partial class MainWindow
 
     void ShowDropzoneMenu(Control anchor, FileItem f)
     {
+        if (!f.IsDzSelected) dzSel.Press(f, false, false);
+        var sel = dzSel.Selected;
+        var paths = sel.Select(x => x.FullPath).ToList();
+        var movable = paths.Where(p => !Same(SafeParent(p), current?.Path)).ToList();
         var menu = new ContextMenu();
         menu.Items.Add(MI("Open", "", () => { if (f.IsDir) Navigate(f.FullPath); else Shell.Open(f.FullPath); }));
         menu.Items.Add(MI("Show in folder", "", () => Navigate(f.IsDir ? f.FullPath : SafeParent(f.FullPath), f.FullPath)));
-        menu.Items.Add(MI("Copy here", "", () => FileOps.Copy(new[] { f.FullPath }, current.Path, this, Same(SafeParent(f.FullPath), current.Path)), null, !IsTag(current?.Path)));
-        menu.Items.Add(MI("Move here", "", () => FileOps.Move(new[] { f.FullPath }, current.Path, this, () => Dispatcher.UIThread.Post(PruneDropzone)), null, !IsTag(current?.Path) && !Same(SafeParent(f.FullPath), current?.Path)));
+        menu.Items.Add(MI("Copy here", "", () => FileOps.Copy(paths, current.Path, this, paths.All(p => Same(SafeParent(p), current.Path))), null, !IsTag(current?.Path)));
+        menu.Items.Add(MI("Move here", "", () => FileOps.Move(movable, current.Path, this, () => Dispatcher.UIThread.Post(PruneDropzone)), null, !IsTag(current?.Path) && movable.Count > 0));
         menu.Items.Add(new Separator());
-        menu.Items.Add(MI("Remove from Dropzone", "", () => RemoveDz(f)));
+        menu.Items.Add(MI("Remove from Dropzone", "", () => sel.ForEach(RemoveDz)));
         OpenMenu(menu, anchor, null);
     }
 
