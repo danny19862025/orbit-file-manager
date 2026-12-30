@@ -212,7 +212,7 @@ Drag the divider to resize it. Each section can be collapsed with its arrow — 
 | **Drives** | Every drive with a usage bar and free space. Right-click a drive for **Analyze disk space**, **Eject** (USB sticks and discs) and Properties. |
 | **Network** | Saved servers (SMB, SFTP, WebDAV, Google Drive, Dropbox), detected cloud folders (OneDrive, Google Drive, Dropbox, iCloud) and **Connect to server…** — see [Network and cloud](#network-and-cloud). |
 | **Recent** | Folders you visited recently (right-click › *Remove from Recent*). |
-| **Dropzone** | A shelf for collecting files while you browse. Drag files onto it, go somewhere else, then drag them out — or right-click › *Copy here* / *Move here*. |
+| **Dropzone** | A shelf for collecting files while you browse. Drag files onto it, go somewhere else, then drag them out. **Ctrl**+click or **Shift**+click to select several and drag them together, drag the title to take everything, or right-click › *Copy here* / *Move here*. |
 
 Middle-click a sidebar item to open it in a new tab. Right-click for Open, Open in new tab, Copy path, Open in Terminal, Open in Explorer and Properties.
 

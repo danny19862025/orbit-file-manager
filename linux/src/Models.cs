@@ -43,7 +43,7 @@ public sealed class FileItem : ObservableObject
     string name;
     IImage large, small;
     bool largeRequested, smallRequested;
-    bool isRenaming, isCut, isDropTarget;
+    bool isRenaming, isCut, isDropTarget, isDzSelected;
     string editName;
     List<string> tags = new();
 
@@ -98,6 +98,7 @@ public sealed class FileItem : ObservableObject
     public string EditName { get => editName; set { editName = value; OnChanged(); } }
     public bool IsCut { get => isCut; set { if (isCut != value) { isCut = value; OnChanged(); OnChanged(nameof(ItemOpacity)); } } }
     public bool IsDropTarget { get => isDropTarget; set { if (isDropTarget != value) { isDropTarget = value; OnChanged(); } } }
+    public bool IsDzSelected { get => isDzSelected; set { if (isDzSelected != value) { isDzSelected = value; OnChanged(); } } }
     /// <summary>Hidden items are dimmed, cut items more so.</summary>
     public double ItemOpacity => isCut ? 0.45 : IsHidden ? 0.55 : 1;
 

@@ -513,10 +513,11 @@ public partial class MainWindow
     // Dropzone: drop files on it, drag them out again later
     // =====================================================================
     Point? dzStart;
-    FileItem dzItem;
+    DropSelection dzSel;
 
     void WireDropzone()
     {
+        dzSel = new DropSelection(DropItems);
         DropzoneBorder.AddHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
@@ -539,27 +540,28 @@ public partial class MainWindow
 
         DzList.AddHandler(PointerPressedEvent, (_, e) =>
         {
-            if (FindAncestor<Button>(e.Source) != null) return;
-            dzItem = (e.Source as Visual)?.FindAncestorOfType<Border>(true) is { } b && FindDzBorder(b) is { } dz ? dz.Tag as FileItem : null;
+            dzStart = null;
+            dzSel.CancelRelease();
+            if (FindAncestor<Button>(e.Source) != null || FindDzBorder(e.Source as Visual) is not { Tag: FileItem f } row) return;
             var pt = e.GetCurrentPoint(this);
-            if (pt.Properties.IsRightButtonPressed && dzItem != null) { e.Handled = true; ShowDropzoneMenu(FindDzBorder(e.Source as Visual), dzItem); return; }
+            if (pt.Properties.IsRightButtonPressed) { e.Handled = true; ShowDropzoneMenu(row, f); return; }
             if (!pt.Properties.IsLeftButtonPressed) return;
-            dzStart = e.GetPosition(this);
-            dzPress = e;
-            if (e.ClickCount == 2 && dzItem != null)
+            if (e.ClickCount == 2 && e.KeyModifiers == KeyModifiers.None)
             {
-                var f = dzItem;
-                dzStart = null;
                 e.Handled = true;
                 if (f.IsDir) Navigate(f.FullPath);
                 else if (File.Exists(f.FullPath)) Navigate(SafeParent(f.FullPath), f.FullPath);
                 else PruneDropzone();
+                return;
             }
+            dzStart = e.GetPosition(this);
+            dzPress = e;
+            dzSel.Press(f, (e.KeyModifiers & KeyModifiers.Control) != 0, (e.KeyModifiers & KeyModifiers.Shift) != 0);
         }, RoutingStrategies.Tunnel);
-        DzList.AddHandler(PointerMovedEvent, (_, e) => DzTryDrag(e, dzItem == null ? null : new[] { dzItem.FullPath }), RoutingStrategies.Tunnel);
-        DzList.AddHandler(PointerReleasedEvent, (_, _) => dzStart = null, RoutingStrategies.Tunnel);
-        DzHeader.PointerPressed += (_, e) => { dzItem = null; dzStart = e.GetPosition(this); dzPress = e; };
-        DzHeader.PointerMoved += (_, e) => DzTryDrag(e, DropItems.Count == 0 ? null : DropItems.Select(f => f.FullPath).ToArray());
+        DzList.AddHandler(PointerMovedEvent, (_, e) => DzTryDrag(e, dzSel.Selected), RoutingStrategies.Tunnel);
+        DzList.AddHandler(PointerReleasedEvent, (_, _) => { dzStart = null; dzSel.Release(); }, RoutingStrategies.Tunnel);
+        DzHeader.PointerPressed += (_, e) => { dzSel.Clear(); dzStart = e.GetPosition(this); dzPress = e; };
+        DzHeader.PointerMoved += (_, e) => DzTryDrag(e, DropItems);
         DzHeader.PointerReleased += (_, _) => dzStart = null;
     }
 
@@ -570,12 +572,14 @@ public partial class MainWindow
         return null;
     }
 
-    async void DzTryDrag(PointerEventArgs e, string[] paths)
+    async void DzTryDrag(PointerEventArgs e, IList<FileItem> items)
     {
-        if (dzStart == null || paths == null || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (dzStart == null || items.Count == 0 || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         var pos = e.GetPosition(this);
         if (Math.Abs(pos.X - dzStart.Value.X) < 5 && Math.Abs(pos.Y - dzStart.Value.Y) < 5) return;
         dzStart = null;
+        dzSel.CancelRelease();
+        var paths = items.Select(f => f.FullPath).ToArray();
         dzDragging = true;
         try
         {

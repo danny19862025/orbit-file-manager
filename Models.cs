@@ -49,7 +49,7 @@ public sealed class FileItem : ObservableObject
     string name;
     ImageSource large, small;
     bool largeRequested, smallRequested;
-    bool isRenaming, isCut, isDropTarget;
+    bool isRenaming, isCut, isDropTarget, isDzSelected;
     string editName;
     List<string> tags = new();
 
@@ -93,6 +93,7 @@ public sealed class FileItem : ObservableObject
     public string EditName { get => editName; set { editName = value; OnChanged(); } }
     public bool IsCut { get => isCut; set { if (isCut != value) { isCut = value; OnChanged(); } } }
     public bool IsDropTarget { get => isDropTarget; set { if (isDropTarget != value) { isDropTarget = value; OnChanged(); } } }
+    public bool IsDzSelected { get => isDzSelected; set { if (isDzSelected != value) { isDzSelected = value; OnChanged(); } } }
 
     // Tree View state
     int depth;

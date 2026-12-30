@@ -60,7 +60,7 @@ public partial class MainWindow : Window
     Point? dragStart;
     FileItem dragItem, pendingSingle, dropTarget;
     Point? dzStart;
-    FileItem dzItem;
+    readonly DropSelection dzSel;
     bool dzDragging;
 
     IntPtr Hwnd => new WindowInteropHelper(this).Handle;
@@ -74,6 +74,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = this;
+        dzSel = new DropSelection(DropItems);
 
         fsTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(200), DispatcherPriority.Background, (_, _) => FlushFsEvents(), Dispatcher);
         driveTimer = new DispatcherTimer(TimeSpan.FromSeconds(8), DispatcherPriority.Background, (_, _) => RefreshDrives(), Dispatcher);
@@ -2332,38 +2333,47 @@ public partial class MainWindow : Window
 
     void Dz_MouseDown(object sender, MouseButtonEventArgs e)
     {
-        if (FindAncestor<Button>(e.OriginalSource) != null) return;
-        dzItem = ((FrameworkElement)sender).Tag as FileItem;
-        dzStart = e.GetPosition(this);
-        if (e.ClickCount == 2 && dzItem != null)
+        dzStart = null;
+        dzSel.CancelRelease();
+        if (FindAncestor<Button>(e.OriginalSource) != null || ((FrameworkElement)sender).Tag is not FileItem f) return;
+        var m = Keyboard.Modifiers;
+        if (e.ClickCount == 2 && m == ModifierKeys.None)
         {
-            var f = dzItem;
-            dzStart = null;
             e.Handled = true;
             if (f.IsDir) Navigate(f.FullPath);
             else if (File.Exists(f.FullPath)) Navigate(SafeParent(f.FullPath), f.FullPath);
             else PruneDropzone();
+            return;
         }
+        dzStart = e.GetPosition(this);
+        dzSel.Press(f, (m & ModifierKeys.Control) != 0, (m & ModifierKeys.Shift) != 0);
     }
 
-    void Dz_MouseMove(object sender, MouseEventArgs e) => DzTryDrag(e, dzItem == null ? null : new[] { dzItem.FullPath });
+    void Dz_MouseUp(object sender, MouseButtonEventArgs e)
+    {
+        dzStart = null;
+        dzSel.Release();
+    }
+
+    void Dz_MouseMove(object sender, MouseEventArgs e) => DzTryDrag(e, dzSel.Selected);
 
     void DzHeader_MouseDown(object sender, MouseButtonEventArgs e)
     {
-        dzItem = null;
+        dzSel.Clear();
         dzStart = e.GetPosition(this);
     }
 
-    void DzHeader_MouseMove(object sender, MouseEventArgs e) =>
-        DzTryDrag(e, DropItems.Count == 0 ? null : DropItems.Select(f => f.FullPath).ToArray());
+    void DzHeader_MouseMove(object sender, MouseEventArgs e) => DzTryDrag(e, DropItems);
 
-    void DzTryDrag(MouseEventArgs e, string[] paths)
+    void DzTryDrag(MouseEventArgs e, IList<FileItem> items)
     {
-        if (dzStart == null || paths == null || e.LeftButton != MouseButtonState.Pressed) return;
+        if (dzStart == null || items.Count == 0 || e.LeftButton != MouseButtonState.Pressed) return;
         var pos = e.GetPosition(this);
         if (Math.Abs(pos.X - dzStart.Value.X) < SystemParameters.MinimumHorizontalDragDistance &&
             Math.Abs(pos.Y - dzStart.Value.Y) < SystemParameters.MinimumVerticalDragDistance) return;
         dzStart = null;
+        dzSel.CancelRelease();
+        var paths = items.Select(f => f.FullPath).ToArray();
         dzDragging = true;
         try { DragDrop.DoDragDrop(DropzoneBorder, new DataObject(DataFormats.FileDrop, paths), DragDropEffects.Copy | DragDropEffects.Move | DragDropEffects.Link); }
         catch { }
@@ -2375,13 +2385,17 @@ public partial class MainWindow : Window
     {
         if (((FrameworkElement)sender).Tag is not FileItem f) return;
         e.Handled = true;
+        if (!f.IsDzSelected) dzSel.Press(f, false, false);
+        var sel = dzSel.Selected;
+        var paths = sel.Select(x => x.FullPath).ToList();
+        var movable = paths.Where(p => !Same(SafeParent(p), current?.Path)).ToList();
         var menu = new ContextMenu { PlacementTarget = (UIElement)sender };
         menu.Items.Add(MI("Open", "", () => { if (f.IsDir) Navigate(f.FullPath); else Shell.Open(f.FullPath); }));
         menu.Items.Add(MI("Show in folder", "", () => Navigate(f.IsDir ? f.FullPath : SafeParent(f.FullPath), f.FullPath)));
-        menu.Items.Add(MI("Copy here", "", () => FileOps.Copy(new[] { f.FullPath }, current.Path, Hwnd, Same(SafeParent(f.FullPath), current.Path)), null, !IsTag(current?.Path)));
-        menu.Items.Add(MI("Move here", "", () => FileOps.Move(new[] { f.FullPath }, current.Path, Hwnd, () => Dispatcher.BeginInvoke(PruneDropzone)), null, !IsTag(current?.Path) && !Same(SafeParent(f.FullPath), current?.Path)));
+        menu.Items.Add(MI("Copy here", "", () => FileOps.Copy(paths, current.Path, Hwnd, paths.All(p => Same(SafeParent(p), current.Path))), null, !IsTag(current?.Path)));
+        menu.Items.Add(MI("Move here", "", () => FileOps.Move(movable, current.Path, Hwnd, () => Dispatcher.BeginInvoke(PruneDropzone)), null, !IsTag(current?.Path) && movable.Count > 0));
         menu.Items.Add(new Separator());
-        menu.Items.Add(MI("Remove from Dropzone", "", () => RemoveDz(f)));
+        menu.Items.Add(MI("Remove from Dropzone", "", () => sel.ForEach(RemoveDz)));
         menu.IsOpen = true;
     }
 

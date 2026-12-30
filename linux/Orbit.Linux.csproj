@@ -32,6 +32,7 @@
   <ItemGroup>
     <!-- Platform-neutral files shared unchanged with the Windows app -->
     <Compile Include="../AppInfo.cs" Link="Shared/AppInfo.cs" />
+    <Compile Include="../DropSelection.cs" Link="Shared/DropSelection.cs" />
     <Compile Include="../Freedesktop.cs" Link="Shared/Freedesktop.cs" />
   </ItemGroup>
 
