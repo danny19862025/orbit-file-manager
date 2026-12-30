@@ -103,6 +103,14 @@ public partial class MainWindow
                     case "closewin":
                         foreach (var w in OwnedOrOpenWindows()) w.Close();
                         break;
+                    case "onlywin":
+                        var titles = string.Join(", ", OwnedOrOpenWindows().Select(w => w.Title));
+                        Log(titles == arg ? "  PASS only window: " + arg : $"  FAIL open windows: {titles}");
+                        break;
+                    case "press":
+                        var btn = OwnedOrOpenWindows().SelectMany(w => w.GetVisualDescendants()).OfType<Button>().FirstOrDefault(x => (x.Content as string) == arg);
+                        if (btn != null) btn.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); else Log("  FAIL no button " + arg);
+                        break;
                     case "toast": Toast(arg); break;
                     case "settab":
                         var sw = OwnedOrOpenWindows().OfType<SettingsWindow>().FirstOrDefault();
