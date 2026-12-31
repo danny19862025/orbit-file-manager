@@ -220,6 +220,8 @@
             </Grid>
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
               <Button Classes="icon" Content="&#xE72C;" Click="Refresh_Click" ToolTip.Tip="Refresh (F5)"/>
+              <Button x:Name="SplitBtn" Classes="icon" Content="&#xE8A0;" Click="SplitToggle_Click" ToolTip.Tip="Split view (Ctrl+\)"
+                      AutomationProperties.Name="Split view" Margin="2,0,0,0"/>
               <Button x:Name="TerminalBtn" Classes="icon" Content="&#xE756;" Click="Terminal_Click" ToolTip.Tip="Open in Terminal" Margin="2,0,0,0"/>
             </StackPanel>
           </Grid>

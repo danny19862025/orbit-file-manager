@@ -62,6 +62,7 @@ public partial class MainWindow
         splitPath = Norm(path);
         SplitHost.Width = Math.Clamp(S.SplitWidth, 280, Math.Max(320, ContentHost.Bounds.Width * 0.75));
         SplitHost.IsVisible = true;
+        SplitBtn.Bind(ForegroundProperty, SplitBtn.GetResourceObservable("AccentBrush"));
         ContentHost.Margin = new Thickness(0, 0, SplitHost.Width, 0);
         S.SplitPath = splitPath;
         SaveSoon();
@@ -74,6 +75,7 @@ public partial class MainWindow
         StopSplitWatcher();
         SplitList.ItemsSource = null;
         SplitHost.IsVisible = false;
+        SplitBtn.ClearValue(ForegroundProperty);
         ContentHost.Margin = new Thickness(0);
         S.SplitPath = null;
         SaveSoon();
@@ -92,6 +94,7 @@ public partial class MainWindow
             Dispatcher.UIThread.Post(() => OpenSplit(S.SplitPath), DispatcherPriority.Loaded);
     }
 
+    void SplitToggle_Click(object sender, RoutedEventArgs e) => ToggleSplit();
     void SplitClose_Click(object sender, RoutedEventArgs e) => CloseSplit();
     void SplitRefresh_Click(object sender, RoutedEventArgs e) => LoadSplit();
 
