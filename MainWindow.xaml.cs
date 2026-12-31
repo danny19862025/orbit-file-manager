@@ -142,7 +142,7 @@ public partial class MainWindow : Window
         PrepareIntro();
         Closing += OnClosing;
         StateChanged += (_, _) => UpdateMaxState();
-        SourceInitialized += (_, _) => { ApplyDwm(); UpdateMaxState(); };
+        SourceInitialized += (_, _) => { HwndSource.FromHwnd(Hwnd).AddHook(Native.MaximizeToWorkArea); ApplyDwm(); UpdateMaxState(); };
         DpiChanged += (_, e) => IconService.Scale = e.NewDpi.DpiScaleX;
     }
 

@@ -92,6 +92,43 @@ internal static class Native
     [DllImport("user32.dll")]
     public static extern int GetSystemMetricsForDpi(int nIndex, uint dpi);
 
+    [StructLayout(LayoutKind.Sequential)]
+    struct POINT { public int X, Y; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct RECT { public int Left, Top, Right, Bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MINMAXINFO { public POINT Reserved, MaxSize, MaxPosition, MinTrackSize, MaxTrackSize; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MONITORINFO { public int Size; public RECT Monitor, Work; public uint Flags; }
+
+    [DllImport("user32.dll")]
+    static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
+
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")]
+    static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);
+
+    /// <summary>Window hook: Windows maximizes a WindowStyle=None window over the whole monitor, so give it the area without the taskbar.</summary>
+    public static IntPtr MaximizeToWorkArea(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg != 0x0024) return IntPtr.Zero; // WM_GETMINMAXINFO
+        var info = new MONITORINFO { Size = Marshal.SizeOf<MONITORINFO>() };
+        if (!GetMonitorInfo(MonitorFromWindow(hwnd, 2), ref info)) return IntPtr.Zero; // 2 = nearest monitor
+        var mmi = Marshal.PtrToStructure<MINMAXINFO>(lParam);
+        // Windows' default position is minus the resize frame, which hangs off every edge of the screen
+        int frameX = -mmi.MaxPosition.X, frameY = -mmi.MaxPosition.Y;
+        mmi.MaxPosition.X = info.Work.Left - info.Monitor.Left - frameX;
+        mmi.MaxPosition.Y = info.Work.Top - info.Monitor.Top - frameY;
+        mmi.MaxSize.X = info.Work.Right - info.Work.Left + 2 * frameX;
+        mmi.MaxSize.Y = info.Work.Bottom - info.Work.Top + 2 * frameY;
+        // Windows enlarges MaxSize on monitors bigger than the primary one; the track size caps it
+        mmi.MaxTrackSize = mmi.MaxSize;
+        Marshal.StructureToPtr(mmi, lParam, false);
+        return IntPtr.Zero;
+    }
+
     // ---------- Thumbnails / icons via IShellItemImageFactory ----------
     [ComImport, Guid("bcc18b79-ba16-442f-80c4-8a59c30c463b"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     internal interface IShellItemImageFactory
