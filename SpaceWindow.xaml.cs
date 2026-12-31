@@ -56,6 +56,7 @@ public partial class SpaceWindow : Window
         EventHandler closeWithOrbit = (_, _) => Close();
         owner.Closed += closeWithOrbit;
         Closed += (_, _) => owner.Closed -= closeWithOrbit;
+        SourceInitialized += (_, _) => ((HwndSource)PresentationSource.FromVisual(this)).AddHook(Native.MaximizeToWorkArea);
         root = path;
         Loaded += (_, _) => Scan();
         Closed += (_, _) => cts?.Cancel();
