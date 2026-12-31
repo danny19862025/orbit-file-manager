@@ -227,6 +227,7 @@ Middle-click a sidebar item to open it in a new tab. Right-click for Open, Open 
 - Click empty space in the bar (or press `Ctrl+L`) to **type or paste a path** — local folders, `\\server\share` network paths and `sftp://` addresses all work.
 - **Paste and go** — copy a path from anywhere, then press `Ctrl+V` in the file list to jump straight there. It's also in the right-click menu of the path bar and of empty space in a folder. A path to a file opens its folder with the file selected.
 - **⟳ Refresh** (`F5`). Folders also refresh on their own when files change.
+- **Split view** (`Ctrl+\`) — opens and closes the [second pane](#split-view-ctrl).
 
 ### Command bar
 
