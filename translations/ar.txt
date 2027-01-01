@@ -191,3 +191,8 @@
 216 | لقطة من Orbit: ‏{note}
 217 | Gentoo (ابنِ gvfs مع خياري USE ‏samba وudisks)
 218 | ويندوز ولينكس؛ زر Split view بدءًا من الإصدار 1.0.12
+219 | اختياري: ثبّت الأدوات المساعدة
+220 | تفعّل معاينة mpv وتحويل ffmpeg وملفات PDF عبر poppler ومشاركات gvfs-smb والإخراج عبر udisks2 وربط rclone. تتوفّر عدة أدوات منها مسبقًا في معظم بيئات سطح المكتب.
+221 | توزيعة لينكس
+224 | Fedora (استخدم ffmpeg بدلًا من ffmpeg-free مع RPM Fusion)
+225 | openSUSE Tumbleweed وLeap

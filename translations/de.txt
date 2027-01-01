@@ -191,3 +191,8 @@
 216 | Orbit-Screenshot: {note}
 217 | Gentoo (gvfs mit den USE-Flags samba und udisks bauen)
 218 | Windows und Linux; die Taste Split view ab Version 1.0.12
+219 | Optional: Desktop-Helfer installieren
+220 | Aktiviert mpv-Vorschau, ffmpeg-Konvertierung, poppler-PDFs, gvfs-smb-Freigaben, Auswerfen mit udisks2 und rclone-Mounts. Die meisten Desktops bringen bereits einige davon mit.
+221 | Linux-Distribution
+224 | Fedora (mit RPM Fusion ffmpeg statt ffmpeg-free verwenden)
+225 | openSUSE Tumbleweed und Leap

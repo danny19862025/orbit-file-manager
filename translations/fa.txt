@@ -191,3 +191,8 @@
 216 | تصویر Orbit: ‏{note}
 217 | Gentoo (‏gvfs را با USE flagهای samba و udisks بسازید)
 218 | ویندوز و لینوکس؛ دکمهٔ Split view از نسخهٔ 1.0.12
+219 | اختیاری: نصب ابزارهای کمکی
+220 | پیش‌نمایش mpv، تبدیل ffmpeg، ‏PDF با poppler، اشتراک gvfs-smb، جدا کردن با udisks2 و اتصال rclone را فعال می‌کند. بیشتر دسکتاپ‌ها چند مورد را از قبل دارند.
+221 | توزیع لینوکس
+224 | Fedora (با RPM Fusion به‌جای ffmpeg-free از ffmpeg استفاده کنید)
+225 | openSUSE Tumbleweed و Leap

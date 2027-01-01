@@ -120,6 +120,7 @@ tabs($$("#instTabs [data-os]"), "os", (v) => $$("[data-os-panel]").forEach((p) =
   p.hidden = p.dataset.osPanel !== v;
   p.classList.add("in");
 }));
+tabs($$("#distroTabs [data-distro]"), "distro", (v) => $$("[data-distro-panel]").forEach((p) => { p.hidden = p.dataset.distroPanel !== v; }));
 tabs($$("#featFilter [data-f]"), "f", (v) => $$(".feat").forEach((c) => { c.hidden = v !== "all" && c.dataset.cat !== v; }));
 
 /* ---------- copy buttons ---------- */

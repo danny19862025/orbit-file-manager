@@ -191,3 +191,8 @@
 216 | Capture d’Orbit : {note}
 217 | Gentoo (compilez gvfs avec les USE flags samba et udisks)
 218 | Windows et Linux ; le bouton Split view depuis la version 1.0.12
+219 | Facultatif : installer les outils de bureau
+220 | Active l’aperçu mpv, la conversion ffmpeg, les PDF poppler, les partages gvfs-smb, l’éjection udisks2 et les montages rclone. La plupart des bureaux en incluent déjà plusieurs.
+221 | Distribution Linux
+224 | Fedora (utilisez ffmpeg au lieu de ffmpeg-free avec RPM Fusion)
+225 | openSUSE Tumbleweed et Leap

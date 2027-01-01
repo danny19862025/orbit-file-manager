@@ -191,3 +191,8 @@
 216 | Captura de Orbit: {note}
 217 | Gentoo (compila gvfs con los USE flags samba y udisks)
 218 | Windows y Linux; el botón Split view, desde la versión 1.0.12
+219 | Opcional: instala ayudantes de escritorio
+220 | Activa la vista previa con mpv, conversión con ffmpeg, PDF con poppler, recursos gvfs-smb, expulsión con udisks2 y montajes con rclone. La mayoría de escritorios ya incluyen varios.
+221 | Distribución de Linux
+224 | Fedora (usa ffmpeg en lugar de ffmpeg-free con RPM Fusion)
+225 | openSUSE Tumbleweed y Leap

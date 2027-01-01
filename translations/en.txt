@@ -216,3 +216,12 @@
 216 | Orbit screenshot: {note}
 217 | Gentoo (build gvfs with the samba and udisks USE flags)
 218 | Windows and Linux; the Split view button from version 1.0.12
+219 | Optional: install desktop helpers
+220 | Enables mpv preview, ffmpeg conversion, poppler PDFs, gvfs-smb shares, udisks2 eject, and rclone mounts. Most desktops already have several.
+221 | Linux distribution
+= | Arch, Manjaro, EndeavourOS, CachyOS
+= | Debian, Ubuntu, Linux Mint, Pop!_OS
+224 | Fedora (use ffmpeg instead of ffmpeg-free with RPM Fusion)
+225 | openSUSE Tumbleweed and Leap
+= | Void Linux
+= | NixOS (configuration.nix)
