@@ -152,13 +152,13 @@ Wayland or X11 (Orbit uses XWayland on Wayland). No root / `sudo` needed for Orb
    | `rclone` + `fuse3` | Mounting Google Drive / Dropbox as a folder |
 
    One command installs them all:
-   - **Arch, Manjaro, EndeavourOS, CachyOS:** `sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3`
-   - **Debian, Ubuntu, Linux Mint, Pop!_OS:** `sudo apt install mpv ffmpeg poppler-utils imagemagick gvfs gvfs-backends udisks2 rclone fuse3`
-   - **Fedora:** `sudo dnf install mpv ffmpeg-free poppler-utils ImageMagick gvfs-smb udisks2 rclone fuse3` *(use `ffmpeg` instead of `ffmpeg-free` if you use RPM Fusion)*
-   - **openSUSE (Tumbleweed / Leap):** `sudo zypper install mpv ffmpeg poppler-tools ImageMagick gvfs gvfs-backends udisks2 rclone fuse3`
-   - **Gentoo:** `sudo emerge --ask --noreplace media-video/mpv media-video/ffmpeg app-text/poppler media-gfx/imagemagick gnome-base/gvfs sys-fs/udisks net-misc/rclone sys-fs/fuse:3` (build gvfs with the `samba` and `udisks` USE flags)
-   - **Void Linux:** `sudo xbps-install -S mpv ffmpeg poppler-utils ImageMagick gvfs gvfs-smb udisks2 rclone fuse3`
-   - **NixOS (`configuration.nix`):** `services.gvfs.enable = true; services.udisks2.enable = true; environment.systemPackages = with pkgs; [ mpv ffmpeg poppler-utils imagemagick rclone fuse3 ];`
+   - <img src="https://cdn.simpleicons.org/archlinux/1793D1" width="16" height="16" alt="" valign="middle" /> **Arch, Manjaro, EndeavourOS, CachyOS:** `sudo pacman -S --needed mpv ffmpeg poppler imagemagick gvfs gvfs-smb udisks2 rclone fuse3`
+   - <img src="https://cdn.simpleicons.org/debian/D70A53" width="16" height="16" alt="" valign="middle" /> **Debian, Ubuntu, Linux Mint, Pop!_OS:** `sudo apt install mpv ffmpeg poppler-utils imagemagick gvfs gvfs-backends udisks2 rclone fuse3`
+   - <img src="https://cdn.simpleicons.org/fedora/51A2DA" width="16" height="16" alt="" valign="middle" /> **Fedora:** `sudo dnf install mpv ffmpeg-free poppler-utils ImageMagick gvfs-smb udisks2 rclone fuse3` *(use `ffmpeg` instead of `ffmpeg-free` if you use RPM Fusion)*
+   - <img src="https://cdn.simpleicons.org/opensuse/73BA25" width="16" height="16" alt="" valign="middle" /> **openSUSE (Tumbleweed / Leap):** `sudo zypper install mpv ffmpeg poppler-tools ImageMagick gvfs gvfs-backends udisks2 rclone fuse3`
+   - <img src="https://cdn.simpleicons.org/gentoo/9F92E8" width="16" height="16" alt="" valign="middle" /> **Gentoo:** `sudo emerge --ask --noreplace media-video/mpv media-video/ffmpeg app-text/poppler media-gfx/imagemagick gnome-base/gvfs sys-fs/udisks net-misc/rclone sys-fs/fuse:3` (build gvfs with the `samba` and `udisks` USE flags)
+   - <img src="https://cdn.simpleicons.org/voidlinux/5CB88A" width="16" height="16" alt="" valign="middle" /> **Void Linux:** `sudo xbps-install -S mpv ffmpeg poppler-utils ImageMagick gvfs gvfs-smb udisks2 rclone fuse3`
+   - <img src="https://cdn.simpleicons.org/nixos/7EBAE4" width="16" height="16" alt="" valign="middle" /> **NixOS (`configuration.nix`):** `services.gvfs.enable = true; services.udisks2.enable = true; environment.systemPackages = with pkgs; [ mpv ffmpeg poppler-utils imagemagick rclone fuse3 ];`
 
 Your settings are saved in `~/.config/Orbit/settings.json` — the same format as on Windows — and folders locked with a password open on either system.
 
