@@ -62,9 +62,9 @@
 72 | Veja imagens (inclusive HEIC, AVIF, WebP, DDS), código, PDFs, conteúdo de ZIP e áudio ou vídeo sem sair da janela.
 73 | As setas percorrem a pasta atual
 74 | Motor de PDF do Windows no Windows, sips / Quick Look no macOS, pdftoppm e mpv no Linux
-75 | <1/>Terminal com um clique
-76 | O botão de terminal ao lado de Refresh abre seu terminal na pasta atual. Em um servidor SFTP, abre uma sessão SSH.
-77 | Também no menu de contexto da barra de caminho
+75 | <1/>Painel dividido e terminal com um clique
+76 | O botão Split view ao lado de Refresh abre uma segunda pasta ao lado da atual. O botão de terminal abre seu terminal na pasta atual, ou uma sessão SSH em um servidor SFTP.
+77 | O terminal também está no menu de contexto da barra de caminho
 78 | Windows e Linux, a partir da versão 1.0.6
 79 | <1/>Cole e vá
 80 | Copie o caminho de uma pasta de um chat, script ou mensagem de erro, pressione <1>Ctrl+V</1> na lista e o Orbit abre.
@@ -190,3 +190,4 @@
 215 | Ajustes de aparência: temas, transparência e pacotes de ícones.
 216 | Captura do Orbit: {note}
 217 | Gentoo (compile o gvfs com as USE flags samba e udisks)
+218 | Windows e Linux; o botão Split view, a partir da versão 1.0.12

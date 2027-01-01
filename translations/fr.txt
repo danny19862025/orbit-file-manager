@@ -62,9 +62,9 @@
 72 | Inspectez images (dont HEIC, AVIF, WebP, DDS), code source, PDF, contenu ZIP, audio ou vidéo sans quitter la fenêtre.
 73 | Les flèches parcourent le dossier courant
 74 | Moteur PDF de Windows sous Windows, sips / Quick Look sous macOS, pdftoppm et mpv sous Linux
-75 | <1/>Le terminal en un clic
-76 | Le bouton terminal à côté de Refresh ouvre votre terminal dans le dossier affiché. Sur un serveur SFTP, il ouvre une session SSH.
-77 | Aussi dans le menu contextuel de la barre de chemin
+75 | <1/>Vue divisée et terminal en un clic
+76 | Le bouton Split view à côté de Refresh ouvre un second dossier à côté du premier. Le bouton terminal ouvre votre terminal dans le dossier affiché, ou une session SSH sur un serveur SFTP.
+77 | Le terminal est aussi dans le menu contextuel de la barre de chemin
 78 | Windows et Linux, depuis la version 1.0.6
 79 | <1/>Coller et y aller
 80 | Copiez un chemin depuis une discussion, un script ou un message d’erreur, puis appuyez sur <1>Ctrl+V</1> dans la liste : Orbit l’ouvre.
@@ -190,3 +190,4 @@
 215 | Réglages d’apparence : thèmes, transparence et packs d’icônes.
 216 | Capture d’Orbit : {note}
 217 | Gentoo (compilez gvfs avec les USE flags samba et udisks)
+218 | Windows et Linux ; le bouton Split view depuis la version 1.0.12

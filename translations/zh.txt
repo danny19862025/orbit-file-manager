@@ -62,9 +62,9 @@
 72 | 不离开窗口即可查看图片（包括 HEIC、AVIF、WebP、DDS）、源代码、PDF、ZIP 内容以及音频和视频。
 73 | 方向键在当前文件夹中逐个切换
 74 | Windows 使用 Windows PDF 引擎，macOS 使用 sips / Quick Look，Linux 使用 pdftoppm 和 mpv
-75 | <1/>一键打开终端
-76 | Refresh 旁边的终端按钮会在当前文件夹打开终端。在 SFTP 服务器上则打开 SSH 会话。
-77 | 路径栏的右键菜单中也有
+75 | <1/>一键打开拆分视图和终端
+76 | Refresh 旁边的 Split view 按钮会在当前文件夹旁边打开第二个文件夹。终端按钮会在当前文件夹打开终端，在 SFTP 服务器上则打开 SSH 会话。
+77 | 终端也在路径栏的右键菜单中
 78 | Windows 和 Linux，自 1.0.6 版起
 79 | <1/>粘贴即达
 80 | 从聊天、脚本或错误信息中复制文件夹路径，在文件列表中按 <1>Ctrl+V</1>，Orbit 就会打开它。
@@ -190,3 +190,4 @@
 215 | 外观设置：主题、透明度和图标包。
 216 | Orbit 截图：{note}
 217 | Gentoo（编译 gvfs 时启用 samba 和 udisks USE 标志）
+218 | Windows 和 Linux；Split view 按钮自 1.0.12 版起

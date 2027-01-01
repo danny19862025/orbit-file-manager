@@ -273,7 +273,7 @@ Switch with **View** or `Ctrl+Shift+1…4`. Each view keeps your sort order and 
 - **Copy path:** `Ctrl+Shift+C`.
 - **Drag and drop:** onto folders, tabs, breadcrumbs, sidebar places, the Dropzone, the split pane, or other apps. Hold **Ctrl** to copy or **Shift** to move. Hovering over a folder while dragging springs it open.
 - **Tags:** right-click › **Tags** to give items colour tags; they show as dots and in the sidebar's Tags section. *Clear tags* removes them.
-- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu. *Open in Terminal* is also a button near Refresh, and in the path bar's right-click menu.
+- **Open in Terminal / Open in Explorer** from the right-click or ⋯ menu. *Open in Terminal* is also a button at the top right, and in the path bar's right-click menu.
 
 Copying, moving and deleting go through Windows itself, so you get the normal progress dialog, conflict prompts and undo.
 
@@ -308,7 +308,7 @@ Select a file and press `Space`. `←` `→` move through the folder, `Space` or
 
 ![Split view](docs/screenshots/split.png)
 
-A second pane on the right for moving and copying between two folders. It has its own up, swap and refresh buttons, and the usual keys (`Enter`, `Backspace`, `F5`, `Delete`, `Ctrl+C/X/V`, `Ctrl+Shift+C`, `Alt+Enter`, `Space`). Drag files between panes, drag the divider to resize, or **drag a tab onto the right half** of the window to open it there. Right-click a folder › **Open in split view**; right-click in the pane › *Open in the main pane*.
+A second pane on the right for moving and copying between two folders. Open and close it with the **Split view** button near Refresh (Windows and Linux, from version 1.0.12), `Ctrl+\` or **View › Split view**. It has its own up, swap and refresh buttons, and the usual keys (`Enter`, `Backspace`, `F5`, `Delete`, `Ctrl+C/X/V`, `Ctrl+Shift+C`, `Alt+Enter`, `Space`). Drag files between panes, drag the divider to resize, or **drag a tab onto the right half** of the window to open it there. Right-click a folder › **Open in split view**; right-click in the pane › *Open in the main pane*.
 
 ---
 

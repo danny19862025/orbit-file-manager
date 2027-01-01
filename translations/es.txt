@@ -62,9 +62,9 @@
 72 | Inspecciona imágenes (también HEIC, AVIF, WebP, DDS), código, PDF, contenido ZIP y audio o vídeo sin salir de la ventana.
 73 | Las flechas recorren la carpeta actual
 74 | Motor PDF de Windows en Windows, sips / Quick Look en macOS, pdftoppm y mpv en Linux
-75 | <1/>Terminal con un clic
-76 | El botón de terminal junto a Refresh abre tu terminal en la carpeta actual. En un servidor SFTP abre una sesión SSH.
-77 | También en el menú contextual de la barra de ruta
+75 | <1/>Vista dividida y terminal con un clic
+76 | El botón Split view junto a Refresh abre una segunda carpeta al lado de la actual. El botón de terminal abre tu terminal en la carpeta actual, o una sesión SSH en un servidor SFTP.
+77 | La terminal también está en el menú contextual de la barra de ruta
 78 | Windows y Linux, desde la versión 1.0.6
 79 | <1/>Pegar e ir
 80 | Copia la ruta de una carpeta desde un chat, un script o un mensaje de error, pulsa <1>Ctrl+V</1> en la lista y Orbit la abre.
@@ -190,3 +190,4 @@
 215 | Ajustes de apariencia: temas, transparencia y paquetes de iconos.
 216 | Captura de Orbit: {note}
 217 | Gentoo (compila gvfs con los USE flags samba y udisks)
+218 | Windows y Linux; el botón Split view, desde la versión 1.0.12

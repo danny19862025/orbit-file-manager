@@ -62,9 +62,9 @@
 72 | Sieh Bilder (auch HEIC, AVIF, WebP, DDS), Quellcode, PDFs, ZIP-Inhalte sowie Audio und Video an, ohne das Fenster zu verlassen.
 73 | Pfeiltasten blättern durch den aktuellen Ordner
 74 | Windows-PDF-Engine unter Windows, sips / Quick Look unter macOS, pdftoppm und mpv unter Linux
-75 | <1/>Terminal mit einem Klick
-76 | Die Terminal-Taste neben Refresh öffnet dein Terminal im aktuellen Ordner. Auf einem SFTP-Server öffnet sie eine SSH-Sitzung.
-77 | Auch im Kontextmenü der Pfadleiste
+75 | <1/>Geteilte Ansicht und Terminal mit einem Klick
+76 | Die Taste Split view neben Refresh öffnet einen zweiten Ordner neben dem aktuellen. Die Terminal-Taste öffnet dein Terminal im aktuellen Ordner oder eine SSH-Sitzung auf einem SFTP-Server.
+77 | Das Terminal ist auch im Kontextmenü der Pfadleiste
 78 | Windows und Linux, ab Version 1.0.6
 79 | <1/>Einfügen und los
 80 | Kopier einen Ordnerpfad aus einem Chat, Skript oder einer Fehlermeldung, drück <1>Ctrl+V</1> in der Dateiliste, und Orbit öffnet ihn.
@@ -190,3 +190,4 @@
 215 | Darstellung: Themes, Transparenz und Icon-Pakete.
 216 | Orbit-Screenshot: {note}
 217 | Gentoo (gvfs mit den USE-Flags samba und udisks bauen)
+218 | Windows und Linux; die Taste Split view ab Version 1.0.12

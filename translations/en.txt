@@ -72,9 +72,9 @@
 72 | Inspect images (including HEIC, AVIF, WebP, DDS), source code, PDFs, ZIP contents, and inline audio or video without leaving the window.
 73 | Arrow keys step through the current folder
 74 | Windows PDF engine on Windows, sips / Quick Look on macOS, pdftoppm and mpv on Linux
-75 | <1/>Terminal in one click
-76 | The terminal button beside Refresh opens your terminal in the folder you’re viewing. On an SFTP server it opens an SSH session instead.
-77 | Also in the path bar’s right-click menu
+75 | <1/>Split view and terminal in one click
+76 | The Split view button beside Refresh opens a second folder next to this one. The terminal button opens your terminal in the folder you’re viewing, or an SSH session on an SFTP server.
+77 | The terminal is also in the path bar’s right-click menu
 78 | Windows and Linux, from version 1.0.6
 79 | <1/>Paste and go
 80 | Copy a folder path from a chat, a script, or an error message, then press <1>Ctrl+V</1> in the file list and Orbit opens it.
@@ -215,3 +215,4 @@
 215 | Appearance settings: themes, transparency and icon packs.
 216 | Orbit screenshot: {note}
 217 | Gentoo (build gvfs with the samba and udisks USE flags)
+218 | Windows and Linux; the Split view button from version 1.0.12
